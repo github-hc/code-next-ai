@@ -8,7 +8,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Ollama](https://img.shields.io/badge/Powered%20by-Ollama-black?style=flat-square)](https://ollama.com)
-[![ChromaDB](https://img.shields.io/badge/Vector%20DB-ChromaDB-orange?style=flat-square)](https://trychroma.com)
+[![Vector DB](https://img.shields.io/badge/Vector%20DB-Weaviate-blue?style=flat-square)](https://weaviate.io)
 
 </div>
 
@@ -143,13 +143,12 @@ coding-agent/
 │       ├── parser.py           # AST (Python) + Tree-Sitter (JS/TS) parsing
 │       ├── chunker.py          # CodeChunk model builder
 │       ├── embeddings.py       # Ollama nomic-embed-text client
-│       ├── vector_store.py     # ChromaDB integration
+│       ├── vector_store.py     # Weaviate integration
 │       ├── semantic_search.py  # Vector similarity search
 │       ├── keyword_search.py   # ripgrep keyword search
 │       ├── hybrid_search.py    # Unified search orchestrator
 │       └── reranker.py         # Result scoring & ranking
 │
-└── chroma_db/                  # Local vector database (auto-created)
 ```
 
 ---
