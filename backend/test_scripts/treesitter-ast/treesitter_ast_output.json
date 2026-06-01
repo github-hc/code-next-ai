@@ -1,0 +1,106 @@
+[
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 13,
+    "end_line": 15,
+    "docstring": null,
+    "code": "(name: string): string => {\n  return name.trim().toUpperCase();\n}"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 32,
+    "end_line": 64,
+    "docstring": null,
+    "code": "async (): Promise<void> => {\n    setLoading(true);\n\n    try {\n      const mockUsers: User[] = [\n        {\n          id: 1,\n          name: \"John Doe\",\n          email: \"john@example.com\",\n        },\n        {\n          id: 2,\n          name: \"Jane Smith\",\n          email: \"jane@example.com\",\n        },\n        {\n          id: 3,\n          name: \"Alex Brown\",\n          email: \"alex@example.com\",\n        },\n      ];\n\n      await new Promise((resolve) =>\n        setTimeout(resolve, 500)\n      );\n\n      setUsers(mockUsers);\n    } catch (error) {\n      console.error(\"Failed to load users\", error);\n    } finally {\n      setLoading(false);\n    }\n  }"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 17,
+    "end_line": 19,
+    "docstring": null,
+    "code": "(users: User[]): number => {\n  return users.length;\n}"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 28,
+    "end_line": 30,
+    "docstring": null,
+    "code": "() => {\n    loadUsers();\n  }"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 54,
+    "end_line": 55,
+    "docstring": null,
+    "code": "(resolve) =>\n        setTimeout(resolve, 500)"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 66,
+    "end_line": 74,
+    "docstring": null,
+    "code": "(\n    userId: number\n  ): void => {\n    setUsers((prevUsers) =>\n      prevUsers.filter(\n        (user) => user.id !== userId\n      )\n    );\n  }"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 69,
+    "end_line": 72,
+    "docstring": null,
+    "code": "(prevUsers) =>\n      prevUsers.filter(\n        (user) => user.id !== userId\n      )"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 71,
+    "end_line": 71,
+    "docstring": null,
+    "code": "(user) => user.id !== userId"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 76,
+    "end_line": 80,
+    "docstring": null,
+    "code": "(\n    event: React.ChangeEvent<HTMLInputElement>\n  ): void => {\n    setSearchText(event.target.value);\n  }"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 82,
+    "end_line": 85,
+    "docstring": null,
+    "code": "(user) =>\n    user.name\n      .toLowerCase()\n      .includes(searchText.toLowerCase())"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 119,
+    "end_line": 120,
+    "docstring": null,
+    "code": "() =>\n                  handleDeleteUser(user.id)"
+  },
+  {
+    "name": "anonymous_arrow",
+    "type": "function",
+    "start_line": 110,
+    "end_line": 126,
+    "docstring": null,
+    "code": "(user) => (\n            <li key={user.id}>\n              <strong>\n                {formatUserName(user.name)}\n              </strong>\n              <br />\n              <span>{user.email}</span>\n\n              <button\n                onClick={() =>\n                  handleDeleteUser(user.id)\n                }\n              >\n                Delete\n              </button>\n            </li>\n          )"
+  },
+  {
+    "name": "UserDashboard",
+    "type": "function",
+    "start_line": 21,
+    "end_line": 131,
+    "docstring": null,
+    "code": "function UserDashboard({\n  title,\n}: DashboardProps) {\n  const [users, setUsers] = useState<User[]>([]);\n  const [loading, setLoading] = useState<boolean>(false);\n  const [searchText, setSearchText] = useState<string>(\"\");\n\n  useEffect(() => {\n    loadUsers();\n  }, []);\n\n  const loadUsers = async (): Promise<void> => {\n    setLoading(true);\n\n    try {\n      const mockUsers: User[] = [\n        {\n          id: 1,\n          name: \"John Doe\",\n          email: \"john@example.com\",\n        },\n        {\n          id: 2,\n          name: \"Jane Smith\",\n          email: \"jane@example.com\",\n        },\n        {\n          id: 3,\n          name: \"Alex Brown\",\n          email: \"alex@example.com\",\n        },\n      ];\n\n      await new Promise((resolve) =>\n        setTimeout(resolve, 500)\n      );\n\n      setUsers(mockUsers);\n    } catch (error) {\n      console.error(\"Failed to load users\", error);\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const handleDeleteUser = (\n    userId: number\n  ): void => {\n    setUsers((prevUsers) =>\n      prevUsers.filter(\n        (user) => user.id !== userId\n      )\n    );\n  };\n\n  const handleSearchChange = (\n    event: React.ChangeEvent<HTMLInputElement>\n  ): void => {\n    setSearchText(event.target.value);\n  };\n\n  const filteredUsers = users.filter((user) =>\n    user.name\n      .toLowerCase()\n      .includes(searchText.toLowerCase())\n  );\n\n  return (\n    <div className=\"dashboard-container\">\n      <h1>{title}</h1>\n\n      <div>\n        <input\n          type=\"text\"\n          placeholder=\"Search users...\"\n          value={searchText}\n          onChange={handleSearchChange}\n        />\n      </div>\n\n      <p>\n        Total Users:{\" \"}\n        {calculateTotalUsers(filteredUsers)}\n      </p>\n\n      {loading ? (\n        <p>Loading users...</p>\n      ) : (\n        <ul>\n          {filteredUsers.map((user) => (\n            <li key={user.id}>\n              <strong>\n                {formatUserName(user.name)}\n              </strong>\n              <br />\n              <span>{user.email}</span>\n\n              <button\n                onClick={() =>\n                  handleDeleteUser(user.id)\n                }\n              >\n                Delete\n              </button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </div>\n  );\n}"
+  }
+]
