@@ -46,56 +46,8 @@ Ask natural language questions about any codebase and get **AI-generated answers
 
 Code Next AI uses a state-of-the-art **offline RAG (Retrieval-Augmented Generation)** pipeline built specifically for source code:
 
-```
-Your Codebase
-     │
-     ▼
-┌─────────────────┐
-│  File Scanner   │  Recursively scans files, ignoring .git, node_modules, venv
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  AST / Tree-    │  Extracts functions & classes with exact line numbers
-│  Sitter Parser  │  (Python via ast, JS/TS via tree-sitter)
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Chunk Builder  │  Builds semantic CodeChunk objects with metadata
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Ollama Embedder │  Generates local vector embeddings (nomic-embed-text)
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│    ChromaDB     │  Persists embeddings in a local vector database
-└─────────────────┘
-         │  (Query time)
-         ▼
-┌─────────────────────────────────┐
-│        Hybrid Search Engine     │
-│  ┌─────────────┐ ┌───────────┐  │
-│  │  Semantic   │ │  Keyword  │  │
-│  │  Search     │ │  Search   │  │
-│  │ (ChromaDB)  │ │ (ripgrep) │  │
-│  └──────┬──────┘ └─────┬─────┘  │
-│         └──────┬────────┘       │
-│                ▼                │
-│           Reranker              │
-└────────────────┬────────────────┘
-                 │
-                 ▼
-┌─────────────────┐
-│  Ollama LLM     │  Synthesizes answer from retrieved context (local model)
-└────────┬────────┘
-         │
-         ▼
-   Answer + References (in the UI)
-```
+<img width="1436" height="952" alt="image" src="https://github.com/user-attachments/assets/bdeb78d0-6a19-4c33-aa36-111dca41cb02" />
+
 
 ---
 
