@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Calculator",
+    "type": "class",
+    "start_line": 1,
+    "end_line": 14,
+    "docstring": null,
+    "code": "class Calculator:\n    def add(self, a, b):\n        return a + b\n\n    def subtract(self, a, b):\n        return a - b\n\n    def multiply(self, a, b):\n        return a * b\n\n    def divide(self, a, b):\n        if b == 0:\n            raise ValueError(\"Cannot divide by zero\")\n        return a / b"
+  },
+  {
+    "name": "add",
+    "type": "function",
+    "start_line": 2,
+    "end_line": 3,
+    "docstring": null,
+    "code": "def add(self, a, b):\n        return a + b"
+  },
+  {
+    "name": "subtract",
+    "type": "function",
+    "start_line": 5,
+    "end_line": 6,
+    "docstring": null,
+    "code": "def subtract(self, a, b):\n        return a - b"
+  },
+  {
+    "name": "multiply",
+    "type": "function",
+    "start_line": 8,
+    "end_line": 9,
+    "docstring": null,
+    "code": "def multiply(self, a, b):\n        return a * b"
+  },
+  {
+    "name": "divide",
+    "type": "function",
+    "start_line": 11,
+    "end_line": 14,
+    "docstring": null,
+    "code": "def divide(self, a, b):\n        if b == 0:\n            raise ValueError(\"Cannot divide by zero\")\n        return a / b"
+  },
+  {
+    "name": "main",
+    "type": "function",
+    "start_line": 17,
+    "end_line": 26,
+    "docstring": null,
+    "code": "def main():\n    calc = Calculator()\n\n    num1 = 10\n    num2 = 5\n\n    print(f\"Addition: {calc.add(num1, num2)}\")\n    print(f\"Subtraction: {calc.subtract(num1, num2)}\")\n    print(f\"Multiplication: {calc.multiply(num1, num2)}\")\n    print(f\"Division: {calc.divide(num1, num2)}\")"
+  }
+]

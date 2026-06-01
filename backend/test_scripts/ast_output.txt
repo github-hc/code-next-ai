@@ -1,0 +1,211 @@
+Module(
+    body=[
+        ClassDef(
+            name='Calculator',
+            bases=[],
+            keywords=[],
+            body=[
+                FunctionDef(
+                    name='add',
+                    args=arguments(
+                        posonlyargs=[],
+                        args=[
+                            arg(arg='self'),
+                            arg(arg='a'),
+                            arg(arg='b')],
+                        kwonlyargs=[],
+                        kw_defaults=[],
+                        defaults=[]),
+                    body=[
+                        Return(
+                            value=BinOp(
+                                left=Name(id='a', ctx=Load()),
+                                op=Add(),
+                                right=Name(id='b', ctx=Load())))],
+                    decorator_list=[]),
+                FunctionDef(
+                    name='subtract',
+                    args=arguments(
+                        posonlyargs=[],
+                        args=[
+                            arg(arg='self'),
+                            arg(arg='a'),
+                            arg(arg='b')],
+                        kwonlyargs=[],
+                        kw_defaults=[],
+                        defaults=[]),
+                    body=[
+                        Return(
+                            value=BinOp(
+                                left=Name(id='a', ctx=Load()),
+                                op=Sub(),
+                                right=Name(id='b', ctx=Load())))],
+                    decorator_list=[]),
+                FunctionDef(
+                    name='multiply',
+                    args=arguments(
+                        posonlyargs=[],
+                        args=[
+                            arg(arg='self'),
+                            arg(arg='a'),
+                            arg(arg='b')],
+                        kwonlyargs=[],
+                        kw_defaults=[],
+                        defaults=[]),
+                    body=[
+                        Return(
+                            value=BinOp(
+                                left=Name(id='a', ctx=Load()),
+                                op=Mult(),
+                                right=Name(id='b', ctx=Load())))],
+                    decorator_list=[]),
+                FunctionDef(
+                    name='divide',
+                    args=arguments(
+                        posonlyargs=[],
+                        args=[
+                            arg(arg='self'),
+                            arg(arg='a'),
+                            arg(arg='b')],
+                        kwonlyargs=[],
+                        kw_defaults=[],
+                        defaults=[]),
+                    body=[
+                        If(
+                            test=Compare(
+                                left=Name(id='b', ctx=Load()),
+                                ops=[
+                                    Eq()],
+                                comparators=[
+                                    Constant(value=0)]),
+                            body=[
+                                Raise(
+                                    exc=Call(
+                                        func=Name(id='ValueError', ctx=Load()),
+                                        args=[
+                                            Constant(value='Cannot divide by zero')],
+                                        keywords=[]))],
+                            orelse=[]),
+                        Return(
+                            value=BinOp(
+                                left=Name(id='a', ctx=Load()),
+                                op=Div(),
+                                right=Name(id='b', ctx=Load())))],
+                    decorator_list=[])],
+            decorator_list=[]),
+        FunctionDef(
+            name='main',
+            args=arguments(
+                posonlyargs=[],
+                args=[],
+                kwonlyargs=[],
+                kw_defaults=[],
+                defaults=[]),
+            body=[
+                Assign(
+                    targets=[
+                        Name(id='calc', ctx=Store())],
+                    value=Call(
+                        func=Name(id='Calculator', ctx=Load()),
+                        args=[],
+                        keywords=[])),
+                Assign(
+                    targets=[
+                        Name(id='num1', ctx=Store())],
+                    value=Constant(value=10)),
+                Assign(
+                    targets=[
+                        Name(id='num2', ctx=Store())],
+                    value=Constant(value=5)),
+                Expr(
+                    value=Call(
+                        func=Name(id='print', ctx=Load()),
+                        args=[
+                            JoinedStr(
+                                values=[
+                                    Constant(value='Addition: '),
+                                    FormattedValue(
+                                        value=Call(
+                                            func=Attribute(
+                                                value=Name(id='calc', ctx=Load()),
+                                                attr='add',
+                                                ctx=Load()),
+                                            args=[
+                                                Name(id='num1', ctx=Load()),
+                                                Name(id='num2', ctx=Load())],
+                                            keywords=[]),
+                                        conversion=-1)])],
+                        keywords=[])),
+                Expr(
+                    value=Call(
+                        func=Name(id='print', ctx=Load()),
+                        args=[
+                            JoinedStr(
+                                values=[
+                                    Constant(value='Subtraction: '),
+                                    FormattedValue(
+                                        value=Call(
+                                            func=Attribute(
+                                                value=Name(id='calc', ctx=Load()),
+                                                attr='subtract',
+                                                ctx=Load()),
+                                            args=[
+                                                Name(id='num1', ctx=Load()),
+                                                Name(id='num2', ctx=Load())],
+                                            keywords=[]),
+                                        conversion=-1)])],
+                        keywords=[])),
+                Expr(
+                    value=Call(
+                        func=Name(id='print', ctx=Load()),
+                        args=[
+                            JoinedStr(
+                                values=[
+                                    Constant(value='Multiplication: '),
+                                    FormattedValue(
+                                        value=Call(
+                                            func=Attribute(
+                                                value=Name(id='calc', ctx=Load()),
+                                                attr='multiply',
+                                                ctx=Load()),
+                                            args=[
+                                                Name(id='num1', ctx=Load()),
+                                                Name(id='num2', ctx=Load())],
+                                            keywords=[]),
+                                        conversion=-1)])],
+                        keywords=[])),
+                Expr(
+                    value=Call(
+                        func=Name(id='print', ctx=Load()),
+                        args=[
+                            JoinedStr(
+                                values=[
+                                    Constant(value='Division: '),
+                                    FormattedValue(
+                                        value=Call(
+                                            func=Attribute(
+                                                value=Name(id='calc', ctx=Load()),
+                                                attr='divide',
+                                                ctx=Load()),
+                                            args=[
+                                                Name(id='num1', ctx=Load()),
+                                                Name(id='num2', ctx=Load())],
+                                            keywords=[]),
+                                        conversion=-1)])],
+                        keywords=[]))],
+            decorator_list=[]),
+        If(
+            test=Compare(
+                left=Name(id='__name__', ctx=Load()),
+                ops=[
+                    Eq()],
+                comparators=[
+                    Constant(value='__main__')]),
+            body=[
+                Expr(
+                    value=Call(
+                        func=Name(id='main', ctx=Load()),
+                        args=[],
+                        keywords=[]))],
+            orelse=[])],
+    type_ignores=[])

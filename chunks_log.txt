@@ -1,2444 +1,1338 @@
-=== CHUNK LOG for /Users/harshitchoudhary/Tech2go/Agentic/coding-agent ===
+=== CHUNK LOG for /Users/harshitchoudhary/Tech2go/mediakit-ai ===
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: provider_error_handler
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/main.py (Lines 34-42)
+[DEBUG] Code:
+async def provider_error_handler(request: Request, exc: ProviderError):
+    return JSONResponse(
+        status_code=502, # Bad Gateway (upstream model failure)
+        content={
+            "error": "ProviderError",
+            "provider": exc.provider_name,
+            "message": exc.message
+        }
+    )
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: mediakit_error_handler
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/main.py (Lines 45-52)
+[DEBUG] Code:
+async def mediakit_error_handler(request: Request, exc: MediaKitException):
+    return JSONResponse(
+        status_code=400,
+        content={
+            "error": "MediaKitException",
+            "message": exc.message
+        }
+    )
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: startup_event
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/main.py (Lines 56-59)
+[DEBUG] Code:
+async def startup_event():
+    from app.services.image_service import ImageService
+    service = ImageService()
+    await service.initialize()
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: root
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/main.py (Lines 65-73)
+[DEBUG] Code:
+async def root():
+    return {
+        "app": settings.APP_NAME,
+        "env": settings.APP_ENV,
+        "status": "healthy",
+        "provider": settings.IMAGE_PROVIDER,
+        "docs_url": "/docs",
+        "openapi_url": "/openapi.json"
+    }
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: generate_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/routers/image_router.py (Lines 21-22)
+[DEBUG] Code:
+async def generate_image(request: ImageGenerationRequest):
+    return await controller.generate_image(request)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: get_image_ocr
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/routers/image_router.py (Lines 29-30)
+[DEBUG] Code:
+async def get_image_ocr(file: UploadFile = File(...)):
+    return await controller.get_image_ocr(file)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ask_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/routers/image_router.py (Lines 41-45)
+[DEBUG] Code:
+async def ask_image(
+    file: UploadFile = File(..., description="The image to analyse."),
+    prompt: str = Form(..., description="The question or instruction to send alongside the image.")
+):
+    return await controller.ask_image(file=file, prompt=prompt)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: Settings
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/core/config.py (Lines 4-24)
+[DEBUG] Code:
+class Settings(BaseSettings):
+    APP_NAME: str = "mediakit-ai"
+    APP_ENV: str = "development"
+    DEBUG: bool = True
+    HOST: str = "0.0.0.0"
+    PORT: int = 8000
+    
+    # Active Image Provider (e.g., 'ollama', 'diffusers')
+    IMAGE_PROVIDER: str = "diffusers"
+    
+    # Ollama Provider Configurations
+    OLLAMA_BASE_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "x/flux2-klein:4b"
+    OLLAMA_OCR_MODEL: str = "deepseek-ocr:latest"
+
+    # Support loading from .env file
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: MediaKitException
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/core/exceptions.py (Lines 1-5)
+[DEBUG] Code:
+class MediaKitException(Exception):
+    """Base exception class for MediaKit AI application."""
+    def __init__(self, message: str):
+        self.message = message
+        super().__init__(self.message)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/core/exceptions.py (Lines 3-5)
+[DEBUG] Code:
+def __init__(self, message: str):
+        self.message = message
+        super().__init__(self.message)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ProviderError
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/core/exceptions.py (Lines 8-13)
+[DEBUG] Code:
+class ProviderError(MediaKitException):
+    """Raised when an AI provider fails to generate an image."""
+    def __init__(self, provider_name: str, message: str):
+        self.provider_name = provider_name
+        self.message = f"Provider '{provider_name}' error: {message}"
+        super().__init__(self.message)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/core/exceptions.py (Lines 10-13)
+[DEBUG] Code:
+def __init__(self, provider_name: str, message: str):
+        self.provider_name = provider_name
+        self.message = f"Provider '{provider_name}' error: {message}"
+        super().__init__(self.message)
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ConfigurationError
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/core/exceptions.py (Lines 16-18)
+[DEBUG] Code:
+class ConfigurationError(MediaKitException):
+    """Raised when application configuration is invalid or missing."""
+    pass
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ProviderRegistry
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/registry.py (Lines 4-24)
+[DEBUG] Code:
+class ProviderRegistry:
+    def __init__(self):
+        self._providers: Dict[str, Type[ImageProvider]] = {}
+
+    def register(self, name: str, provider_cls: Type[ImageProvider]):
+        """
+        Register a new provider class.
+        """
+        self._providers[name.lower()] = provider_cls
+
+    def get(self, name: str) -> Type[ImageProvider]:
+        """
+        Retrieve a registered provider class.
+        """
+        name_lower = name.lower()
+        if name_lower not in self._providers:
+            raise KeyError(
+                f"Provider '{name}' is not registered. "
+                f"Available providers: {list(self._providers.keys())}"
+            )
+        return self._providers[name_lower]
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/registry.py (Lines 5-6)
+[DEBUG] Code:
+def __init__(self):
+        self._providers: Dict[str, Type[ImageProvider]] = {}
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: register
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/registry.py (Lines 8-12)
+[DEBUG] Code:
+def register(self, name: str, provider_cls: Type[ImageProvider]):
+        """
+        Register a new provider class.
+        """
+        self._providers[name.lower()] = provider_cls
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: get
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/registry.py (Lines 14-24)
+[DEBUG] Code:
+def get(self, name: str) -> Type[ImageProvider]:
+        """
+        Retrieve a registered provider class.
+        """
+        name_lower = name.lower()
+        if name_lower not in self._providers:
+            raise KeyError(
+                f"Provider '{name}' is not registered. "
+                f"Available providers: {list(self._providers.keys())}"
+            )
+        return self._providers[name_lower]
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ImageProvider
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/base.py (Lines 3-16)
+[DEBUG] Code:
+class ImageProvider(ABC):
+    @abstractmethod
+    async def generate_image(self, prompt: str, **kwargs) -> bytes:
+        """
+        Generate an image from a prompt.
+
+        Args:
+            prompt: Text description of the image to generate.
+            **kwargs: Provider-specific configuration overrides (e.g., width, height, quality, seed).
+
+        Returns:
+            bytes: Raw binary image data (e.g., PNG or JPEG).
+        """
+        pass
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: generate_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/base.py (Lines 5-16)
+[DEBUG] Code:
+async def generate_image(self, prompt: str, **kwargs) -> bytes:
+        """
+        Generate an image from a prompt.
+
+        Args:
+            prompt: Text description of the image to generate.
+            **kwargs: Provider-specific configuration overrides (e.g., width, height, quality, seed).
+
+        Returns:
+            bytes: Raw binary image data (e.g., PNG or JPEG).
+        """
+        pass
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: DiffusersProvider
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/diffusers/provider.py (Lines 10-119)
+[DEBUG] Code:
+class DiffusersProvider(ImageProvider):
+    # Class-level caching to prevent loading the model multiple times
+    _pipeline: StableDiffusionPipeline | None = None
+    _device: str = "cpu"
+
+    def __init__(self):
+        pass
+
+    async def initialize(self) -> None:
+        """
+        Load the Stable Diffusion 1.5 pipeline on the best available device.
+        """
+        if DiffusersProvider._pipeline is not None:
+            return
+
+        logger.info("Initializing Stable Diffusion 1.5 ...")
+        
+        # 1. Device detection
+        if torch.cuda.is_available():
+            device = "cuda"
+        elif torch.backends.mps.is_available():
+            device = "mps"
+        else:
+            device = "cpu"
+
+        # Float16 works well and saves VRAM/RAM on GPU platforms (CUDA, MPS)
+        dtype = torch.float16 if device in ("cuda", "mps") else torch.float32
+        logger.info(f"Using device: {device}, dtype: {dtype}")
+
+        try:
+            # 2. Load model
+            pipeline = StableDiffusionPipeline.from_pretrained(
+                "stable-diffusion-v1-5/stable-diffusion-v1-5",
+                torch_dtype=dtype,
+                safety_checker=None,           # Disable safety checker for performance/speed
+                requires_safety_checker=False,
+            )
+            
+            # Use faster scheduler (DPM-Solver) to achieve high quality in fewer steps
+            pipeline.scheduler = DPMSolverMultistepScheduler.from_config(
+                pipeline.scheduler.config
+            )
+            pipeline = pipeline.to(device)
+
+            # 3. Apply memory/speed optimizations for consumer hardware
+            if device in ("cpu", "mps"):
+                pipeline.enable_attention_slicing()
+
+            DiffusersProvider._pipeline = pipeline
+            DiffusersProvider._device = device
+            logger.info("Stable Diffusion 1.5 model successfully loaded.")
+            
+        except Exception as e:
+            logger.error(f"Failed to load Stable Diffusion 1.5 model: {str(e)}")
+            raise ProviderError("diffusers", f"Model load failure: {str(e)}")
+
+    async def generate_image(self, prompt: str, **kwargs) -> bytes:
+        """
+        Generate image using the loaded Stable Diffusion 1.5 pipeline.
+        """
+        # Ensure model is initialized
+        if DiffusersProvider._pipeline is None:
+            await self.initialize()
+
+        pipeline = DiffusersProvider._pipeline
+        device = DiffusersProvider._device
+
+        # Dimensions must be multiples of 8 for Stable Diffusion 1.5
+        width = int(kwargs.get("width") or 512)
+        height = int(kwargs.get("height") or 512)
+        w = (width // 8) * 8
+        h = (height // 8) * 8
+
+        steps = int(kwargs.get("num_inference_steps") or 25)
+        guidance_scale = float(kwargs.get("guidance_scale") or 7.5)
+        negative_prompt = kwargs.get(
+            "negative_prompt", 
+            "blurry, bad quality, distorted, ugly, watermark"
+        )
+
+        logger.info(f"Generating image prompt='{prompt[:50]}...' size={w}x{h} steps={steps}")
+
+        try:
+            # Set random seed if provided
+            generator = None
+            seed = kwargs.get("seed")
+            if seed is not None:
+                generator = torch.Generator(device=device).manual_seed(seed)
+
+            # Perform inference
+            result = pipeline(
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                width=w,
+                height=h,
+                num_inference_steps=steps,
+                guidance_scale=guidance_scale,
+                generator=generator,
+            )
+
+            image = result.images[0]
+
+            # Save PNG image to binary buffer
+            buf = io.BytesIO()
+            image.save(buf, format="PNG")
+            return buf.getvalue()
+
+        except Exception as e:
+            logger.error(f"Error during Stable Diffusion inference: {str(e)}")
+            raise ProviderError("diffusers", f"Inference failure: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/diffusers/provider.py (Lines 15-16)
+[DEBUG] Code:
+def __init__(self):
+        pass
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: initialize
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/diffusers/provider.py (Lines 18-64)
+[DEBUG] Code:
+async def initialize(self) -> None:
+        """
+        Load the Stable Diffusion 1.5 pipeline on the best available device.
+        """
+        if DiffusersProvider._pipeline is not None:
+            return
+
+        logger.info("Initializing Stable Diffusion 1.5 ...")
+        
+        # 1. Device detection
+        if torch.cuda.is_available():
+            device = "cuda"
+        elif torch.backends.mps.is_available():
+            device = "mps"
+        else:
+            device = "cpu"
+
+        # Float16 works well and saves VRAM/RAM on GPU platforms (CUDA, MPS)
+        dtype = torch.float16 if device in ("cuda", "mps") else torch.float32
+        logger.info(f"Using device: {device}, dtype: {dtype}")
+
+        try:
+            # 2. Load model
+            pipeline = StableDiffusionPipeline.from_pretrained(
+                "stable-diffusion-v1-5/stable-diffusion-v1-5",
+                torch_dtype=dtype,
+                safety_checker=None,           # Disable safety checker for performance/speed
+                requires_safety_checker=False,
+            )
+            
+            # Use faster scheduler (DPM-Solver) to achieve high quality in fewer steps
+            pipeline.scheduler = DPMSolverMultistepScheduler.from_config(
+                pipeline.scheduler.config
+            )
+            pipeline = pipeline.to(device)
+
+            # 3. Apply memory/speed optimizations for consumer hardware
+            if device in ("cpu", "mps"):
+                pipeline.enable_attention_slicing()
+
+            DiffusersProvider._pipeline = pipeline
+            DiffusersProvider._device = device
+            logger.info("Stable Diffusion 1.5 model successfully loaded.")
+            
+        except Exception as e:
+            logger.error(f"Failed to load Stable Diffusion 1.5 model: {str(e)}")
+            raise ProviderError("diffusers", f"Model load failure: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: generate_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/diffusers/provider.py (Lines 66-119)
+[DEBUG] Code:
+async def generate_image(self, prompt: str, **kwargs) -> bytes:
+        """
+        Generate image using the loaded Stable Diffusion 1.5 pipeline.
+        """
+        # Ensure model is initialized
+        if DiffusersProvider._pipeline is None:
+            await self.initialize()
+
+        pipeline = DiffusersProvider._pipeline
+        device = DiffusersProvider._device
+
+        # Dimensions must be multiples of 8 for Stable Diffusion 1.5
+        width = int(kwargs.get("width") or 512)
+        height = int(kwargs.get("height") or 512)
+        w = (width // 8) * 8
+        h = (height // 8) * 8
+
+        steps = int(kwargs.get("num_inference_steps") or 25)
+        guidance_scale = float(kwargs.get("guidance_scale") or 7.5)
+        negative_prompt = kwargs.get(
+            "negative_prompt", 
+            "blurry, bad quality, distorted, ugly, watermark"
+        )
+
+        logger.info(f"Generating image prompt='{prompt[:50]}...' size={w}x{h} steps={steps}")
+
+        try:
+            # Set random seed if provided
+            generator = None
+            seed = kwargs.get("seed")
+            if seed is not None:
+                generator = torch.Generator(device=device).manual_seed(seed)
+
+            # Perform inference
+            result = pipeline(
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                width=w,
+                height=h,
+                num_inference_steps=steps,
+                guidance_scale=guidance_scale,
+                generator=generator,
+            )
+
+            image = result.images[0]
+
+            # Save PNG image to binary buffer
+            buf = io.BytesIO()
+            image.save(buf, format="PNG")
+            return buf.getvalue()
+
+        except Exception as e:
+            logger.error(f"Error during Stable Diffusion inference: {str(e)}")
+            raise ProviderError("diffusers", f"Inference failure: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: OllamaProvider
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/ollama/provider.py (Lines 9-109)
+[DEBUG] Code:
+class OllamaProvider(ImageProvider):
+    def __init__(self, base_url: str, model: str):
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+
+    async def generate_image(self, prompt: str, **kwargs) -> bytes:
+        """
+        Generate image by calling the local Ollama API.
+        This assumes Ollama is configured with an image generation model or adapter.
+        """
+        url = f"{self.base_url}/api/generate"
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "width": int(kwargs.get("width") or 512),
+                "height": int(kwargs.get("height") or 512),
+            }
+        }
+        
+        try:
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(url, json=payload)
+                
+                if response.status_code != 200:
+                    raise ProviderError(
+                        "ollama",
+                        f"Ollama server returned status code {response.status_code}: {response.text}"
+                    )
+                
+                try:
+                    result = response.json()
+                except ValueError:
+                    raise ProviderError("ollama", "Failed to parse JSON response from Ollama server.")
+                
+                # Check for standard response structures. Custom image generation setups
+                # often return the image encoded in base64 under key 'image' or 'response'.
+                image_data = result.get("image") or result.get("response")
+                
+                if not image_data:
+                    raise ProviderError(
+                        "ollama",
+                        f"Ollama response did not contain 'image' or 'response' field. Response received: {result}"
+                    )
+                
+                try:
+                    # Clean up base64 URI prefixes if present
+                    if isinstance(image_data, str):
+                        if "," in image_data:
+                            image_data = image_data.split(",", 1)[1]
+                        return base64.b64decode(image_data.strip())
+                    elif isinstance(image_data, bytes):
+                        return image_data
+                    else:
+                        raise ProviderError("ollama", "Unsupported image data format returned by Ollama.")
+                except Exception as e:
+                    raise ProviderError("ollama", f"Failed to decode base64 image data: {str(e)}")
+                    
+        except httpx.RequestError as e:
+            raise ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
+        except Exception as e:
+            if isinstance(e, ProviderError):
+                raise e
+            raise ProviderError("ollama", f"Unexpected error occurred: {str(e)}")
+
+    async def initialize(self) -> None:
+        """Warm up the Ollama model so the first real request doesn't trigger a slow load.
+
+        This method is safe to call at startup; it will try the configured model
+        and, if no tag is present, retry with `:latest`. Failures are logged but
+        not raised so the FastAPI app can start even if Ollama is unavailable.
+        """
+        base_url = self.base_url
+        model = self.model
+        model_candidates = [model]
+        if ":" not in model:
+            model_candidates.append(f"{model}:latest")
+
+        url = f"{base_url}/api/generate"
+        try:
+            async with httpx.AsyncClient(timeout=300.0) as client:
+                for m in model_candidates:
+                    payload = {
+                        "model": m,
+                        "prompt": "warmup",
+                        "stream": False
+                    }
+                    try:
+                        resp = await client.post(url, json=payload)
+                        if resp.status_code == 200:
+                            logger.info(f"Successfully warmed Ollama model: {m}")
+                            return
+                        else:
+                            logger.warning(f"Warmup attempt for {m} returned {resp.status_code}: {resp.text}")
+                    except Exception as e:
+                        logger.warning(f"Warmup attempt for {m} failed: {e}")
+                        continue
+        except Exception as e:
+            logger.warning(f"Failed to warm Ollama model(s): {e}")
+        logger.info("Ollama warmup complete (no successful warmup attempts).")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/ollama/provider.py (Lines 10-12)
+[DEBUG] Code:
+def __init__(self, base_url: str, model: str):
+        self.base_url = base_url.rstrip("/")
+        self.model = model
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: generate_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/ollama/provider.py (Lines 14-73)
+[DEBUG] Code:
+async def generate_image(self, prompt: str, **kwargs) -> bytes:
+        """
+        Generate image by calling the local Ollama API.
+        This assumes Ollama is configured with an image generation model or adapter.
+        """
+        url = f"{self.base_url}/api/generate"
+        payload = {
+            "model": self.model,
+            "prompt": prompt,
+            "stream": False,
+            "options": {
+                "width": int(kwargs.get("width") or 512),
+                "height": int(kwargs.get("height") or 512),
+            }
+        }
+        
+        try:
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                response = await client.post(url, json=payload)
+                
+                if response.status_code != 200:
+                    raise ProviderError(
+                        "ollama",
+                        f"Ollama server returned status code {response.status_code}: {response.text}"
+                    )
+                
+                try:
+                    result = response.json()
+                except ValueError:
+                    raise ProviderError("ollama", "Failed to parse JSON response from Ollama server.")
+                
+                # Check for standard response structures. Custom image generation setups
+                # often return the image encoded in base64 under key 'image' or 'response'.
+                image_data = result.get("image") or result.get("response")
+                
+                if not image_data:
+                    raise ProviderError(
+                        "ollama",
+                        f"Ollama response did not contain 'image' or 'response' field. Response received: {result}"
+                    )
+                
+                try:
+                    # Clean up base64 URI prefixes if present
+                    if isinstance(image_data, str):
+                        if "," in image_data:
+                            image_data = image_data.split(",", 1)[1]
+                        return base64.b64decode(image_data.strip())
+                    elif isinstance(image_data, bytes):
+                        return image_data
+                    else:
+                        raise ProviderError("ollama", "Unsupported image data format returned by Ollama.")
+                except Exception as e:
+                    raise ProviderError("ollama", f"Failed to decode base64 image data: {str(e)}")
+                    
+        except httpx.RequestError as e:
+            raise ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
+        except Exception as e:
+            if isinstance(e, ProviderError):
+                raise e
+            raise ProviderError("ollama", f"Unexpected error occurred: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: initialize
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/providers/ollama/provider.py (Lines 75-109)
+[DEBUG] Code:
+async def initialize(self) -> None:
+        """Warm up the Ollama model so the first real request doesn't trigger a slow load.
+
+        This method is safe to call at startup; it will try the configured model
+        and, if no tag is present, retry with `:latest`. Failures are logged but
+        not raised so the FastAPI app can start even if Ollama is unavailable.
+        """
+        base_url = self.base_url
+        model = self.model
+        model_candidates = [model]
+        if ":" not in model:
+            model_candidates.append(f"{model}:latest")
+
+        url = f"{base_url}/api/generate"
+        try:
+            async with httpx.AsyncClient(timeout=300.0) as client:
+                for m in model_candidates:
+                    payload = {
+                        "model": m,
+                        "prompt": "warmup",
+                        "stream": False
+                    }
+                    try:
+                        resp = await client.post(url, json=payload)
+                        if resp.status_code == 200:
+                            logger.info(f"Successfully warmed Ollama model: {m}")
+                            return
+                        else:
+                            logger.warning(f"Warmup attempt for {m} returned {resp.status_code}: {resp.text}")
+                    except Exception as e:
+                        logger.warning(f"Warmup attempt for {m} failed: {e}")
+                        continue
+        except Exception as e:
+            logger.warning(f"Failed to warm Ollama model(s): {e}")
+        logger.info("Ollama warmup complete (no successful warmup attempts).")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ImageGenerationRequest
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/schemas/image_schemas.py (Lines 4-51)
+[DEBUG] Code:
+class ImageGenerationRequest(BaseModel):
+    prompt: str = Field(
+        ..., 
+        description="The text prompt describing the image to generate.",
+        min_length=1
+    )
+    negative_prompt: Optional[str] = Field(
+        default="blurry, bad quality, distorted, ugly, watermark",
+        description="What to avoid in the generated image."
+    )
+    width: Optional[int] = Field(
+        default=512, 
+        description="Width of the generated image (must be positive).",
+        gt=0
+    )
+    height: Optional[int] = Field(
+        default=512, 
+        description="Height of the generated image (must be positive).",
+        gt=0
+    )
+    seed: Optional[int] = Field(
+        default=None, 
+        description="Random seed for generation reproducibility."
+    )
+    num_inference_steps: Optional[int] = Field(
+        default=25, 
+        description="Number of denoising/inference steps.",
+        gt=0
+    )
+    guidance_scale: Optional[float] = Field(
+        default=7.5,
+        description="How closely the model follows the prompt (CFG scale).",
+        ge=1.0,
+        le=20.0
+    )
+
+    class Config:
+        json_schema_extra = {
+            "example": {
+                "prompt": "A highly detailed futuristic city at night, cyber-punk style",
+                "negative_prompt": "blurry, bad quality, distorted, ugly, watermark",
+                "width": 512,
+                "height": 512,
+                "seed": 42,
+                "num_inference_steps": 25,
+                "guidance_scale": 7.5
+            }
+        }
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: Config
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/schemas/image_schemas.py (Lines 40-51)
+[DEBUG] Code:
+class Config:
+        json_schema_extra = {
+            "example": {
+                "prompt": "A highly detailed futuristic city at night, cyber-punk style",
+                "negative_prompt": "blurry, bad quality, distorted, ugly, watermark",
+                "width": 512,
+                "height": 512,
+                "seed": 42,
+                "num_inference_steps": 25,
+                "guidance_scale": 7.5
+            }
+        }
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ImageController
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 5-31)
+[DEBUG] Code:
+class ImageController:
+    def __init__(self):
+        self.image_service = ImageService()
+
+    async def generate_image(self, request: ImageGenerationRequest) -> Response:
+        """
+        Controller action to generate image and return it as a binary stream.
+        """
+        image_bytes = await self.image_service.generate_image(request)
+        return Response(content=image_bytes, media_type="image/png")
+
+    async def get_image_ocr(self, file: UploadFile = File(...)) -> dict:
+        """
+        Controller action to perform OCR on the uploaded image using Ollama.
+        """
+        image_bytes = await file.read()
+        ocr_text = await self.image_service.ocr_image(image_bytes)
+        return {"text": ocr_text}
+
+    async def ask_image(self, file: UploadFile = File(...), prompt: str = Form(...)) -> dict:
+        """
+        Controller action to send an image and a user prompt to granite3.2-vision:latest
+        and return the model's text response.
+        """
+        image_bytes = await file.read()
+        answer = await self.image_service.ask_image(image_bytes, prompt)
+        return {"response": answer}
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 6-7)
+[DEBUG] Code:
+def __init__(self):
+        self.image_service = ImageService()
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: generate_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 9-14)
+[DEBUG] Code:
+async def generate_image(self, request: ImageGenerationRequest) -> Response:
+        """
+        Controller action to generate image and return it as a binary stream.
+        """
+        image_bytes = await self.image_service.generate_image(request)
+        return Response(content=image_bytes, media_type="image/png")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: get_image_ocr
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 16-22)
+[DEBUG] Code:
+async def get_image_ocr(self, file: UploadFile = File(...)) -> dict:
+        """
+        Controller action to perform OCR on the uploaded image using Ollama.
+        """
+        image_bytes = await file.read()
+        ocr_text = await self.image_service.ocr_image(image_bytes)
+        return {"text": ocr_text}
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ask_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 24-31)
+[DEBUG] Code:
+async def ask_image(self, file: UploadFile = File(...), prompt: str = Form(...)) -> dict:
+        """
+        Controller action to send an image and a user prompt to granite3.2-vision:latest
+        and return the model's text response.
+        """
+        image_bytes = await file.read()
+        answer = await self.image_service.ask_image(image_bytes, prompt)
+        return {"response": answer}
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ImageService
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 5-147)
+[DEBUG] Code:
+class ImageService:
+    def __init__(self):
+        pass
+
+    def _get_provider(self):
+        """
+        Resolve and instantiate the configured image provider.
+        """
+        provider_name = settings.IMAGE_PROVIDER
+        provider_cls = provider_registry.get(provider_name)
+        
+        # Instantiate with specific configs depending on provider type
+        if provider_name.lower() == "ollama":
+            return provider_cls(
+                base_url=settings.OLLAMA_BASE_URL,
+                model=settings.OLLAMA_MODEL
+            )
+        
+        # Default fallback for other registered providers (e.g., diffusers)
+        return provider_cls()
+
+    async def initialize(self) -> None:
+        """
+        Trigger startup initialization hooks for the active provider.
+        """
+        provider = self._get_provider()
+        if hasattr(provider, "initialize"):
+            await provider.initialize()
+
+    async def generate_image(self, request: ImageGenerationRequest) -> bytes:
+        """
+        Generate image by routing the request to the configured provider.
+        """
+        provider = self._get_provider()
+        
+        # Prepare arguments (filtering out None to use provider default arguments)
+        kwargs = {
+            "width": request.width,
+            "height": request.height,
+            "seed": request.seed,
+            "num_inference_steps": request.num_inference_steps,
+            "negative_prompt": request.negative_prompt,
+            "guidance_scale": request.guidance_scale
+        }
+        filtered_kwargs = {k: v for k, v in kwargs.items() if v is not None}
+        
+        return await provider.generate_image(
+            prompt=request.prompt,
+            **filtered_kwargs
+        )
+
+    async def ocr_image(self, image_bytes: bytes) -> str:
+        """
+        Perform OCR on image bytes using Ollama's deepseek-ocr model.
+        """
+        import base64
+        import httpx
+        from app.core.exceptions import ProviderError
+
+        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
+        ocr_model = settings.OLLAMA_OCR_MODEL
+
+        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+
+        # Try configured model first, then fallback to :latest if no tag was provided.
+        model_candidates = [ocr_model]
+        if ":" not in ocr_model:
+            model_candidates.append(f"{ocr_model}:latest")
+
+        url = f"{base_url}/api/generate"
+        last_error = None
+
+        try:
+            async with httpx.AsyncClient(timeout=300.0) as client:
+                for model in model_candidates:
+                    payload = {
+                        "model": model,
+                        "prompt": "Recognize the text in this image.",
+                        "images": [encoded_image],
+                        "stream": False
+                    }
+
+                    try:
+                        response = await client.post(url, json=payload)
+                        if response.status_code == 200:
+                            result = response.json()
+                            return result.get("response", "").strip()
+
+                        last_error = ProviderError(
+                            "ollama",
+                            f"Ollama server returned status code {response.status_code}: {response.text}"
+                        )
+                        continue
+                    except httpx.RequestError as e:
+                        last_error = ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
+                        continue
+
+            if last_error is not None:
+                raise last_error
+            raise ProviderError("ollama", "Unexpected error occurred during OCR: no response from Ollama server")
+        except Exception as e:
+            if isinstance(e, ProviderError):
+                raise e
+            raise ProviderError("ollama", f"Unexpected error occurred during OCR: {str(e)}")
+
+    async def ask_image(self, image_bytes: bytes, prompt: str) -> str:
+        """
+        Send an image and a user prompt to granite3.2-vision:latest via Ollama
+        and return the model's text response.
+        """
+        import base64
+        import httpx
+        from app.core.exceptions import ProviderError
+
+        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
+        model = "granite3.2-vision:latest"
+        url = f"{base_url}/api/generate"
+
+        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+
+        payload = {
+            "model": model,
+            "prompt": prompt,
+            "images": [encoded_image],
+            "stream": False
+        }
+
+        try:
+            async with httpx.AsyncClient(timeout=300.0) as client:
+                response = await client.post(url, json=payload)
+                if response.status_code == 200:
+                    result = response.json()
+                    return result.get("response", "").strip()
+                raise ProviderError(
+                    "ollama",
+                    f"Ollama server returned status {response.status_code}: {response.text}"
+                )
+        except httpx.RequestError as e:
+            raise ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
+        except Exception as e:
+            if isinstance(e, ProviderError):
+                raise e
+            raise ProviderError("ollama", f"Unexpected error during ask_image: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: __init__
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 6-7)
+[DEBUG] Code:
+def __init__(self):
+        pass
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: _get_provider
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 9-24)
+[DEBUG] Code:
+def _get_provider(self):
+        """
+        Resolve and instantiate the configured image provider.
+        """
+        provider_name = settings.IMAGE_PROVIDER
+        provider_cls = provider_registry.get(provider_name)
+        
+        # Instantiate with specific configs depending on provider type
+        if provider_name.lower() == "ollama":
+            return provider_cls(
+                base_url=settings.OLLAMA_BASE_URL,
+                model=settings.OLLAMA_MODEL
+            )
+        
+        # Default fallback for other registered providers (e.g., diffusers)
+        return provider_cls()
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: initialize
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 26-32)
+[DEBUG] Code:
+async def initialize(self) -> None:
+        """
+        Trigger startup initialization hooks for the active provider.
+        """
+        provider = self._get_provider()
+        if hasattr(provider, "initialize"):
+            await provider.initialize()
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: generate_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 34-54)
+[DEBUG] Code:
+async def generate_image(self, request: ImageGenerationRequest) -> bytes:
+        """
+        Generate image by routing the request to the configured provider.
+        """
+        provider = self._get_provider()
+        
+        # Prepare arguments (filtering out None to use provider default arguments)
+        kwargs = {
+            "width": request.width,
+            "height": request.height,
+            "seed": request.seed,
+            "num_inference_steps": request.num_inference_steps,
+            "negative_prompt": request.negative_prompt,
+            "guidance_scale": request.guidance_scale
+        }
+        filtered_kwargs = {k: v for k, v in kwargs.items() if v is not None}
+        
+        return await provider.generate_image(
+            prompt=request.prompt,
+            **filtered_kwargs
+        )
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ocr_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 56-108)
+[DEBUG] Code:
+async def ocr_image(self, image_bytes: bytes) -> str:
+        """
+        Perform OCR on image bytes using Ollama's deepseek-ocr model.
+        """
+        import base64
+        import httpx
+        from app.core.exceptions import ProviderError
+
+        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
+        ocr_model = settings.OLLAMA_OCR_MODEL
+
+        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+
+        # Try configured model first, then fallback to :latest if no tag was provided.
+        model_candidates = [ocr_model]
+        if ":" not in ocr_model:
+            model_candidates.append(f"{ocr_model}:latest")
+
+        url = f"{base_url}/api/generate"
+        last_error = None
+
+        try:
+            async with httpx.AsyncClient(timeout=300.0) as client:
+                for model in model_candidates:
+                    payload = {
+                        "model": model,
+                        "prompt": "Recognize the text in this image.",
+                        "images": [encoded_image],
+                        "stream": False
+                    }
+
+                    try:
+                        response = await client.post(url, json=payload)
+                        if response.status_code == 200:
+                            result = response.json()
+                            return result.get("response", "").strip()
+
+                        last_error = ProviderError(
+                            "ollama",
+                            f"Ollama server returned status code {response.status_code}: {response.text}"
+                        )
+                        continue
+                    except httpx.RequestError as e:
+                        last_error = ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
+                        continue
+
+            if last_error is not None:
+                raise last_error
+            raise ProviderError("ollama", "Unexpected error occurred during OCR: no response from Ollama server")
+        except Exception as e:
+            if isinstance(e, ProviderError):
+                raise e
+            raise ProviderError("ollama", f"Unexpected error occurred during OCR: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ask_image
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 110-147)
+[DEBUG] Code:
+async def ask_image(self, image_bytes: bytes, prompt: str) -> str:
+        """
+        Send an image and a user prompt to granite3.2-vision:latest via Ollama
+        and return the model's text response.
+        """
+        import base64
+        import httpx
+        from app.core.exceptions import ProviderError
+
+        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
+        model = "granite3.2-vision:latest"
+        url = f"{base_url}/api/generate"
+
+        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+
+        payload = {
+            "model": model,
+            "prompt": prompt,
+            "images": [encoded_image],
+            "stream": False
+        }
+
+        try:
+            async with httpx.AsyncClient(timeout=300.0) as client:
+                response = await client.post(url, json=payload)
+                if response.status_code == 200:
+                    result = response.json()
+                    return result.get("response", "").strip()
+                raise ProviderError(
+                    "ollama",
+                    f"Ollama server returned status {response.status_code}: {response.text}"
+                )
+        except httpx.RequestError as e:
+            raise ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
+        except Exception as e:
+            if isinstance(e, ProviderError):
+                raise e
+            raise ProviderError("ollama", f"Unexpected error during ask_image: {str(e)}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: pdf_to_images
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/tests/pdf_extraction.py (Lines 36-61)
+[DEBUG] Code:
+def pdf_to_images(pdf_path, out_dir):
+    """Try PyMuPDF (fitz) first, then pdf2image if available."""
+    try:
+        import fitz  # PyMuPDF
+        doc = fitz.open(pdf_path)
+        paths = []
+        for i, page in enumerate(doc, start=1):
+            pix = page.get_pixmap(dpi=PDF_DPI)
+            out_path = os.path.join(out_dir, f"page-{i}.png")
+            pix.save(out_path)
+            paths.append(out_path)
+        return paths
+    except Exception:
+        pass
+
+    try:
+        from pdf2image import convert_from_path
+        imgs = convert_from_path(pdf_path, dpi=200)
+        paths = []
+        for i, img in enumerate(imgs, start=1):
+            out_path = os.path.join(out_dir, f"page-{i}.png")
+            img.save(out_path, format="PNG")
+            paths.append(out_path)
+        return paths
+    except Exception as e:
+        raise RuntimeError(f"No PDF renderer available: {e}")
+[DEBUG] --------------------------------------------------
+
+
+[DEBUG] --------------------------------------------------
+[DEBUG] Storing Chunk -> Symbol: ocr_image_file
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/tests/pdf_extraction.py (Lines 64-86)
+[DEBUG] Code:
+def ocr_image_file(path):
+    last_exc = None
+    for attempt in range(1, OCR_RETRIES + 1):
+        with open(path, "rb") as f:
+            files = {"file": (os.path.basename(path), f, "image/png")}
+            try:
+                r = requests.post(OCR_URL, files=files, timeout=OCR_TIMEOUT)
+                r.raise_for_status()
+                try:
+                    j = r.json()
+                    return j.get("text") if isinstance(j, dict) else str(j)
+                except Exception:
+                    return r.text or ""
+            except Exception as e:
+                last_exc = e
+                print(f"OCR request attempt {attempt} failed for {path}: {e}")
+                if attempt < OCR_RETRIES:
+                    import time
+                    backoff = 2 ** attempt
+                    print(f"Retrying after {backoff}s...")
+                    time.sleep(backoff)
+                    continue
+    return f"[ERROR] {last_exc}"
+[DEBUG] --------------------------------------------------
 
 
 [DEBUG] --------------------------------------------------
 [DEBUG] Storing Chunk -> Symbol: main
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 5-500)
+[DEBUG] File: /Users/harshitchoudhary/Tech2go/mediakit-ai/tests/pdf_extraction.py (Lines 91-121)
 [DEBUG] Code:
-def main(page: ft.Page):
-    page.title = "Code Next AI"
-    page.theme_mode = ft.ThemeMode.DARK
-    page.padding = 0
-    page.spacing = 0
-    page.window_width = 1400
-    page.window_height = 860
-
-    # ─────────────────────────────────────────────
-    # State
-    # ─────────────────────────────────────────────
-    current_open_file = {"path": None}
-
-    # ─────────────────────────────────────────────
-    # MIDDLE PANE: Code Editor
-    # ─────────────────────────────────────────────
-    editor_tab_label = ft.Text(
-        "No file open",
-        size=12,
-        color=ft.Colors.ON_SURFACE_VARIANT,
-        italic=True
-    )
-
-    code_markdown = ft.Markdown(
-        "",
-        selectable=True,
-        extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
-        code_theme="atom-one-dark",
-        expand=True,
-    )
-
-    editor_placeholder = ft.Container(
-        content=ft.Column(
-            [
-                ft.Icon(ft.Icons.CODE, size=64, color=ft.Colors.OUTLINE),
-                ft.Text(
-                    "Select a file from the explorer to view it here",
-                    color=ft.Colors.OUTLINE,
-                    size=14,
-                ),
-            ],
-            alignment=ft.MainAxisAlignment.CENTER,
-            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-        ),
-        expand=True,
-        alignment=ft.Alignment(0, 0),
-    )
-
-    editor_body = ft.Stack(
-        [editor_placeholder, ft.Container(content=code_markdown, expand=True, visible=False, padding=20)],
-        expand=True,
-    )
-
-    def open_file_in_editor(file_path_str: str):
-        try:
-            path = Path(file_path_str)
-            content = path.read_text(encoding="utf-8")
-            ext_map = {
-                ".py": "python", ".js": "javascript", ".ts": "typescript",
-                ".tsx": "tsx", ".jsx": "jsx", ".json": "json",
-                ".md": "markdown", ".html": "html", ".css": "css",
-                ".sh": "bash", ".yaml": "yaml", ".yml": "yaml",
-            }
-            lang = ext_map.get(path.suffix.lower(), "")
-            code_markdown.value = f"```{lang}\n{content}\n```"
-            editor_tab_label.value = path.name
-            editor_tab_label.italic = False
-            editor_tab_label.color = ft.Colors.ON_SURFACE
-            editor_body.controls[0].visible = False
-            editor_body.controls[1].visible = True
-            current_open_file["path"] = file_path_str
-            page.update()
-        except Exception as ex:
-            editor_tab_label.value = f"Error: {ex}"
-            page.update()
-
-    editor_pane = ft.Container(
-        expand=True,
-        bgcolor=ft.Colors.SURFACE,
-        content=ft.Column(
-            [
-                ft.Container(
-                    bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                    padding=ft.Padding(left=16, right=16, top=8, bottom=8),
-                    content=ft.Row([
-                        ft.Icon(ft.Icons.INSERT_DRIVE_FILE_OUTLINED, size=14, color=ft.Colors.ON_SURFACE_VARIANT),
-                        editor_tab_label,
-                    ], spacing=6),
-                ),
-                ft.Divider(height=1, color=ft.Colors.OUTLINE),
-                ft.ListView(
-                    controls=[editor_body],
-                    expand=True,
-                    auto_scroll=False,
-                ),
-            ],
-            spacing=0,
-            expand=True,
-        ),
-    )
-
-    # ─────────────────────────────────────────────
-    # RIGHT PANE: Chat
-    # ─────────────────────────────────────────────
-    chat_list = ft.ListView(expand=True, spacing=12, auto_scroll=True, padding=16)
-
-    def add_user_message(text: str):
-        """Adds the user bubble immediately."""
-        chat_list.controls.append(
-            ft.Row(
-                [
-                    ft.Container(
-                        content=ft.Text(text, selectable=True),
-                        bgcolor=ft.Colors.PRIMARY_CONTAINER,
-                        padding=14,
-                        border_radius=10,
-                        width=380,
-                    )
-                ],
-                alignment=ft.MainAxisAlignment.END,
-            )
-        )
-        page.update()
-
-    def add_thinking_bubble():
-        """Adds a temporary 'Thinking…' spinner bubble and returns it so we can remove it later."""
-        bubble = ft.Row(
-            [
-                ft.Container(
-                    content=ft.Row(
-                        [
-                            ft.ProgressRing(width=14, height=14, stroke_width=2),
-                            ft.Text("Thinking…", size=13, color=ft.Colors.ON_SURFACE_VARIANT),
-                        ],
-                        spacing=8,
-                    ),
-                    bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                    padding=14,
-                    border_radius=10,
-                )
-            ],
-            alignment=ft.MainAxisAlignment.START,
-        )
-        chat_list.controls.append(bubble)
-        page.update()
-        return bubble
-
-    def add_agent_answer(answer_text: str):
-        """Adds the final LLM answer bubble."""
-        chat_list.controls.append(
-            ft.Row(
-                [
-                    ft.Container(
-                        content=ft.Markdown(
-                            answer_text,
-                            selectable=True,
-                            extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
-                            code_theme="atom-one-dark",
-                        ),
-                        bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                        padding=14,
-                        border_radius=10,
-                        expand=True,
-                    )
-                ],
-                alignment=ft.MainAxisAlignment.START,
-            )
-        )
-        page.update()
-
-    def add_references(results, current_repo_path: str):
-        """Adds collapsible reference panels using ExpansionTile."""
-        if not results:
-            return
-
-        tiles = []
-        for i, res in enumerate(results, 1):
-            try:
-                rel_path = Path(res["file_path"]).relative_to(Path(current_repo_path).resolve())
-            except ValueError:
-                rel_path = res["file_path"]
-
-            code_block = ft.Markdown(
-                f"```python\n{res['code']}\n```",
-                selectable=True,
-                extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
-                code_theme="atom-one-dark",
-            )
-
-            tile = ft.ExpansionTile(
-                title=ft.Text(
-                    f"{i}. {res['symbol_name']}",
-                    size=12,
-                    weight=ft.FontWeight.W_600,
-                ),
-                subtitle=ft.Text(
-                    f"{rel_path}  ·  Lines {res['start_line']}–{res['end_line']}",
-                    size=11,
-                    color=ft.Colors.ON_SURFACE_VARIANT,
-                ),
-                controls=[
-                    ft.Container(content=code_block, padding=ft.Padding(left=8, right=8, top=4, bottom=8))
-                ],
-            )
-            tiles.append(tile)
-
-        refs_container = ft.Container(
-            content=ft.Column(
-                [
-                    ft.Text("References", size=12, weight=ft.FontWeight.W_600, color=ft.Colors.ON_SURFACE_VARIANT),
-                    *tiles,
-                ],
-                spacing=4,
-            ),
-            bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-            border_radius=10,
-            padding=10,
-        )
-
-        chat_list.controls.append(
-            ft.Row([refs_container], alignment=ft.MainAxisAlignment.START)
-        )
-        page.update()
-
-    def add_simple_message(text: str):
-        """Adds a plain text agent message."""
-        chat_list.controls.append(
-            ft.Row(
-                [
-                    ft.Container(
-                        content=ft.Text(text, selectable=True),
-                        bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                        padding=14,
-                        border_radius=10,
-                    )
-                ],
-                alignment=ft.MainAxisAlignment.START,
-            )
-        )
-        page.update()
-
-    def handle_query(e):
-        current_repo_path = repo_path_input.value
-        if not current_repo_path:
-            add_simple_message("Please enter a repository path and index it first.")
-            return
-
-        query = query_input.value.strip()
-        if not query or query_input.disabled:
-            return
-
-        query_input.disabled = True
-        send_btn.disabled = True
-        query_input.value = ""
-        page.update()
-
-        # 1. Show user bubble immediately
-        add_user_message(query)
-
-        # 2. Show "Thinking…" spinner immediately
-        thinking_bubble = add_thinking_bubble()
-
-        try:
-            selected_model = model_dropdown.value
-            answer, results = query_repo(current_repo_path, query, model_name=selected_model)
-
-            # 3. Remove the thinking bubble
-            chat_list.controls.remove(thinking_bubble)
-
-            # 4. Show LLM answer
-            add_agent_answer(answer)
-
-            # 5. Show collapsible references
-            add_references(results, current_repo_path)
-
-        except Exception as ex:
-            # Safely remove thinking bubble if still present
-            if thinking_bubble in chat_list.controls:
-                chat_list.controls.remove(thinking_bubble)
-            add_simple_message(f"Error during search: {ex}")
-        finally:
-            query_input.disabled = False
-            send_btn.disabled = False
-            query_input.focus()
-            page.update()
-
-    send_btn = ft.IconButton(
-        icon=ft.Icons.SEND_ROUNDED,
-        icon_color=ft.Colors.PRIMARY,
-        on_click=handle_query,
-    )
-    query_input = ft.TextField(
-        hint_text="Ask a question about the codebase...",
-        expand=True,
-        on_submit=handle_query,
-        border_radius=20,
-        filled=True,
-    )
-    model_dropdown = ft.Dropdown(
-        tooltip="Select LLM model",
-        options=[
-            ft.dropdown.Option("qwen2.5:7b"),
-            ft.dropdown.Option("phi3:mini"),
-            ft.dropdown.Option("gemma4:latest"),
-        ],
-        value="qwen2.5:7b",
-        width=140,
-        bgcolor=ft.Colors.SURFACE,
-        text_size=12,
-    )
-
-    chat_pane = ft.Container(
-        width=460,
-        bgcolor=ft.Colors.SURFACE,
-        content=ft.Column(
-            [
-                # Chat header
-                ft.Container(
-                    bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                    padding=ft.Padding(left=16, right=16, top=8, bottom=8),
-                    content=ft.Row([
-                        ft.Icon(ft.Icons.CHAT_BUBBLE_OUTLINE, size=14, color=ft.Colors.ON_SURFACE_VARIANT),
-                        ft.Text("AI Chat", size=12, color=ft.Colors.ON_SURFACE_VARIANT),
-                    ], spacing=6),
-                ),
-                ft.Divider(height=1, color=ft.Colors.OUTLINE),
-                # Messages
-                chat_list,
-                ft.Divider(height=1, color=ft.Colors.OUTLINE),
-                # Input bar with model dropdown
-                ft.Container(
-                    padding=ft.Padding(left=10, right=10, top=8, bottom=8),
-                    bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                    content=ft.Column(
-                        [
-                            ft.Row(
-                                [
-                                    ft.Icon(ft.Icons.SMART_TOY_OUTLINED, size=14, color=ft.Colors.ON_SURFACE_VARIANT),
-                                    model_dropdown,
-                                ],
-                                spacing=4,
-                            ),
-                            ft.Row([query_input, send_btn], spacing=4),
-                        ],
-                        spacing=6,
-                    ),
-                ),
-            ],
-            spacing=0,
-            expand=True,
-        ),
-    )
-
-    # ─────────────────────────────────────────────
-    # LEFT PANE: Sidebar
-    # ─────────────────────────────────────────────
-    repo_path_input = ft.TextField(
-        label="Repository Path",
-        hint_text="e.g. /Users/you/my-project",
-        width=240,
-        bgcolor=ft.Colors.SURFACE,
-        text_size=12,
-    )
-
-    index_status_text = ft.Text("", size=11, color=ft.Colors.ON_SURFACE_VARIANT, italic=True)
-
-    file_list_view = ft.ListView(expand=True, spacing=2, auto_scroll=False)
-
-    file_explorer_container = ft.Container(
-        content=file_list_view,
-        expand=True,
-        bgcolor=ft.Colors.SURFACE,
-        border_radius=5,
-        padding=8,
-        visible=False,
-    )
-
-    def on_select_folder_click(e):
-        import subprocess
-        try:
-            script = 'tell application "System Events" to activate\ntell application "System Events" to return POSIX path of (choose folder with prompt "Select Codebase Folder")'
-            result = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
-            if result.returncode == 0:
-                repo_path_input.value = result.stdout.strip()
-                index_status_text.value = ""
-                file_explorer_container.visible = False
-                page.update()
-        except Exception as ex:
-            add_simple_message(f"Could not open folder picker: {ex}")
-
-    def on_index_click(e):
-        current_repo_path = repo_path_input.value
-        if not current_repo_path:
-            add_simple_message("Please enter a repository path first.")
-            return
-
-        index_btn.disabled = True
-        index_btn.text = "Indexing..."
-        index_status_text.value = "⏳ Scanning files…"
-        file_explorer_container.visible = False
-        page.update()
-
-        try:
-            index_status_text.value = "⏳ Parsing & embedding chunks…"
-            page.update()
-
-            chunks = build_index(current_repo_path)
-
-            index_status_text.value = "⏳ Building file explorer…"
-            page.update()
-
-            from backend.retrieval.scanner import FileScanner
-            scanner = FileScanner(Path(current_repo_path))
-            files = scanner.scan()
-
-            file_list_view.controls.clear()
-
-            def create_click_handler(p):
-                return lambda e: open_file_in_editor(p)
-
-            for f in files:
-                rel_path = f.relative_to(Path(current_repo_path))
-                file_path_str = str(f.resolve())
-
-                file_item = ft.Container(
-                    content=ft.Row(
-                        [
-                            ft.Icon(ft.Icons.INSERT_DRIVE_FILE_OUTLINED, size=13, color=ft.Colors.ON_SURFACE_VARIANT),
-                            ft.Text(str(rel_path), size=12, no_wrap=True, overflow=ft.TextOverflow.ELLIPSIS),
-                        ],
-                        spacing=6,
-                    ),
-                    on_click=create_click_handler(file_path_str),
-                    ink=True,
-                    padding=ft.Padding(left=8, right=8, top=5, bottom=5),
-                    border_radius=4,
-                )
-                file_list_view.controls.append(file_item)
-
-            file_explorer_container.visible = True
-            index_status_text.value = f"✅ {chunks} chunks indexed"
-            add_agent_answer(f"✅ Indexed **{chunks}** chunks from `{current_repo_path}`. Ready to answer questions!")
-        except Exception as ex:
-            index_status_text.value = f"❌ Indexing failed"
-            add_simple_message(f"Error during indexing: {ex}")
-
-        index_btn.disabled = False
-        index_btn.text = "Index Repository"
-        page.update()
-
-    select_folder_btn = ft.ElevatedButton(
-        "Browse Folder...",
-        icon=ft.Icons.FOLDER_OPEN,
-        on_click=on_select_folder_click,
-        width=240,
-    )
-    index_btn = ft.ElevatedButton("Index Repository", on_click=on_index_click, width=200)
-
-    sidebar = ft.Container(
-        width=270,
-        bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-        padding=ft.Padding(left=12, right=12, top=12, bottom=12),
-        content=ft.Column(
-            [
-                ft.Text("Code Next AI", size=20, weight=ft.FontWeight.BOLD),
-                ft.Divider(height=20),
-                ft.Text("Workspace", size=11, weight=ft.FontWeight.W_600, color=ft.Colors.ON_SURFACE_VARIANT),
-                select_folder_btn,
-                repo_path_input,
-                index_btn,
-                index_status_text,
-                ft.Divider(height=12),
-                ft.Text("Explorer", size=11, weight=ft.FontWeight.W_600, color=ft.Colors.ON_SURFACE_VARIANT),
-                file_explorer_container,
-            ],
-            spacing=8,
-            expand=True,
-        ),
-    )
-
-    # ─────────────────────────────────────────────
-    # ROOT LAYOUT: 3 panes
-    # ─────────────────────────────────────────────
-    page.add(
-        ft.Row(
-            [
-                sidebar,
-                ft.VerticalDivider(width=1, color=ft.Colors.OUTLINE),
-                editor_pane,
-                ft.VerticalDivider(width=1, color=ft.Colors.OUTLINE),
-                chat_pane,
-            ],
-            expand=True,
-            spacing=0,
-        )
-    )
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: open_file_in_editor
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 58-79)
-[DEBUG] Code:
-def open_file_in_editor(file_path_str: str):
-        try:
-            path = Path(file_path_str)
-            content = path.read_text(encoding="utf-8")
-            ext_map = {
-                ".py": "python", ".js": "javascript", ".ts": "typescript",
-                ".tsx": "tsx", ".jsx": "jsx", ".json": "json",
-                ".md": "markdown", ".html": "html", ".css": "css",
-                ".sh": "bash", ".yaml": "yaml", ".yml": "yaml",
-            }
-            lang = ext_map.get(path.suffix.lower(), "")
-            code_markdown.value = f"```{lang}\n{content}\n```"
-            editor_tab_label.value = path.name
-            editor_tab_label.italic = False
-            editor_tab_label.color = ft.Colors.ON_SURFACE
-            editor_body.controls[0].visible = False
-            editor_body.controls[1].visible = True
-            current_open_file["path"] = file_path_str
-            page.update()
-        except Exception as ex:
-            editor_tab_label.value = f"Error: {ex}"
-            page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: add_user_message
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 111-127)
-[DEBUG] Code:
-def add_user_message(text: str):
-        """Adds the user bubble immediately."""
-        chat_list.controls.append(
-            ft.Row(
-                [
-                    ft.Container(
-                        content=ft.Text(text, selectable=True),
-                        bgcolor=ft.Colors.PRIMARY_CONTAINER,
-                        padding=14,
-                        border_radius=10,
-                        width=380,
-                    )
-                ],
-                alignment=ft.MainAxisAlignment.END,
-            )
-        )
-        page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: add_thinking_bubble
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 129-150)
-[DEBUG] Code:
-def add_thinking_bubble():
-        """Adds a temporary 'Thinking…' spinner bubble and returns it so we can remove it later."""
-        bubble = ft.Row(
-            [
-                ft.Container(
-                    content=ft.Row(
-                        [
-                            ft.ProgressRing(width=14, height=14, stroke_width=2),
-                            ft.Text("Thinking…", size=13, color=ft.Colors.ON_SURFACE_VARIANT),
-                        ],
-                        spacing=8,
-                    ),
-                    bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                    padding=14,
-                    border_radius=10,
-                )
-            ],
-            alignment=ft.MainAxisAlignment.START,
-        )
-        chat_list.controls.append(bubble)
-        page.update()
-        return bubble
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: add_agent_answer
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 152-173)
-[DEBUG] Code:
-def add_agent_answer(answer_text: str):
-        """Adds the final LLM answer bubble."""
-        chat_list.controls.append(
-            ft.Row(
-                [
-                    ft.Container(
-                        content=ft.Markdown(
-                            answer_text,
-                            selectable=True,
-                            extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
-                            code_theme="atom-one-dark",
-                        ),
-                        bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                        padding=14,
-                        border_radius=10,
-                        expand=True,
-                    )
-                ],
-                alignment=ft.MainAxisAlignment.START,
-            )
-        )
-        page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: add_references
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 175-227)
-[DEBUG] Code:
-def add_references(results, current_repo_path: str):
-        """Adds collapsible reference panels using ExpansionTile."""
-        if not results:
-            return
-
-        tiles = []
-        for i, res in enumerate(results, 1):
-            try:
-                rel_path = Path(res["file_path"]).relative_to(Path(current_repo_path).resolve())
-            except ValueError:
-                rel_path = res["file_path"]
-
-            code_block = ft.Markdown(
-                f"```python\n{res['code']}\n```",
-                selectable=True,
-                extension_set=ft.MarkdownExtensionSet.GITHUB_WEB,
-                code_theme="atom-one-dark",
-            )
-
-            tile = ft.ExpansionTile(
-                title=ft.Text(
-                    f"{i}. {res['symbol_name']}",
-                    size=12,
-                    weight=ft.FontWeight.W_600,
-                ),
-                subtitle=ft.Text(
-                    f"{rel_path}  ·  Lines {res['start_line']}–{res['end_line']}",
-                    size=11,
-                    color=ft.Colors.ON_SURFACE_VARIANT,
-                ),
-                controls=[
-                    ft.Container(content=code_block, padding=ft.Padding(left=8, right=8, top=4, bottom=8))
-                ],
-            )
-            tiles.append(tile)
-
-        refs_container = ft.Container(
-            content=ft.Column(
-                [
-                    ft.Text("References", size=12, weight=ft.FontWeight.W_600, color=ft.Colors.ON_SURFACE_VARIANT),
-                    *tiles,
-                ],
-                spacing=4,
-            ),
-            bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-            border_radius=10,
-            padding=10,
-        )
-
-        chat_list.controls.append(
-            ft.Row([refs_container], alignment=ft.MainAxisAlignment.START)
-        )
-        page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: add_simple_message
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 229-244)
-[DEBUG] Code:
-def add_simple_message(text: str):
-        """Adds a plain text agent message."""
-        chat_list.controls.append(
-            ft.Row(
-                [
-                    ft.Container(
-                        content=ft.Text(text, selectable=True),
-                        bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
-                        padding=14,
-                        border_radius=10,
-                    )
-                ],
-                alignment=ft.MainAxisAlignment.START,
-            )
-        )
-        page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: handle_query
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 246-289)
-[DEBUG] Code:
-def handle_query(e):
-        current_repo_path = repo_path_input.value
-        if not current_repo_path:
-            add_simple_message("Please enter a repository path and index it first.")
-            return
-
-        query = query_input.value.strip()
-        if not query or query_input.disabled:
-            return
-
-        query_input.disabled = True
-        send_btn.disabled = True
-        query_input.value = ""
-        page.update()
-
-        # 1. Show user bubble immediately
-        add_user_message(query)
-
-        # 2. Show "Thinking…" spinner immediately
-        thinking_bubble = add_thinking_bubble()
-
-        try:
-            selected_model = model_dropdown.value
-            answer, results = query_repo(current_repo_path, query, model_name=selected_model)
-
-            # 3. Remove the thinking bubble
-            chat_list.controls.remove(thinking_bubble)
-
-            # 4. Show LLM answer
-            add_agent_answer(answer)
-
-            # 5. Show collapsible references
-            add_references(results, current_repo_path)
-
-        except Exception as ex:
-            # Safely remove thinking bubble if still present
-            if thinking_bubble in chat_list.controls:
-                chat_list.controls.remove(thinking_bubble)
-            add_simple_message(f"Error during search: {ex}")
-        finally:
-            query_input.disabled = False
-            send_btn.disabled = False
-            query_input.focus()
-            page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: on_select_folder_click
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 382-393)
-[DEBUG] Code:
-def on_select_folder_click(e):
-        import subprocess
-        try:
-            script = 'tell application "System Events" to activate\ntell application "System Events" to return POSIX path of (choose folder with prompt "Select Codebase Folder")'
-            result = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
-            if result.returncode == 0:
-                repo_path_input.value = result.stdout.strip()
-                index_status_text.value = ""
-                file_explorer_container.visible = False
-                page.update()
-        except Exception as ex:
-            add_simple_message(f"Could not open folder picker: {ex}")
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: on_index_click
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 395-453)
-[DEBUG] Code:
-def on_index_click(e):
-        current_repo_path = repo_path_input.value
-        if not current_repo_path:
-            add_simple_message("Please enter a repository path first.")
-            return
-
-        index_btn.disabled = True
-        index_btn.text = "Indexing..."
-        index_status_text.value = "⏳ Scanning files…"
-        file_explorer_container.visible = False
-        page.update()
-
-        try:
-            index_status_text.value = "⏳ Parsing & embedding chunks…"
-            page.update()
-
-            chunks = build_index(current_repo_path)
-
-            index_status_text.value = "⏳ Building file explorer…"
-            page.update()
-
-            from backend.retrieval.scanner import FileScanner
-            scanner = FileScanner(Path(current_repo_path))
-            files = scanner.scan()
-
-            file_list_view.controls.clear()
-
-            def create_click_handler(p):
-                return lambda e: open_file_in_editor(p)
-
-            for f in files:
-                rel_path = f.relative_to(Path(current_repo_path))
-                file_path_str = str(f.resolve())
-
-                file_item = ft.Container(
-                    content=ft.Row(
-                        [
-                            ft.Icon(ft.Icons.INSERT_DRIVE_FILE_OUTLINED, size=13, color=ft.Colors.ON_SURFACE_VARIANT),
-                            ft.Text(str(rel_path), size=12, no_wrap=True, overflow=ft.TextOverflow.ELLIPSIS),
-                        ],
-                        spacing=6,
-                    ),
-                    on_click=create_click_handler(file_path_str),
-                    ink=True,
-                    padding=ft.Padding(left=8, right=8, top=5, bottom=5),
-                    border_radius=4,
-                )
-                file_list_view.controls.append(file_item)
-
-            file_explorer_container.visible = True
-            index_status_text.value = f"✅ {chunks} chunks indexed"
-            add_agent_answer(f"✅ Indexed **{chunks}** chunks from `{current_repo_path}`. Ready to answer questions!")
-        except Exception as ex:
-            index_status_text.value = f"❌ Indexing failed"
-            add_simple_message(f"Error during indexing: {ex}")
-
-        index_btn.disabled = False
-        index_btn.text = "Index Repository"
-        page.update()
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: create_click_handler
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/app.py (Lines 422-423)
-[DEBUG] Code:
-def create_click_handler(p):
-                return lambda e: open_file_in_editor(p)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: load_settings
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/main.py (Lines 10-17)
-[DEBUG] Code:
-def load_settings():
-    settings_path = Path("settings.json")
-    if settings_path.exists():
-        try:
-            with open(settings_path, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return {}
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: build_index
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/main.py (Lines 33-96)
-[DEBUG] Code:
-def build_index(repo_path: str):
-    """
-    Scans the repository, extracts symbols, generates embeddings, and stores them.
-    """
-    repo_path_obj = Path(repo_path).expanduser().resolve()
-    print(f"[*] Scanning repository: {repo_path_obj} ...")
-    
-    scanner = FileScanner(repo_path_obj)
-    files = scanner.scan()
-    print(f"[*] Found {len(files)} valid source files.")
-
-    ast_parser = ASTParser(log_ast_parser=LOG_AST_PARSER)
-    ts_parser = TreeSitterParser()
-    chunker = ChunkBuilder()
-    embedder = OllamaEmbedder()
-    vector_store = ChromaVectorStore()
-    
-    print("[*] Purging previous index...")
-    vector_store.clear()
-    
-    if LOG_CHUNKS:
-        with open("chunks_log.txt", "w", encoding="utf-8") as f:
-            f.write(f"=== CHUNK LOG for {repo_path_obj} ===\n\n")
-
-    total_chunks = 0
-    for i, file in enumerate(files):
-        print(f"  [{i+1}/{len(files)}] Parsing {file.name} ...")
-        if file.suffix == '.py':
-            symbols = ast_parser.parse_file(file)
-            if LOG_AST_PARSER:
-                with open("log.txt", "a", encoding="utf-8") as log_f:
-                    log_f.write(f"--- Symbols for {file.name} ---\n")
-                    log_f.write(json.dumps(symbols, indent=4) + "\n\n")
-        else:
-            symbols = ts_parser.parse_file(file)
-            
-        if not symbols:
-            continue
-        
-        chunks = chunker.build_chunks(file, symbols)
-        if not chunks:
-            continue
-            
-        # Generate embeddings and assign to chunks
-        for chunk in chunks:
-            chunk.embedding = embedder.embed_text(chunk.code)
-            
-            if LOG_CHUNKS:
-                log_msg = (
-                    f"\n[DEBUG] --------------------------------------------------\n"
-                    f"[DEBUG] Storing Chunk -> Symbol: {chunk.symbol_name}\n"
-                    f"[DEBUG] File: {chunk.file_path} (Lines {chunk.start_line}-{chunk.end_line})\n"
-                    f"[DEBUG] Code:\n{chunk.code}\n"
-                    f"[DEBUG] --------------------------------------------------\n"
-                )
-                print(log_msg)
-                with open("chunks_log.txt", "a", encoding="utf-8") as f:
-                    f.write(log_msg + "\n")
-            
-        vector_store.add_chunks(chunks)
-        total_chunks += len(chunks)
-
-    print(f"[*] Indexing complete. Indexed {total_chunks} code chunks into ChromaDB.")
-    return total_chunks
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: query_repo
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/main.py (Lines 98-121)
-[DEBUG] Code:
-def query_repo(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
-    """
-    Executes a hybrid search query against the indexed repository.
-    """
-    repo_path_obj = Path(repo_path).expanduser().resolve()
-    print(f"\n==================================================")
-    print(f"QUERY:\n\"{query}\"\n")
-    print(f"RESULTS:")
-    
-    embedder = OllamaEmbedder()
-    vector_store = ChromaVectorStore()
-    
-    semantic_search = SemanticSearch(embedder, vector_store)
-    keyword_search = KeywordSearch(repo_path_obj)
-    reranker = Reranker()
-    
-    hybrid_search = HybridSearch(semantic_search, keyword_search, reranker)
-    
-    results = hybrid_search.search(query, top_k=5)
-    
-    llm = OllamaLLM(model_name=model_name)
-    answer = llm.generate_answer(query, results)
-    
-    return answer, results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: CodeChunk
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/models/chunk.py (Lines 5-36)
-[DEBUG] Code:
-class CodeChunk:
-    """
-    Represents a semantic chunk of code extracted from a source file.
-    """
-    chunk_id: str
-    file_path: str
-    symbol_name: str
-    chunk_type: str  # e.g., "function", "class"
-    start_line: int
-    end_line: int
-    code: str
-    docstring: Optional[str] = None
-    embedding: Optional[List[float]] = None
-
-    def to_metadata(self) -> dict:
-        """
-        Returns a dictionary suitable for ChromaDB metadata payload.
-        Chroma metadata values must be strings, ints, or floats.
-        """
-        return {
-            "chunk_id": self.chunk_id,
-            "file_path": self.file_path,
-            "symbol_name": self.symbol_name,
-            "chunk_type": self.chunk_type,
-            "start_line": self.start_line,
-            "end_line": self.end_line,
-            "has_docstring": bool(self.docstring)
-        }
-
-    def to_dict(self) -> dict:
-        """Serializes the chunk into a dictionary."""
-        return asdict(self)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: to_metadata
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/models/chunk.py (Lines 19-32)
-[DEBUG] Code:
-def to_metadata(self) -> dict:
-        """
-        Returns a dictionary suitable for ChromaDB metadata payload.
-        Chroma metadata values must be strings, ints, or floats.
-        """
-        return {
-            "chunk_id": self.chunk_id,
-            "file_path": self.file_path,
-            "symbol_name": self.symbol_name,
-            "chunk_type": self.chunk_type,
-            "start_line": self.start_line,
-            "end_line": self.end_line,
-            "has_docstring": bool(self.docstring)
-        }
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: to_dict
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/models/chunk.py (Lines 34-36)
-[DEBUG] Code:
-def to_dict(self) -> dict:
-        """Serializes the chunk into a dictionary."""
-        return asdict(self)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: FileScanner
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/scanner.py (Lines 5-45)
-[DEBUG] Code:
-class FileScanner:
-    """
-    Recursively scans a repository for source files, ignoring specified directories.
-    """
-    DEFAULT_IGNORES = {
-        ".git", "node_modules", "venv", "env", ".venv",
-        "dist", "build", "__pycache__", ".pytest_cache"
-    }
-
-    def __init__(self, root_dir: str | Path, ignored_dirs: Optional[Set[str]] = None):
-        """
-        Initializes the scanner with a root directory and a list of directories to ignore.
-        """
-        self.root_dir = Path(root_dir)
-        self.ignored_dirs = ignored_dirs if ignored_dirs is not None else self.DEFAULT_IGNORES
-
-    def scan(self, extensions: Optional[Set[str]] = None) -> List[Path]:
-        """
-        Scan the repository and return a list of valid file paths.
-        
-        Args:
-            extensions: Set of valid file extensions (e.g., {".py"}). Defaults to {".py"}.
-            
-        Returns:
-            A list of Path objects representing the discovered source files.
-        """
-        if extensions is None:
-            extensions = {".py", ".js", ".jsx", ".ts", ".tsx"}
-
-        valid_files = []
-
-        for current_path, dirs, files in os.walk(self.root_dir):
-            # Modify dirs in-place to prevent os.walk from descending into ignored directories
-            dirs[:] = [d for d in dirs if d not in self.ignored_dirs and not d.startswith('.')]
-
-            for file in files:
-                file_path = Path(current_path) / file
-                if file_path.suffix in extensions:
-                    valid_files.append(file_path)
-
-        return valid_files
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/scanner.py (Lines 14-19)
-[DEBUG] Code:
-def __init__(self, root_dir: str | Path, ignored_dirs: Optional[Set[str]] = None):
-        """
-        Initializes the scanner with a root directory and a list of directories to ignore.
-        """
-        self.root_dir = Path(root_dir)
-        self.ignored_dirs = ignored_dirs if ignored_dirs is not None else self.DEFAULT_IGNORES
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: scan
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/scanner.py (Lines 21-45)
-[DEBUG] Code:
-def scan(self, extensions: Optional[Set[str]] = None) -> List[Path]:
-        """
-        Scan the repository and return a list of valid file paths.
-        
-        Args:
-            extensions: Set of valid file extensions (e.g., {".py"}). Defaults to {".py"}.
-            
-        Returns:
-            A list of Path objects representing the discovered source files.
-        """
-        if extensions is None:
-            extensions = {".py", ".js", ".jsx", ".ts", ".tsx"}
-
-        valid_files = []
-
-        for current_path, dirs, files in os.walk(self.root_dir):
-            # Modify dirs in-place to prevent os.walk from descending into ignored directories
-            dirs[:] = [d for d in dirs if d not in self.ignored_dirs and not d.startswith('.')]
-
-            for file in files:
-                file_path = Path(current_path) / file
-                if file_path.suffix in extensions:
-                    valid_files.append(file_path)
-
-        return valid_files
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: HybridSearch
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/hybrid_search.py (Lines 7-38)
-[DEBUG] Code:
-class HybridSearch:
-    """
-    Coordinates semantic search, keyword search, and reranking to produce final results.
-    """
-    
-    def __init__(self, semantic_search: SemanticSearch, keyword_search: KeywordSearch, reranker: Reranker):
-        self.semantic_search = semantic_search
-        self.keyword_search = keyword_search
-        self.reranker = reranker
-
-    def search(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
-        """
-        Executes the hybrid search pipeline.
-        
-        Args:
-            query: The user's natural language query.
-            top_k: Number of final ranked results to return.
-            
-        Returns:
-            A list of ranked result dictionaries containing code chunks and metadata.
-        """
-        # 1. Get semantic results (fetch more than top_k to give the reranker room to work)
-        semantic_results = self.semantic_search.search(query, top_k=top_k * 3)
-        
-        # 2. Get keyword results
-        keyword_results = self.keyword_search.search(query, top_k=top_k * 3)
-        
-        # 3. Rerank semantic results using keyword context
-        ranked_results = self.reranker.rank(query, semantic_results, keyword_results)
-        
-        # 4. Return the top K results
-        return ranked_results[:top_k]
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/hybrid_search.py (Lines 12-15)
-[DEBUG] Code:
-def __init__(self, semantic_search: SemanticSearch, keyword_search: KeywordSearch, reranker: Reranker):
-        self.semantic_search = semantic_search
-        self.keyword_search = keyword_search
-        self.reranker = reranker
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: search
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/hybrid_search.py (Lines 17-38)
-[DEBUG] Code:
-def search(self, query: str, top_k: int = 5) -> List[Dict[str, Any]]:
-        """
-        Executes the hybrid search pipeline.
-        
-        Args:
-            query: The user's natural language query.
-            top_k: Number of final ranked results to return.
-            
-        Returns:
-            A list of ranked result dictionaries containing code chunks and metadata.
-        """
-        # 1. Get semantic results (fetch more than top_k to give the reranker room to work)
-        semantic_results = self.semantic_search.search(query, top_k=top_k * 3)
-        
-        # 2. Get keyword results
-        keyword_results = self.keyword_search.search(query, top_k=top_k * 3)
-        
-        # 3. Rerank semantic results using keyword context
-        ranked_results = self.reranker.rank(query, semantic_results, keyword_results)
-        
-        # 4. Return the top K results
-        return ranked_results[:top_k]
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: Reranker
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/reranker.py (Lines 4-57)
-[DEBUG] Code:
-class Reranker:
-    """
-    Scores and ranks the combined results from semantic and keyword searches.
-    """
-    
-    def rank(self, query: str, semantic_results: List[Dict[str, Any]], keyword_results: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Ranks results based on semantic similarity, exact keyword matches in the file,
-        and symbol name matching.
-        """
-        # Create a set of files matched by keyword search for O(1) lookup
-        keyword_matched_files = {kw_res['file_path'] for kw_res in keyword_results}
-        
-        # Lowercase query for symbol/filename matching
-        query_lower = query.lower()
-        
-        ranked_results = []
-        
-        for result in semantic_results:
-            metadata = result['metadata']
-            file_path = metadata['file_path']
-            symbol_name = metadata['symbol_name']
-            
-            # Base score is semantic similarity (scaled up slightly for easier reading)
-            final_score = result['score'] * 10 
-            
-            # Boost if file was also matched by keyword search (ripgrep)
-            if file_path in keyword_matched_files:
-                final_score += 2.0
-                
-            # Boost if the symbol name exactly matches or is contained in the query
-            if symbol_name.lower() in query_lower or query_lower in symbol_name.lower():
-                final_score += 3.0
-                
-            # Boost if the query is in the file path (e.g., "jwt refresh" matching "auth/jwt.py")
-            path_parts = Path(file_path).parts
-            for part in path_parts:
-                if part.lower() in query_lower:
-                    final_score += 1.0
-                    break
-            
-            ranked_results.append({
-                "chunk_id": result['chunk_id'],
-                "file_path": file_path,
-                "symbol_name": symbol_name,
-                "start_line": metadata['start_line'],
-                "end_line": metadata['end_line'],
-                "score": round(final_score, 4),
-                "code": result['code']
-            })
-            
-        # Sort by final score descending
-        ranked_results.sort(key=lambda x: x['score'], reverse=True)
-        return ranked_results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: rank
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/reranker.py (Lines 9-57)
-[DEBUG] Code:
-def rank(self, query: str, semantic_results: List[Dict[str, Any]], keyword_results: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Ranks results based on semantic similarity, exact keyword matches in the file,
-        and symbol name matching.
-        """
-        # Create a set of files matched by keyword search for O(1) lookup
-        keyword_matched_files = {kw_res['file_path'] for kw_res in keyword_results}
-        
-        # Lowercase query for symbol/filename matching
-        query_lower = query.lower()
-        
-        ranked_results = []
-        
-        for result in semantic_results:
-            metadata = result['metadata']
-            file_path = metadata['file_path']
-            symbol_name = metadata['symbol_name']
-            
-            # Base score is semantic similarity (scaled up slightly for easier reading)
-            final_score = result['score'] * 10 
-            
-            # Boost if file was also matched by keyword search (ripgrep)
-            if file_path in keyword_matched_files:
-                final_score += 2.0
-                
-            # Boost if the symbol name exactly matches or is contained in the query
-            if symbol_name.lower() in query_lower or query_lower in symbol_name.lower():
-                final_score += 3.0
-                
-            # Boost if the query is in the file path (e.g., "jwt refresh" matching "auth/jwt.py")
-            path_parts = Path(file_path).parts
-            for part in path_parts:
-                if part.lower() in query_lower:
-                    final_score += 1.0
-                    break
-            
-            ranked_results.append({
-                "chunk_id": result['chunk_id'],
-                "file_path": file_path,
-                "symbol_name": symbol_name,
-                "start_line": metadata['start_line'],
-                "end_line": metadata['end_line'],
-                "score": round(final_score, 4),
-                "code": result['code']
-            })
-            
-        # Sort by final score descending
-        ranked_results.sort(key=lambda x: x['score'], reverse=True)
-        return ranked_results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: KeywordSearch
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/keyword_search.py (Lines 5-43)
-[DEBUG] Code:
-class KeywordSearch:
-    """
-    Uses ripgrep (rg) for exact keyword matching across the repository.
-    """
-    
-    def __init__(self, root_dir: str | Path):
-        self.root_dir = Path(root_dir)
-
-    def search(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
-        """
-        Executes a ripgrep search for the exact query string.
-        Returns a list of files that contain the keyword.
-        """
-        # Split query into words to find meaningful keywords, or search the whole string
-        # For simplicity in the MVP, we just use the raw query as a literal string.
-        
-        cmd = ["rg", "-l", "--ignore-case", "--fixed-strings", query, str(self.root_dir)]
-        
-        try:
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
-            if result.returncode != 0:
-                # ripgrep returns 1 if no matches found
-                return []
-                
-            matched_files = result.stdout.strip().split('\n')
-            matched_files = [f for f in matched_files if f][:top_k]
-            
-            formatted_results = []
-            for file_path in matched_files:
-                formatted_results.append({
-                    "file_path": file_path,
-                    "matched_keyword": query
-                })
-                
-            return formatted_results
-            
-        except (subprocess.SubprocessError, FileNotFoundError) as e:
-            print(f"Warning: Keyword search failed (is ripgrep 'rg' installed in PATH?). Error: {e}")
-            return []
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/keyword_search.py (Lines 10-11)
-[DEBUG] Code:
-def __init__(self, root_dir: str | Path):
-        self.root_dir = Path(root_dir)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: search
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/keyword_search.py (Lines 13-43)
-[DEBUG] Code:
-def search(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
-        """
-        Executes a ripgrep search for the exact query string.
-        Returns a list of files that contain the keyword.
-        """
-        # Split query into words to find meaningful keywords, or search the whole string
-        # For simplicity in the MVP, we just use the raw query as a literal string.
-        
-        cmd = ["rg", "-l", "--ignore-case", "--fixed-strings", query, str(self.root_dir)]
-        
-        try:
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
-            if result.returncode != 0:
-                # ripgrep returns 1 if no matches found
-                return []
-                
-            matched_files = result.stdout.strip().split('\n')
-            matched_files = [f for f in matched_files if f][:top_k]
-            
-            formatted_results = []
-            for file_path in matched_files:
-                formatted_results.append({
-                    "file_path": file_path,
-                    "matched_keyword": query
-                })
-                
-            return formatted_results
-            
-        except (subprocess.SubprocessError, FileNotFoundError) as e:
-            print(f"Warning: Keyword search failed (is ripgrep 'rg' installed in PATH?). Error: {e}")
-            return []
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: ChunkBuilder
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/chunker.py (Lines 7-44)
-[DEBUG] Code:
-class ChunkBuilder:
-    """
-    Converts parsed AST symbols into standardized CodeChunk models.
-    """
-    
-    def build_chunks(self, file_path: Path | str, symbols: List[Dict[str, Any]]) -> List[CodeChunk]:
-        """
-        Takes raw symbols extracted by ASTParser and converts them into CodeChunks.
-        
-        Args:
-            file_path: The origin file path of the symbols.
-            symbols: List of extracted symbol dictionaries from the ASTParser.
-            
-        Returns:
-            A list of instantiated CodeChunk dataclasses.
-        """
-        file_str = str(file_path)
-        chunks = []
-
-        for symbol in symbols:
-            # Generate a unique deterministic ID for the chunk
-            # Combining file path, symbol name, and line numbers ensures uniqueness
-            unique_str = f"{file_str}::{symbol['name']}::{symbol['start_line']}::{symbol['end_line']}"
-            chunk_id = hashlib.sha256(unique_str.encode('utf-8')).hexdigest()
-
-            chunk = CodeChunk(
-                chunk_id=chunk_id,
-                file_path=file_str,
-                symbol_name=symbol["name"],
-                chunk_type=symbol["type"],
-                start_line=symbol["start_line"],
-                end_line=symbol["end_line"],
-                docstring=symbol["docstring"],
-                code=symbol["code"]
-            )
-            chunks.append(chunk)
-
-        return chunks
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: build_chunks
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/chunker.py (Lines 12-44)
-[DEBUG] Code:
-def build_chunks(self, file_path: Path | str, symbols: List[Dict[str, Any]]) -> List[CodeChunk]:
-        """
-        Takes raw symbols extracted by ASTParser and converts them into CodeChunks.
-        
-        Args:
-            file_path: The origin file path of the symbols.
-            symbols: List of extracted symbol dictionaries from the ASTParser.
-            
-        Returns:
-            A list of instantiated CodeChunk dataclasses.
-        """
-        file_str = str(file_path)
-        chunks = []
-
-        for symbol in symbols:
-            # Generate a unique deterministic ID for the chunk
-            # Combining file path, symbol name, and line numbers ensures uniqueness
-            unique_str = f"{file_str}::{symbol['name']}::{symbol['start_line']}::{symbol['end_line']}"
-            chunk_id = hashlib.sha256(unique_str.encode('utf-8')).hexdigest()
-
-            chunk = CodeChunk(
-                chunk_id=chunk_id,
-                file_path=file_str,
-                symbol_name=symbol["name"],
-                chunk_type=symbol["type"],
-                start_line=symbol["start_line"],
-                end_line=symbol["end_line"],
-                docstring=symbol["docstring"],
-                code=symbol["code"]
-            )
-            chunks.append(chunk)
-
-        return chunks
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: ChromaVectorStore
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/vector_store.py (Lines 7-82)
-[DEBUG] Code:
-class ChromaVectorStore:
-    """
-    Manages storing and retrieving CodeChunks in a local ChromaDB instance.
-    """
-    
-    def __init__(self, persist_directory: str = "./chroma_db", collection_name: str = "coding_agent"):
-        """
-        Initializes the ChromaDB persistent client.
-        """
-        self.persist_directory = persist_directory
-        self.client = chromadb.PersistentClient(
-            path=self.persist_directory,
-            settings=Settings(anonymized_telemetry=False)
-        )
-        self.collection = self.client.get_or_create_collection(name=collection_name)
-
-    def clear(self):
-        """
-        Deletes the entire collection from ChromaDB and recreates an empty one.
-        This ensures old repositories are purged when indexing a new one.
-        """
-        try:
-            self.client.delete_collection(name=self.collection.name)
-        except Exception:
-            pass
-        self.collection = self.client.get_or_create_collection(name=self.collection.name)
-
-    def add_chunks(self, chunks: List[CodeChunk]):
-        """
-        Adds a batch of CodeChunks to the ChromaDB collection.
-        Assumes that the chunks already have their embeddings populated.
-        """
-        if not chunks:
-            return
-
-        ids = []
-        embeddings = []
-        metadatas = []
-        documents = []
-
-        for chunk in chunks:
-            if not chunk.embedding:
-                print(f"Warning: Chunk {chunk.chunk_id} has no embedding. Skipping.")
-                continue
-                
-            ids.append(chunk.chunk_id)
-            embeddings.append(chunk.embedding)
-            
-            # Store metadata
-            metadata = chunk.to_metadata()
-            metadatas.append(metadata)
-            
-            # The document is the actual code
-            documents.append(chunk.code)
-
-        # Upsert prevents crashing on duplicates and updates existing chunks
-        self.collection.upsert(
-            ids=ids,
-            embeddings=embeddings,
-            metadatas=metadatas,
-            documents=documents
-        )
-
-    def similarity_search_by_vector(self, query_embedding: List[float], n_results: int = 5) -> Dict[str, Any]:
-        """
-        Performs a semantic search using an embedding vector.
-        
-        Returns:
-            ChromaDB query results dictionary containing ids, distances, metadatas, and documents.
-        """
-        results = self.collection.query(
-            query_embeddings=[query_embedding],
-            n_results=n_results,
-            include=["documents", "metadatas", "distances"]
-        )
-        return results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/vector_store.py (Lines 12-21)
-[DEBUG] Code:
-def __init__(self, persist_directory: str = "./chroma_db", collection_name: str = "coding_agent"):
-        """
-        Initializes the ChromaDB persistent client.
-        """
-        self.persist_directory = persist_directory
-        self.client = chromadb.PersistentClient(
-            path=self.persist_directory,
-            settings=Settings(anonymized_telemetry=False)
-        )
-        self.collection = self.client.get_or_create_collection(name=collection_name)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: clear
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/vector_store.py (Lines 23-32)
-[DEBUG] Code:
-def clear(self):
-        """
-        Deletes the entire collection from ChromaDB and recreates an empty one.
-        This ensures old repositories are purged when indexing a new one.
-        """
-        try:
-            self.client.delete_collection(name=self.collection.name)
-        except Exception:
-            pass
-        self.collection = self.client.get_or_create_collection(name=self.collection.name)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: add_chunks
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/vector_store.py (Lines 34-68)
-[DEBUG] Code:
-def add_chunks(self, chunks: List[CodeChunk]):
-        """
-        Adds a batch of CodeChunks to the ChromaDB collection.
-        Assumes that the chunks already have their embeddings populated.
-        """
-        if not chunks:
-            return
-
-        ids = []
-        embeddings = []
-        metadatas = []
-        documents = []
-
-        for chunk in chunks:
-            if not chunk.embedding:
-                print(f"Warning: Chunk {chunk.chunk_id} has no embedding. Skipping.")
-                continue
-                
-            ids.append(chunk.chunk_id)
-            embeddings.append(chunk.embedding)
-            
-            # Store metadata
-            metadata = chunk.to_metadata()
-            metadatas.append(metadata)
-            
-            # The document is the actual code
-            documents.append(chunk.code)
-
-        # Upsert prevents crashing on duplicates and updates existing chunks
-        self.collection.upsert(
-            ids=ids,
-            embeddings=embeddings,
-            metadatas=metadatas,
-            documents=documents
-        )
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: similarity_search_by_vector
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/vector_store.py (Lines 70-82)
-[DEBUG] Code:
-def similarity_search_by_vector(self, query_embedding: List[float], n_results: int = 5) -> Dict[str, Any]:
-        """
-        Performs a semantic search using an embedding vector.
-        
-        Returns:
-            ChromaDB query results dictionary containing ids, distances, metadatas, and documents.
-        """
-        results = self.collection.query(
-            query_embeddings=[query_embedding],
-            n_results=n_results,
-            include=["documents", "metadatas", "distances"]
-        )
-        return results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: ASTParser
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 5-72)
-[DEBUG] Code:
-class ASTParser:
-    """
-    Parses Python source files into abstract syntax trees and extracts functions, methods, and classes
-    """
-    
-    def __init__(self, log_ast_parser: bool = False):
-        self.log_ast_parser = log_ast_parser
-
-    def parse_file(self, file_path: Path | str) -> List[Dict[str, Any]]:
-        """
-        Parses a single file and returns a list of extracted symbols.
-        
-        Args:
-            file_path: The path to the Python file to parse.
-            
-        Returns:
-            A list of dictionaries, where each dict represents an extracted symbol
-            (function or class) containing its metadata and raw code.
-        """
-        file_path = Path(file_path)
-        try:
-            source = file_path.read_text(encoding='utf-8')
-            tree = ast.parse(source, filename=str(file_path))
-            # Log the AST tree to a file
-            if self.log_ast_parser:
-                with open("tree_log.txt", "a", encoding="utf-8") as f:
-                    f.write(f"=== AST Tree for {file_path} ===\n")
-                    f.write(ast.dump(tree, indent=2) + "\n\n")
-        except (SyntaxError, UnicodeDecodeError) as e:
-            # Skip files with syntax errors or encoding issues during MVP
-            print(f"Warning: Failed to parse {file_path}. Error: {e}")
-            return []
-
-        symbols = []
-
-        class SymbolVisitor(ast.NodeVisitor):
-            def visit_FunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-
-            def visit_AsyncFunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-
-            def visit_ClassDef(self, node):
-                self._extract_symbol(node, "class")
-                self.generic_visit(node)
-
-            def _extract_symbol(self, node, symbol_type):
-                docstring = ast.get_docstring(node)
-                code_segment = ast.get_source_segment(source, node)
-                
-                # In rare cases get_source_segment might return None for nodes lacking source info
-                if code_segment is None:
-                    return
-
-                symbols.append({
-                    "name": node.name,
-                    "type": symbol_type,
-                    "start_line": node.lineno,
-                    "end_line": node.end_lineno,
-                    "docstring": docstring,
-                    "code": code_segment
-                })
-
-        visitor = SymbolVisitor()
-        visitor.visit(tree)
-        return symbols
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 10-11)
-[DEBUG] Code:
-def __init__(self, log_ast_parser: bool = False):
-        self.log_ast_parser = log_ast_parser
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: parse_file
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 13-72)
-[DEBUG] Code:
-def parse_file(self, file_path: Path | str) -> List[Dict[str, Any]]:
-        """
-        Parses a single file and returns a list of extracted symbols.
-        
-        Args:
-            file_path: The path to the Python file to parse.
-            
-        Returns:
-            A list of dictionaries, where each dict represents an extracted symbol
-            (function or class) containing its metadata and raw code.
-        """
-        file_path = Path(file_path)
-        try:
-            source = file_path.read_text(encoding='utf-8')
-            tree = ast.parse(source, filename=str(file_path))
-            # Log the AST tree to a file
-            if self.log_ast_parser:
-                with open("tree_log.txt", "a", encoding="utf-8") as f:
-                    f.write(f"=== AST Tree for {file_path} ===\n")
-                    f.write(ast.dump(tree, indent=2) + "\n\n")
-        except (SyntaxError, UnicodeDecodeError) as e:
-            # Skip files with syntax errors or encoding issues during MVP
-            print(f"Warning: Failed to parse {file_path}. Error: {e}")
-            return []
-
-        symbols = []
-
-        class SymbolVisitor(ast.NodeVisitor):
-            def visit_FunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-
-            def visit_AsyncFunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-
-            def visit_ClassDef(self, node):
-                self._extract_symbol(node, "class")
-                self.generic_visit(node)
-
-            def _extract_symbol(self, node, symbol_type):
-                docstring = ast.get_docstring(node)
-                code_segment = ast.get_source_segment(source, node)
-                
-                # In rare cases get_source_segment might return None for nodes lacking source info
-                if code_segment is None:
-                    return
-
-                symbols.append({
-                    "name": node.name,
-                    "type": symbol_type,
-                    "start_line": node.lineno,
-                    "end_line": node.end_lineno,
-                    "docstring": docstring,
-                    "code": code_segment
-                })
-
-        visitor = SymbolVisitor()
-        visitor.visit(tree)
-        return symbols
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: SymbolVisitor
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 40-68)
-[DEBUG] Code:
-class SymbolVisitor(ast.NodeVisitor):
-            def visit_FunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-
-            def visit_AsyncFunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-
-            def visit_ClassDef(self, node):
-                self._extract_symbol(node, "class")
-                self.generic_visit(node)
-
-            def _extract_symbol(self, node, symbol_type):
-                docstring = ast.get_docstring(node)
-                code_segment = ast.get_source_segment(source, node)
-                
-                # In rare cases get_source_segment might return None for nodes lacking source info
-                if code_segment is None:
-                    return
-
-                symbols.append({
-                    "name": node.name,
-                    "type": symbol_type,
-                    "start_line": node.lineno,
-                    "end_line": node.end_lineno,
-                    "docstring": docstring,
-                    "code": code_segment
-                })
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: visit_FunctionDef
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 41-43)
-[DEBUG] Code:
-def visit_FunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: visit_AsyncFunctionDef
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 45-47)
-[DEBUG] Code:
-def visit_AsyncFunctionDef(self, node):
-                self._extract_symbol(node, "function")
-                self.generic_visit(node)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: visit_ClassDef
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 49-51)
-[DEBUG] Code:
-def visit_ClassDef(self, node):
-                self._extract_symbol(node, "class")
-                self.generic_visit(node)
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: _extract_symbol
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 53-68)
-[DEBUG] Code:
-def _extract_symbol(self, node, symbol_type):
-                docstring = ast.get_docstring(node)
-                code_segment = ast.get_source_segment(source, node)
-                
-                # In rare cases get_source_segment might return None for nodes lacking source info
-                if code_segment is None:
-                    return
-
-                symbols.append({
-                    "name": node.name,
-                    "type": symbol_type,
-                    "start_line": node.lineno,
-                    "end_line": node.end_lineno,
-                    "docstring": docstring,
-                    "code": code_segment
-                })
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: TreeSitterParser
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 74-164)
-[DEBUG] Code:
-class TreeSitterParser:
-    """
-    Parses JS/TS files using Tree-Sitter to extract functions, classes, and methods.
-    """
-    def __init__(self):
-        try:
-            from tree_sitter import Language, Parser
-            import tree_sitter_javascript as tsjavascript
-            import tree_sitter_typescript as tstypescript
-            
-            self.js_lang = Language(tsjavascript.language())
-            self.ts_lang = Language(tstypescript.language_typescript())
-            self.tsx_lang = Language(tstypescript.language_tsx())
-            
-            self.js_parser = Parser(self.js_lang)
-            self.ts_parser = Parser(self.ts_lang)
-            self.tsx_parser = Parser(self.tsx_lang)
-            self.available = True
-        except ImportError as e:
-            print(f"Tree-sitter not installed properly: {e}")
-            self.available = False
-
-    def parse_file(self, file_path: Path | str) -> List[Dict[str, Any]]:
-        if not self.available:
-            return []
-            
-        file_path = Path(file_path)
-        try:
-            source = file_path.read_text(encoding='utf-8')
-        except UnicodeDecodeError:
-            return []
-
-        suffix = file_path.suffix.lower()
-        if suffix in ['.js', '.jsx']:
-            parser = self.js_parser
-            lang = self.js_lang
-        elif suffix == '.ts':
-            parser = self.ts_parser
-            lang = self.ts_lang
-        elif suffix == '.tsx':
-            parser = self.tsx_parser
-            lang = self.tsx_lang
-        else:
-            return []
-
-        tree = parser.parse(bytes(source, "utf8"))
-        
-        query_str = """
-        (function_declaration) @function
-        (method_definition) @method
-        (class_declaration) @class
-        (arrow_function) @arrow
-        """
-        
-        from tree_sitter import Query, QueryCursor
-        try:
-            query = Query(lang, query_str)
-            cursor = QueryCursor(query)
-            captures = cursor.captures(tree.root_node)
-        except Exception as e:
-            print(f"Warning: Failed to execute tree-sitter query on {file_path}. Error: {e}")
-            return []
-
-        symbols = []
-
-        for capture_name, nodes in captures.items():
-            for n in nodes:
-                start_line = n.start_point[0] + 1
-                end_line = n.end_point[0] + 1
-                
-                name_node = n.child_by_field_name('name')
-                if name_node:
-                    name = source[name_node.start_byte:name_node.end_byte]
-                else:
-                    name = "anonymous_" + capture_name
-                    
-                code_segment = source[n.start_byte:n.end_byte]
-                
-                if len(code_segment.strip()) < 5:
-                    continue
-
-                symbols.append({
-                    "name": name,
-                    "type": "class" if capture_name == "class" else "function",
-                    "start_line": start_line,
-                    "end_line": end_line,
-                    "docstring": None,
-                    "code": code_segment
-                })
-
-        return symbols
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 78-94)
-[DEBUG] Code:
-def __init__(self):
-        try:
-            from tree_sitter import Language, Parser
-            import tree_sitter_javascript as tsjavascript
-            import tree_sitter_typescript as tstypescript
-            
-            self.js_lang = Language(tsjavascript.language())
-            self.ts_lang = Language(tstypescript.language_typescript())
-            self.tsx_lang = Language(tstypescript.language_tsx())
-            
-            self.js_parser = Parser(self.js_lang)
-            self.ts_parser = Parser(self.ts_lang)
-            self.tsx_parser = Parser(self.tsx_lang)
-            self.available = True
-        except ImportError as e:
-            print(f"Tree-sitter not installed properly: {e}")
-            self.available = False
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: parse_file
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/parser.py (Lines 96-164)
-[DEBUG] Code:
-def parse_file(self, file_path: Path | str) -> List[Dict[str, Any]]:
-        if not self.available:
-            return []
-            
-        file_path = Path(file_path)
-        try:
-            source = file_path.read_text(encoding='utf-8')
-        except UnicodeDecodeError:
-            return []
-
-        suffix = file_path.suffix.lower()
-        if suffix in ['.js', '.jsx']:
-            parser = self.js_parser
-            lang = self.js_lang
-        elif suffix == '.ts':
-            parser = self.ts_parser
-            lang = self.ts_lang
-        elif suffix == '.tsx':
-            parser = self.tsx_parser
-            lang = self.tsx_lang
-        else:
-            return []
-
-        tree = parser.parse(bytes(source, "utf8"))
-        
-        query_str = """
-        (function_declaration) @function
-        (method_definition) @method
-        (class_declaration) @class
-        (arrow_function) @arrow
-        """
-        
-        from tree_sitter import Query, QueryCursor
-        try:
-            query = Query(lang, query_str)
-            cursor = QueryCursor(query)
-            captures = cursor.captures(tree.root_node)
-        except Exception as e:
-            print(f"Warning: Failed to execute tree-sitter query on {file_path}. Error: {e}")
-            return []
-
-        symbols = []
-
-        for capture_name, nodes in captures.items():
-            for n in nodes:
-                start_line = n.start_point[0] + 1
-                end_line = n.end_point[0] + 1
-                
-                name_node = n.child_by_field_name('name')
-                if name_node:
-                    name = source[name_node.start_byte:name_node.end_byte]
-                else:
-                    name = "anonymous_" + capture_name
-                    
-                code_segment = source[n.start_byte:n.end_byte]
-                
-                if len(code_segment.strip()) < 5:
-                    continue
-
-                symbols.append({
-                    "name": name,
-                    "type": "class" if capture_name == "class" else "function",
-                    "start_line": start_line,
-                    "end_line": end_line,
-                    "docstring": None,
-                    "code": code_segment
-                })
-
-        return symbols
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: OllamaEmbedder
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/embeddings.py (Lines 4-54)
-[DEBUG] Code:
-class OllamaEmbedder:
-    """
-    Generates embeddings using a local Ollama instance.
-    """
-    
-    def __init__(self, model_name: str = "nomic-embed-text", host: str = "http://localhost:11434"):
-        """
-        Initialize the Ollama API client for embeddings.
-        
-        Args:
-            model_name: The embedding model to use (default: nomic-embed-text)
-            host: The Ollama server URL
-        """
-        self.model_name = model_name
-        self.api_url = f"{host}/api/embeddings"
-
-    def embed_text(self, text: str) -> List[float]:
-        """
-        Generates an embedding vector for a given string of text.
-        
-        Args:
-            text: The text to embed.
-            
-        Returns:
-            A list of floats representing the embedding vector.
-        """
-        payload = {
-            "model": self.model_name,
-            "prompt": text
-        }
-        
-        try:
-            response = requests.post(self.api_url, json=payload, timeout=30)
-            response.raise_for_status()
-            data = response.json()
-            return data.get("embedding", [])
-        except requests.exceptions.RequestException as e:
-            print(f"Error generating embedding for text: {e}")
-            return []
-
-    def embed_batch(self, texts: List[str]) -> List[List[float]]:
-        """
-        Generates embeddings for a batch of texts.
-        
-        Note: The standard Ollama /api/embeddings endpoint processes one prompt at a time.
-        We process sequentially here. For massive repositories, async requests would be better.
-        """
-        embeddings = []
-        for text in texts:
-            embeddings.append(self.embed_text(text))
-        return embeddings
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/embeddings.py (Lines 9-18)
-[DEBUG] Code:
-def __init__(self, model_name: str = "nomic-embed-text", host: str = "http://localhost:11434"):
-        """
-        Initialize the Ollama API client for embeddings.
-        
-        Args:
-            model_name: The embedding model to use (default: nomic-embed-text)
-            host: The Ollama server URL
-        """
-        self.model_name = model_name
-        self.api_url = f"{host}/api/embeddings"
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: embed_text
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/embeddings.py (Lines 20-42)
-[DEBUG] Code:
-def embed_text(self, text: str) -> List[float]:
-        """
-        Generates an embedding vector for a given string of text.
-        
-        Args:
-            text: The text to embed.
-            
-        Returns:
-            A list of floats representing the embedding vector.
-        """
-        payload = {
-            "model": self.model_name,
-            "prompt": text
-        }
-        
-        try:
-            response = requests.post(self.api_url, json=payload, timeout=30)
-            response.raise_for_status()
-            data = response.json()
-            return data.get("embedding", [])
-        except requests.exceptions.RequestException as e:
-            print(f"Error generating embedding for text: {e}")
-            return []
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: embed_batch
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/embeddings.py (Lines 44-54)
-[DEBUG] Code:
-def embed_batch(self, texts: List[str]) -> List[List[float]]:
-        """
-        Generates embeddings for a batch of texts.
-        
-        Note: The standard Ollama /api/embeddings endpoint processes one prompt at a time.
-        We process sequentially here. For massive repositories, async requests would be better.
-        """
-        embeddings = []
-        for text in texts:
-            embeddings.append(self.embed_text(text))
-        return embeddings
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: SemanticSearch
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/semantic_search.py (Lines 5-47)
-[DEBUG] Code:
-class SemanticSearch:
-    """
-    Handles converting natural language queries into embeddings and searching the vector store.
-    """
-    
-    def __init__(self, embedder: OllamaEmbedder, vector_store: ChromaVectorStore):
-        self.embedder = embedder
-        self.vector_store = vector_store
-
-    def search(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
-        """
-        Executes a semantic search for a given query.
-        """
-        query_embedding = self.embedder.embed_text(query)
-        if not query_embedding:
-            return []
-            
-        results = self.vector_store.similarity_search_by_vector(query_embedding, n_results=top_k)
-        
-        formatted_results = []
-        if not results or not results['ids'] or not results['ids'][0]:
-            return formatted_results
-            
-        # ChromaDB returns a list of lists for each include type
-        ids = results['ids'][0]
-        distances = results['distances'][0]
-        metadatas = results['metadatas'][0]
-        documents = results['documents'][0]
-        
-        for i in range(len(ids)):
-            # Convert distance to a similarity score. 
-            # Chroma L2 distance: lower is better. We invert it for a "score" where higher is better.
-            distance = distances[i]
-            score = 1.0 / (1.0 + distance)
-            
-            formatted_results.append({
-                "chunk_id": ids[i],
-                "score": score,
-                "metadata": metadatas[i],
-                "code": documents[i]
-            })
-            
-        return formatted_results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/semantic_search.py (Lines 10-12)
-[DEBUG] Code:
-def __init__(self, embedder: OllamaEmbedder, vector_store: ChromaVectorStore):
-        self.embedder = embedder
-        self.vector_store = vector_store
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: search
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/retrieval/semantic_search.py (Lines 14-47)
-[DEBUG] Code:
-def search(self, query: str, top_k: int = 10) -> List[Dict[str, Any]]:
-        """
-        Executes a semantic search for a given query.
-        """
-        query_embedding = self.embedder.embed_text(query)
-        if not query_embedding:
-            return []
-            
-        results = self.vector_store.similarity_search_by_vector(query_embedding, n_results=top_k)
-        
-        formatted_results = []
-        if not results or not results['ids'] or not results['ids'][0]:
-            return formatted_results
-            
-        # ChromaDB returns a list of lists for each include type
-        ids = results['ids'][0]
-        distances = results['distances'][0]
-        metadatas = results['metadatas'][0]
-        documents = results['documents'][0]
-        
-        for i in range(len(ids)):
-            # Convert distance to a similarity score. 
-            # Chroma L2 distance: lower is better. We invert it for a "score" where higher is better.
-            distance = distances[i]
-            score = 1.0 / (1.0 + distance)
-            
-            formatted_results.append({
-                "chunk_id": ids[i],
-                "score": score,
-                "metadata": metadatas[i],
-                "code": documents[i]
-            })
-            
-        return formatted_results
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: OllamaLLM
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/generation/ollama_llm.py (Lines 4-48)
-[DEBUG] Code:
-class OllamaLLM:
-    """
-    Handles communication with the local Ollama instance for text generation.
-    """
-    
-    def __init__(self, model_name: str = "qwen2.5:7b", host: str = "http://localhost:11434"):
-        self.model_name = model_name
-        self.api_url = f"{host}/api/generate"
-        
-    def generate_answer(self, query: str, context_chunks: List[Dict[str, Any]]) -> str:
-        """
-        Generates an answer using the provided query and context chunks.
-        """
-        context_texts = []
-        for i, chunk in enumerate(context_chunks, 1):
-            file_path = chunk.get('metadata', {}).get('file_path', 'Unknown file')
-            code = chunk.get('code', '')
-            context_texts.append(f"--- Chunk {i} from {file_path} ---\n{code}\n")
-            
-        context_str = "\n".join(context_texts)
-        
-        prompt = f"""You are a helpful coding assistant. 
-Use the following retrieved code chunks to answer the user's question. 
-If the answer is not in the context, say "I don't have enough context to answer."
-
-Context:
-{context_str}
-
-Question:
-{query}
-"""
-        
-        payload = {
-            "model": self.model_name,
-            "prompt": prompt,
-            "stream": False
-        }
-        
-        try:
-            response = requests.post(self.api_url, json=payload, timeout=60)
-            response.raise_for_status()
-            data = response.json()
-            return data.get("response", "No response generated.")
-        except Exception as e:
-            return f"Error communicating with LLM: {e}"
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: __init__
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/generation/ollama_llm.py (Lines 9-11)
-[DEBUG] Code:
-def __init__(self, model_name: str = "qwen2.5:7b", host: str = "http://localhost:11434"):
-        self.model_name = model_name
-        self.api_url = f"{host}/api/generate"
-[DEBUG] --------------------------------------------------
-
-
-[DEBUG] --------------------------------------------------
-[DEBUG] Storing Chunk -> Symbol: generate_answer
-[DEBUG] File: /Users/harshitchoudhary/Tech2go/Agentic/coding-agent/backend/generation/ollama_llm.py (Lines 13-48)
-[DEBUG] Code:
-def generate_answer(self, query: str, context_chunks: List[Dict[str, Any]]) -> str:
-        """
-        Generates an answer using the provided query and context chunks.
-        """
-        context_texts = []
-        for i, chunk in enumerate(context_chunks, 1):
-            file_path = chunk.get('metadata', {}).get('file_path', 'Unknown file')
-            code = chunk.get('code', '')
-            context_texts.append(f"--- Chunk {i} from {file_path} ---\n{code}\n")
-            
-        context_str = "\n".join(context_texts)
-        
-        prompt = f"""You are a helpful coding assistant. 
-Use the following retrieved code chunks to answer the user's question. 
-If the answer is not in the context, say "I don't have enough context to answer."
-
-Context:
-{context_str}
-
-Question:
-{query}
-"""
-        
-        payload = {
-            "model": self.model_name,
-            "prompt": prompt,
-            "stream": False
-        }
-        
-        try:
-            response = requests.post(self.api_url, json=payload, timeout=60)
-            response.raise_for_status()
-            data = response.json()
-            return data.get("response", "No response generated.")
-        except Exception as e:
-            return f"Error communicating with LLM: {e}"
+def main():
+    if not os.path.exists(PDF):
+        print(f"Place sample.pdf next to this script at: {PDF}")
+        sys.exit(1)
+
+    os.makedirs(TMP_DIR, exist_ok=True)
+    print("Converting PDF to images...")
+    try:
+        pages = pdf_to_images(PDF, TMP_DIR)
+        # limit pages if read_pages is set (None means all)
+        if read_pages is not None and read_pages > 0:
+            pages = pages[:read_pages]
+    except Exception as e:
+        print("Failed to render PDF:", e)
+        sys.exit(1)
+
+    results = []
+    for i, img_path in enumerate(pages, start=1):
+        print(f"OCR page {i} -> {img_path}")
+        text = ocr_image_file(img_path)
+        results.append((i, text))
+
+    # write output
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        for i, text in results:
+            f.write(f"page-{i}:\n")
+            f.write((text or "").strip())
+            f.write("\n\n")
+
+    print(f"Wrote OCR output to {OUT}")
 [DEBUG] --------------------------------------------------
 
