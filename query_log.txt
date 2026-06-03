@@ -1,253 +1,1541 @@
 ================================================================================
-TIMESTAMP:       2026-06-02 01:06:37
+TIMESTAMP:       2026-06-03 23:46:45
 SELECTED MODEL:  phi3:mini
 QUESTION:
-which model we are using for image ocr
+how many routes we have in app-routing?
 
 CONTEXT:
---- Chunk 1: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 56-108, Symbol: ocr_image) ---
-async def ocr_image(self, image_bytes: bytes) -> str:
-        """
-        Perform OCR on image bytes using Ollama's deepseek-ocr model.
-        """
-        import base64
-        import httpx
-        from app.core.exceptions import ProviderError
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 18-25, Symbol: constructor) ---
+constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
 
-        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
-        ocr_model = settings.OLLAMA_OCR_MODEL
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 6-30, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path:'home',
+    loadChildren:()=>import('./component/header/header.module').then((m)=>m.HeaderModule),
+  },
 
-        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
+  {
+    path:'welcome',
+    loadChildren:()=>import('./component/welcome/welcome.module').then((m)=>m.WelcomeModule),
+  },
 
-        # Try configured model first, then fallback to :latest if no tag was provided.
-        model_candidates = [ocr_model]
-        if ":" not in ocr_model:
-            model_candidates.append(f"{ocr_model}:latest")
+  {
+    path:'edit/:id',
+    component:AddExpenseComponent,
+    canActivate:[AuthGuard],
+    title:'Edit Expense | ExpenseTracker'
+  },
+  
+  {
+    path:'dashboard',
+    loadChildren:()=>import("./component/home/home.module").then((m)=>m.HomeModule),
+  },
+  
+  {path:'**', redirectTo:'welcome'},
+];
 
-        url = f"{base_url}/api/generate"
-        last_error = None
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 40-42, Symbol: onView) ---
+onView() {
+    this.route.navigate(['dashboard']);
+  }
 
-        try:
-            async with httpx.AsyncClient(timeout=300.0) as client:
-                for model in model_candidates:
-                    payload = {
-                        "model": model,
-                        "prompt": "Recognize the text in this image.",
-                        "images": [encoded_image],
-                        "stream": False
-                    }
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 37-37, Symbol: AppRoutingModule) ---
+class AppRoutingModule { }
 
-                    try:
-                        response = await client.post(url, json=payload)
-                        if response.status_code == 200:
-                            result = response.json()
-                            return result.get("response", "").strip()
-
-                        last_error = ProviderError(
-                            "ollama",
-                            f"Ollama server returned status code {response.status_code}: {response.text}"
-                        )
-                        continue
-                    except httpx.RequestError as e:
-                        last_error = ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
-                        continue
-
-            if last_error is not None:
-                raise last_error
-            raise ProviderError("ollama", "Unexpected error occurred during OCR: no response from Ollama server")
-        except Exception as e:
-            if isinstance(e, ProviderError):
-                raise e
-            raise ProviderError("ollama", f"Unexpected error occurred during OCR: {str(e)}")
-
---- Chunk 2: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 16-22, Symbol: get_image_ocr) ---
-async def get_image_ocr(self, file: UploadFile = File(...)) -> dict:
-        """
-        Controller action to perform OCR on the uploaded image using Ollama.
-        """
-        image_bytes = await file.read()
-        ocr_text = await self.image_service.ocr_image(image_bytes)
-        return {"text": ocr_text}
-
---- Chunk 3: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/services/image_service.py (Lines 5-147, Symbol: ImageService) ---
-class ImageService:
-    def __init__(self):
-        pass
-
-    def _get_provider(self):
-        """
-        Resolve and instantiate the configured image provider.
-        """
-        provider_name = settings.IMAGE_PROVIDER
-        provider_cls = provider_registry.get(provider_name)
-        
-        # Instantiate with specific configs depending on provider type
-        if provider_name.lower() == "ollama":
-            return provider_cls(
-                base_url=settings.OLLAMA_BASE_URL,
-                model=settings.OLLAMA_MODEL
-            )
-        
-        # Default fallback for other registered providers (e.g., diffusers)
-        return provider_cls()
-
-    async def initialize(self) -> None:
-        """
-        Trigger startup initialization hooks for the active provider.
-        """
-        provider = self._get_provider()
-        if hasattr(provider, "initialize"):
-            await provider.initialize()
-
-    async def generate_image(self, request: ImageGenerationRequest) -> bytes:
-        """
-        Generate image by routing the request to the configured provider.
-        """
-        provider = self._get_provider()
-        
-        # Prepare arguments (filtering out None to use provider default arguments)
-        kwargs = {
-            "width": request.width,
-            "height": request.height,
-            "seed": request.seed,
-            "num_inference_steps": request.num_inference_steps,
-            "negative_prompt": request.negative_prompt,
-            "guidance_scale": request.guidance_scale
-        }
-        filtered_kwargs = {k: v for k, v in kwargs.items() if v is not None}
-        
-        return await provider.generate_image(
-            prompt=request.prompt,
-            **filtered_kwargs
-        )
-
-    async def ocr_image(self, image_bytes: bytes) -> str:
-        """
-        Perform OCR on image bytes using Ollama's deepseek-ocr model.
-        """
-        import base64
-        import httpx
-        from app.core.exceptions import ProviderError
-
-        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
-        ocr_model = settings.OLLAMA_OCR_MODEL
-
-        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
-
-        # Try configured model first, then fallback to :latest if no tag was provided.
-        model_candidates = [ocr_model]
-        if ":" not in ocr_model:
-            model_candidates.append(f"{ocr_model}:latest")
-
-        url = f"{base_url}/api/generate"
-        last_error = None
-
-        try:
-            async with httpx.AsyncClient(timeout=300.0) as client:
-                for model in model_candidates:
-                    payload = {
-                        "model": model,
-                        "prompt": "Recognize the text in this image.",
-                        "images": [encoded_image],
-                        "stream": False
-                    }
-
-                    try:
-                        response = await client.post(url, json=payload)
-                        if response.status_code == 200:
-                            result = response.json()
-                            return result.get("response", "").strip()
-
-                        last_error = ProviderError(
-                            "ollama",
-                            f"Ollama server returned status code {response.status_code}: {response.text}"
-                        )
-                        continue
-                    except httpx.RequestError as e:
-                        last_error = ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
-                        continue
-
-            if last_error is not None:
-                raise last_error
-            raise ProviderError("ollama", "Unexpected error occurred during OCR: no response from Ollama server")
-        except Exception as e:
-            if isinstance(e, ProviderError):
-                raise e
-            raise ProviderError("ollama", f"Unexpected error occurred during OCR: {str(e)}")
-
-    async def ask_image(self, image_bytes: bytes, prompt: str) -> str:
-        """
-        Send an image and a user prompt to granite3.2-vision:latest via Ollama
-        and return the model's text response.
-        """
-        import base64
-        import httpx
-        from app.core.exceptions import ProviderError
-
-        base_url = settings.OLLAMA_BASE_URL.rstrip("/")
-        model = "granite3.2-vision:latest"
-        url = f"{base_url}/api/generate"
-
-        encoded_image = base64.b64encode(image_bytes).decode("utf-8")
-
-        payload = {
-            "model": model,
-            "prompt": prompt,
-            "images": [encoded_image],
-            "stream": False
-        }
-
-        try:
-            async with httpx.AsyncClient(timeout=300.0) as client:
-                response = await client.post(url, json=payload)
-                if response.status_code == 200:
-                    result = response.json()
-                    return result.get("response", "").strip()
-                raise ProviderError(
-                    "ollama",
-                    f"Ollama server returned status {response.status_code}: {response.text}"
-                )
-        except httpx.RequestError as e:
-            raise ProviderError("ollama", f"Connection to Ollama server failed: {str(e)}")
-        except Exception as e:
-            if isinstance(e, ProviderError):
-                raise e
-            raise ProviderError("ollama", f"Unexpected error during ask_image: {str(e)}")
-
---- Chunk 4: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/controllers/image_controller.py (Lines 5-31, Symbol: ImageController) ---
-class ImageController:
-    def __init__(self):
-        self.image_service = ImageService()
-
-    async def generate_image(self, request: ImageGenerationRequest) -> Response:
-        """
-        Controller action to generate image and return it as a binary stream.
-        """
-        image_bytes = await self.image_service.generate_image(request)
-        return Response(content=image_bytes, media_type="image/png")
-
-    async def get_image_ocr(self, file: UploadFile = File(...)) -> dict:
-        """
-        Controller action to perform OCR on the uploaded image using Ollama.
-        """
-        image_bytes = await file.read()
-        ocr_text = await self.image_service.ocr_image(image_bytes)
-        return {"text": ocr_text}
-
-    async def ask_image(self, file: UploadFile = File(...), prompt: str = Form(...)) -> dict:
-        """
-        Controller action to send an image and a user prompt to granite3.2-vision:latest
-        and return the model's text response.
-        """
-        image_bytes = await file.read()
-        answer = await self.image_service.ask_image(image_bytes, prompt)
-        return {"response": answer}
-
---- Chunk 5: /Users/harshitchoudhary/Tech2go/mediakit-ai/app/routers/image_router.py (Lines 29-30, Symbol: get_image_ocr) ---
-async def get_image_ocr(file: UploadFile = File(...)):
-    return await controller.get_image_ocr(file)
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
 
 ANSWER:
-The `deepseek-ocr` model from Ollama is being used for the image OCR task. This information can be inferred by looking at Chunk 1, where it says: "Use Ollama's deepseek-ocr model" within the code block that defines the ocr_image method in `app/services/image_service.py`.
+#### Number of Routes in `app-routing.module` ####: Four  
+```markdown
+* Home Route (`'home', ...`) with load children to HeaderModule and an AuthGuard.
+* Welcome Route (`'welcome', ...) loads the WelcomeComponent module.
+* Edit Expense Route (`'edit/:id', {...}) includes a component (AddExpense) requiring authentication, which is managed by `AuthGuard`. It also has a title set to 'Edit Expense | ExpenseTracker'.
+* Dashboard Load Children Directive loads the HomeModule.
+```
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-03 23:48:29
+SELECTED MODEL:  phi3:mini
+QUESTION:
+explain saveeditcategories method? tell me which file has this method?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 47-62, Symbol: onSaveEditCategories) ---
+onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 13-180, Symbol: ImportComponent) ---
+class ImportComponent implements OnInit {
+  isCorrect: boolean = false;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'date',
+    'category',
+    'payment',
+    'comment',
+  ];
+  dataSource: any = [
+    {
+      name: '',
+      amount: '',
+      date: '',
+      category: '',
+      payment: '',
+      comment: '',
+    },
+  ];
+  propertyNames: string[] = [];
+  dataRows: string[] = [];
+  csvRecords: any;
+  header: boolean = false;
+  constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+  ngOnInit(): void {}
+
+  onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+  onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+  onSaveExpense(body:any) {
+    this.businessData
+      .onImportExpense(body)
+      .subscribe((res: any) => {
+        if (res.status === true) {
+          console.log("Added");
+        }
+      },error=>{
+        this.snackBar.open(error.message,' ',{duration:2000});
+      });
+  }
+
+  importDataFromCSV(event: any) {
+    if (event.target.files[0].type !== 'text/csv') {
+      this.dialog.open(AlertBoxComponent, {
+        data: { type: 'error' },
+      });
+      return;
+    }
+    let files = event.target.files; // FileList object
+    let file = files[0];
+    var reader = new FileReader();
+      reader.readAsText(file);
+      reader.onload = (event:any)=>{
+        let csv = event.target.result; // Content of CSV file
+        csv=csv.toString();
+        let allTextLines = csv.split(/\r\n|\n/);
+        let headers = allTextLines[0].split(',');
+        for(let i=0;i<allTextLines.length-1;i++){
+          allTextLines[i]=allTextLines[i].split(',')
+        }
+        this.csvRecords=allTextLines;
+        // console.log(allTextLines,headers);
+      }
+
+    // this.ngxCsvParser.parse(files[0], { header: this.header, delimiter: ',', encoding: 'utf8' })
+    //   .pipe().subscribe({
+    //     next: (result): void => {
+    //       this.csvRecords = result;
+    //       console.log(this.csvRecords);
+          
+    //     },
+    //     error: (error: NgxCSVParserError): void => {
+    //       console.log('Error', error);
+    //     }
+    //   });
+  }
+
+
+}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.prod.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:true,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts (Lines 12-145, Symbol: AddExpenseComponent) ---
+class AddExpenseComponent implements OnInit {
+  expenseForm!: FormGroup;
+  isEdit: boolean = false;
+  isCategoryNotFound:boolean=false;
+  filled:boolean=true;
+  date: any;
+  showLoader:boolean=false;
+  id: any;
+  maxDate :any=new Date();
+  keywords: any = [];
+  isSaving:boolean=false;
+  payments: any = ['Card', 'Cash', 'UPI', 'Net Banking', 'Paypal'];
+  @Input() tags:any=[];
+  months: any = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  constructor(
+    public businessData: BusinessDataService,
+    private _snackBar: MatSnackBar,
+    private activateRoute: ActivatedRoute,
+    public route: Router
+  ) {}
+  ngOnInit(): void {
+    this.isSaving=false;
+    this.businessData.onGetAllCategory().subscribe((res:any)=>{
+      this.keywords=res.data;
+    })
+    this.expenseForm = new FormGroup({
+      name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
+      amount: new FormControl('', Validators.required),
+      expense_category: new FormControl('', Validators.required),
+      payment: new FormControl('', Validators.required),
+      expense_date: new FormControl('', Validators.required),
+      comment: new FormControl(''),
+    });
+    this.activateRoute.paramMap.subscribe((param: ParamMap) => {
+      if (param.has('id')) {
+        this.isEdit = true;
+        this.id = param.get('id');
+        this.prePopulate();
+      }
+      else{
+        this.isEdit=false;
+      }
+    });
+  }
+  prePopulate() {
+    this.showLoader=true;
+    this.businessData.onGetSingleExpense(this.id).subscribe((res: any) => {
+      let date = res.data.expense_date.toString().split(' ');
+      let month = this.months.indexOf(date[1]);
+      let day = parseInt(date[2]);
+      let year = parseInt(date[3]);
+      this.businessData.onGetAllCategory().subscribe((response:any)=>{
+        let cate=response.data;
+        let index=response.data.indexOf(res.data.expense_category);
+        if(index==-1){
+          this.isCategoryNotFound=true;
+        }
+        this.expenseForm.setValue({
+          name: res.data.name,
+          amount: res.data.amount,
+          expense_date: new Date(year, month, day),
+          expense_category: (this.isCategoryNotFound)?'Unassigned':res.data.expense_category,
+          payment: res.data.payment,
+          comment: res.data.comment,
+        });
+        this.showLoader=false;
+      });
+    },error=>{
+      this.showLoader=false;
+    }
+    );
+  }
+
+  onReset() {
+    this.expenseForm.reset();
+    this.expenseForm.markAsUntouched();
+    // console.log(this.expenseForm);
+    // this.expenseForm.markAllAsTouched();
+  }
+
+  addEvent(event: any) {
+    let str = event.value.toString();
+    this.date = str.split(' ');
+  }
+
+  onSaveExpense() {
+    this.isSaving=true;
+    this.businessData
+      .onCreateExpense(this.expenseForm.value, this.date)
+      .subscribe((res: any) => {
+        this.isSaving=false;
+        if (res.status === true) {
+          this._snackBar.open('Expense Added', '', { duration: 2000 });
+          this.onReset();
+        } else {
+          this._snackBar.open('Error occured!! Please try again', '', {
+            duration: 2000,
+          });
+        }
+      },(error)=>{
+        this.onReset();
+      });
+  }
+  onEdit() {
+    this.businessData
+      .onUpdateExpense(this.id, this.expenseForm.value)
+      .subscribe((res) => {
+        if (res) {
+          this._snackBar.open('Expense Updated', '', { duration: 2000 });
+        } else {
+          this._snackBar.open('Error! Please try Again', '', {
+            duration: 2000,
+          });
+        }
+        this.route.navigate(['dashboard']);
+      });
+  }
+  onCancel() {
+    this.route.navigate(['dashboard']);
+  }
+}
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts (Lines 78-78, Symbol: index) ---
+let index=response.data.indexOf(res.data.expense_category);
+
+ANSWER:
+The `onSaveEditCategories` function is part of the `ImportExpenseComponent`, located within the class definition in `/Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/import-categories.component.ts`. This method is responsible for saving edited categories into a data store or database after they have been modified by the user within an expense tracker application's category import functionality. It uses the `businessData` service to make an API call with updated category information and handles successes and errors accordingly, providing feedback through snack bars indicating that either "Categories Saved" successfully or notifying of any error if encountered during saving processes. The method toggles a loading state before making this HTTP request by setting the `isSaving` property to true when initiating save action and resets it back after completion whether successful or failed, while also considering necessary navigation based on success/failure statuses (e.g., redirecting users upon failure). 
+
+────────────────────────────────────────────────────────────
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-04 00:07:33
+SELECTED MODEL:  deepseek-coder:latest
+QUESTION:
+how many routes we defined in this project?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 37-37, Symbol: constructor) ---
+constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 18-205, Symbol: ViewExpensesComponent) ---
+class ViewExpensesComponent implements OnInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'expense_date',
+    'expense_category',
+    'payment',
+    'comment',
+  ];
+
+  ELEMENT_DATA: ExpenseContent[] = [];
+  userId:any;
+  isLoading:boolean=true;
+  isDelete:boolean=false;
+  dataSource = new MatTableDataSource<ExpenseContent>();
+  constructor(
+    public businessData: BusinessDataService,
+    public dialog: MatDialog,
+    public http: HttpClient,
+    public route:Router,
+    public authServ:AuthService,
+    public _snackBar:MatSnackBar,
+  ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
+  
+  cards: any = [];
+  allexpense:any=0;
+  count:any=0;
+  ngOnInit(): void {
+    this.isLoading=true;
+    this.isDelete=false;
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.getAllExpense(this.userId);
+  }
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  public updateExpene(){
+    let body={
+      expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+    }
+    this.authServ.updateUserData(this.userId,body);
+  }
+
+  public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+  //logic of pie chart
+  
+  cate:any;
+  hashMap:any={};
+  public pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+  openPieChart()
+  {
+    this.businessData.chartType='pie';
+    let pieDialogRef = this.dialog.open(ShowChartComponent, {
+      width: '500px',
+      height: '400px',
+    });
+    this.businessData.pieDialogRef=pieDialogRef;
+  }
+
+  // pie chart logic ends
+
+  //bar charts logic
+
+  onBarChartEdit(data:any){
+    let hashmap:any={};
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]]=[];
+    }
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]].push([date[1],data[i].amount]);
+    }
+    this.businessData.hashmap=hashmap;
+    // console.log(hashmap);
+  }
+
+  openBarChart(){
+    this.businessData.chartType='bar';
+    let dialogRef = this.dialog.open(ShowChartComponent, {
+      width: '700px',
+      height: '450px',
+    });
+  }
+
+  //logic ends
+
+  onOpen(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  openDialog(): void {
+    let dialogRef = this.dialog.open(Confirm, {
+      width: '300px',
+      height: '190px',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if(result==="delete") {
+        // this.isDelete=true;
+        this.getAllExpense(this.userId);
+      }
+    });
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+}
+
+@C
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.module.ts (Lines 10-16, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: WelcomeComponent,
+    title:'Welcome | ExpenseTracker'
+  },
+];
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts (Lines 9-157, Symbol: BusinessDataService) ---
+class BusinessDataService {
+  
+  isLogging: boolean = false;
+  isChecking:boolean=false;
+  hashmap:any={};
+  public pieDialogRef:any;
+  pieLabels:any=[];
+  piedata:any=[];
+  chartType:any;
+  expensesLogged :any=0;
+  latestLoginDate:any='';
+  firstLoginDate:any=''
+  keywords:any;
+  data:any;
+  apiUrl = environment.apiUrl;
+  userId:any;
+  private appVersion:any='';
+  private comingSrc:any='Direct';
+  constructor(private route: Router, public http: HttpClient) {
+  }
+
+  getAppVersion(){
+    return this.appVersion;
+  }
+
+  setAppVersion(version:any){
+    this.appVersion = version;
+    sessionStorage.setItem('Version',this.appVersion);
+  }
+
+  setComingSrc(val:any){
+    this.comingSrc=val;
+  }
+
+  getComingSrc(){
+    return this.comingSrc;
+  }
+
+  getUserIdFromSS(){
+    return sessionStorage.getItem('Id')?.split(' ')[1];
+  }
+
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  onNavigate(url:any){
+    this.route.navigate([url]);
+  }
+
+  onGetAllExpense(id:any) {
+    this.userId=id;
+    return this.http.get(this.apiUrl + 'GET_ALL_EXPENSE/'+id);
+  }
+
+  onCreateExpense(values: any,date:any) {
+    let id=sessionStorage.getItem('Id')?.split(' ')[1];
+    let body={
+      name: values.name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment,
+      comment: values.comment,
+      creater:id,
+    }
+    return this.http.post(this.apiUrl + 'CREATE_EXPENSE', body);
+  }
+
+
+  onImportExpense(values:any){
+    let id=this.getUserIdFromSS();
+    let date=values.expense_date.split('/');
+    date=(new Date(date[2],date[1]-1,date[0])).toString();
+    date=date.split(' ');
+    let body={
+      name: values.expense_name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment_type,
+      comment: values.comment,
+      creater:id,
+    }
+    return this.http.post(this.apiUrl+'CREATE_EXPENSE',body);
+  }
+
+
+  onCreateCategory(body:any){
+    return this.http.post(this.apiUrl+'SAVE_CATEGORY/'+this.userId,body);
+  }
+
+  onEditCategory(body:any){
+    return this.http.post(this.apiUrl+'EDIT_CATEGORY/'+this.userId,body);
+  }
+  
+  onDeleteExpense(id:string){
+    return this.http.delete(this.apiUrl+'DELETE_EXPENSE/'+this.userId+'/'+id);
+  }
+
+  onGetSingleExpense(id:string){
+    return this.http.get(this.apiUrl+'GET_SINGLE_EXPENSE/'+this.userId+'/'+id);
+  }
+
+  onUpdateExpense(id:string,values:any){
+    let str=values.expense_date.toString();
+    let date=str.split(' ');
+    let body={
+      name: values.name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment,
+      comment: values.comment,
+      creater:this.userId,
+    }
+    return this.http.patch(this.apiUrl+'UPDATE_EXPENSE/'+this.userId+'/'+id,body);
+  }
+
+  onGetAllCategory(){
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    return this.http.get(this.apiUrl+'GET_CATEGORY/'+this.userId);
+  }
+  
+  onGithub(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://github.com/grraghav120";
+    link.click();
+  }
+  onLinkedin(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://www.linkedin.com/in/raghavgarg2002/";
+    link.click();
+  }
+  
+  updateProfile(body:any){
+    return this.http.post(this.apiUrl+'UPDATE_PROFILE/'+this.getUserIdFromSS(),body);
+  }
+
+  updateWholeInfo(body:any){
+    return this.http.post(this.apiUrl+'UPDATE_NAME/'+this.getUserIdFromSS(),body);
+  }
+
+  getAllSaveData(){
+    return this.http.get(this.apiUrl+'GET_SAVE_DATA/'+this.getUserIdFromSS());
+  }
+
+}
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/signup/signup.component.ts (Lines 15-19, Symbol: constructor) ---
+constructor(
+    private authService: AuthService,
+    public route: Router,
+    private busServ: BusinessDataService
+  ) {}
+
+ANSWER:
+
+
+*Error communicating with LLM: 404 Client Error: Not Found for url: http://127.0.0.1:11434/api/generate*
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-04 00:10:08
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+how many routes we defined in this project?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 37-37, Symbol: constructor) ---
+constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 18-205, Symbol: ViewExpensesComponent) ---
+class ViewExpensesComponent implements OnInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'expense_date',
+    'expense_category',
+    'payment',
+    'comment',
+  ];
+
+  ELEMENT_DATA: ExpenseContent[] = [];
+  userId:any;
+  isLoading:boolean=true;
+  isDelete:boolean=false;
+  dataSource = new MatTableDataSource<ExpenseContent>();
+  constructor(
+    public businessData: BusinessDataService,
+    public dialog: MatDialog,
+    public http: HttpClient,
+    public route:Router,
+    public authServ:AuthService,
+    public _snackBar:MatSnackBar,
+  ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
+  
+  cards: any = [];
+  allexpense:any=0;
+  count:any=0;
+  ngOnInit(): void {
+    this.isLoading=true;
+    this.isDelete=false;
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.getAllExpense(this.userId);
+  }
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  public updateExpene(){
+    let body={
+      expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+    }
+    this.authServ.updateUserData(this.userId,body);
+  }
+
+  public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+  //logic of pie chart
+  
+  cate:any;
+  hashMap:any={};
+  public pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+  openPieChart()
+  {
+    this.businessData.chartType='pie';
+    let pieDialogRef = this.dialog.open(ShowChartComponent, {
+      width: '500px',
+      height: '400px',
+    });
+    this.businessData.pieDialogRef=pieDialogRef;
+  }
+
+  // pie chart logic ends
+
+  //bar charts logic
+
+  onBarChartEdit(data:any){
+    let hashmap:any={};
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]]=[];
+    }
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]].push([date[1],data[i].amount]);
+    }
+    this.businessData.hashmap=hashmap;
+    // console.log(hashmap);
+  }
+
+  openBarChart(){
+    this.businessData.chartType='bar';
+    let dialogRef = this.dialog.open(ShowChartComponent, {
+      width: '700px',
+      height: '450px',
+    });
+  }
+
+  //logic ends
+
+  onOpen(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  openDialog(): void {
+    let dialogRef = this.dialog.open(Confirm, {
+      width: '300px',
+      height: '190px',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if(result==="delete") {
+        // this.isDelete=true;
+        this.getAllExpense(this.userId);
+      }
+    });
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+}
+
+@C
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.module.ts (Lines 10-16, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: WelcomeComponent,
+    title:'Welcome | ExpenseTracker'
+  },
+];
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts (Lines 9-157, Symbol: BusinessDataService) ---
+class BusinessDataService {
+  
+  isLogging: boolean = false;
+  isChecking:boolean=false;
+  hashmap:any={};
+  public pieDialogRef:any;
+  pieLabels:any=[];
+  piedata:any=[];
+  chartType:any;
+  expensesLogged :any=0;
+  latestLoginDate:any='';
+  firstLoginDate:any=''
+  keywords:any;
+  data:any;
+  apiUrl = environment.apiUrl;
+  userId:any;
+  private appVersion:any='';
+  private comingSrc:any='Direct';
+  constructor(private route: Router, public http: HttpClient) {
+  }
+
+  getAppVersion(){
+    return this.appVersion;
+  }
+
+  setAppVersion(version:any){
+    this.appVersion = version;
+    sessionStorage.setItem('Version',this.appVersion);
+  }
+
+  setComingSrc(val:any){
+    this.comingSrc=val;
+  }
+
+  getComingSrc(){
+    return this.comingSrc;
+  }
+
+  getUserIdFromSS(){
+    return sessionStorage.getItem('Id')?.split(' ')[1];
+  }
+
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  onNavigate(url:any){
+    this.route.navigate([url]);
+  }
+
+  onGetAllExpense(id:any) {
+    this.userId=id;
+    return this.http.get(this.apiUrl + 'GET_ALL_EXPENSE/'+id);
+  }
+
+  onCreateExpense(values: any,date:any) {
+    let id=sessionStorage.getItem('Id')?.split(' ')[1];
+    let body={
+      name: values.name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment,
+      comment: values.comment,
+      creater:id,
+    }
+    return this.http.post(this.apiUrl + 'CREATE_EXPENSE', body);
+  }
+
+
+  onImportExpense(values:any){
+    let id=this.getUserIdFromSS();
+    let date=values.expense_date.split('/');
+    date=(new Date(date[2],date[1]-1,date[0])).toString();
+    date=date.split(' ');
+    let body={
+      name: values.expense_name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment_type,
+      comment: values.comment,
+      creater:id,
+    }
+    return this.http.post(this.apiUrl+'CREATE_EXPENSE',body);
+  }
+
+
+  onCreateCategory(body:any){
+    return this.http.post(this.apiUrl+'SAVE_CATEGORY/'+this.userId,body);
+  }
+
+  onEditCategory(body:any){
+    return this.http.post(this.apiUrl+'EDIT_CATEGORY/'+this.userId,body);
+  }
+  
+  onDeleteExpense(id:string){
+    return this.http.delete(this.apiUrl+'DELETE_EXPENSE/'+this.userId+'/'+id);
+  }
+
+  onGetSingleExpense(id:string){
+    return this.http.get(this.apiUrl+'GET_SINGLE_EXPENSE/'+this.userId+'/'+id);
+  }
+
+  onUpdateExpense(id:string,values:any){
+    let str=values.expense_date.toString();
+    let date=str.split(' ');
+    let body={
+      name: values.name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment,
+      comment: values.comment,
+      creater:this.userId,
+    }
+    return this.http.patch(this.apiUrl+'UPDATE_EXPENSE/'+this.userId+'/'+id,body);
+  }
+
+  onGetAllCategory(){
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    return this.http.get(this.apiUrl+'GET_CATEGORY/'+this.userId);
+  }
+  
+  onGithub(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://github.com/grraghav120";
+    link.click();
+  }
+  onLinkedin(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://www.linkedin.com/in/raghavgarg2002/";
+    link.click();
+  }
+  
+  updateProfile(body:any){
+    return this.http.post(this.apiUrl+'UPDATE_PROFILE/'+this.getUserIdFromSS(),body);
+  }
+
+  updateWholeInfo(body:any){
+    return this.http.post(this.apiUrl+'UPDATE_NAME/'+this.getUserIdFromSS(),body);
+  }
+
+  getAllSaveData(){
+    return this.http.get(this.apiUrl+'GET_SAVE_DATA/'+this.getUserIdFromSS());
+  }
+
+}
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/signup/signup.component.ts (Lines 15-19, Symbol: constructor) ---
+constructor(
+    private authService: AuthService,
+    public route: Router,
+    private busServ: BusinessDataService
+  ) {}
+
+ANSWER:
+The number of routes you've currently defined is one. 
+- There is a single route for the welcome component (`WelcomeComponent`) under the root path ('') in your project, which appears to be at `/src/app/component/welcome/welcome.module.ts` on line 10 of this code block from chunk #4 about developer questions and answers section:
+    ```typescript
+    const routes: Routes = [{ path: '', component: WelcomeComponent, title:'Welcome | ExpenseTracker' }];
+    ```
+This route is referenced in the `app.module` file under 'routes'. The other routing configuration (modules) are defined elsewhere within your project and do not contribute to this count of routes as such modules contain their own set of configurations that don’t relate back directly into our single root path definition, ie., there's no route for the welcome component.
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-04 00:10:56
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+how many routes we defined in app-routing
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 18-25, Symbol: constructor) ---
+constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 6-30, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path:'home',
+    loadChildren:()=>import('./component/header/header.module').then((m)=>m.HeaderModule),
+  },
+
+  {
+    path:'welcome',
+    loadChildren:()=>import('./component/welcome/welcome.module').then((m)=>m.WelcomeModule),
+  },
+
+  {
+    path:'edit/:id',
+    component:AddExpenseComponent,
+    canActivate:[AuthGuard],
+    title:'Edit Expense | ExpenseTracker'
+  },
+  
+  {
+    path:'dashboard',
+    loadChildren:()=>import("./component/home/home.module").then((m)=>m.HomeModule),
+  },
+  
+  {path:'**', redirectTo:'welcome'},
+];
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 40-42, Symbol: onView) ---
+onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 37-37, Symbol: AppRoutingModule) ---
+class AppRoutingModule { }
+
+ANSWER:
+The number of routes that have been explicitly declared and indexed is three. 
+In the provided code chunks, there are two `appRoutes` (lines from Chunk 2 to line 6) where routing information has also be defined in an external module called App Routing Module(s). Therefore, a total of five routes have been explicitly declared and indexed by this question.
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-04 00:11:33
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+name the routes
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.module.ts (Lines 10-16, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: WelcomeComponent,
+    title:'Welcome | ExpenseTracker'
+  },
+];
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 13-180, Symbol: ImportComponent) ---
+class ImportComponent implements OnInit {
+  isCorrect: boolean = false;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'date',
+    'category',
+    'payment',
+    'comment',
+  ];
+  dataSource: any = [
+    {
+      name: '',
+      amount: '',
+      date: '',
+      category: '',
+      payment: '',
+      comment: '',
+    },
+  ];
+  propertyNames: string[] = [];
+  dataRows: string[] = [];
+  csvRecords: any;
+  header: boolean = false;
+  constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+  ngOnInit(): void {}
+
+  onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+  onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+  onSaveExpense(body:any) {
+    this.businessData
+      .onImportExpense(body)
+      .subscribe((res: any) => {
+        if (res.status === true) {
+          console.log("Added");
+        }
+      },error=>{
+        this.snackBar.open(error.message,' ',{duration:2000});
+      });
+  }
+
+  importDataFromCSV(event: any) {
+    if (event.target.files[0].type !== 'text/csv') {
+      this.dialog.open(AlertBoxComponent, {
+        data: { type: 'error' },
+      });
+      return;
+    }
+    let files = event.target.files; // FileList object
+    let file = files[0];
+    var reader = new FileReader();
+      reader.readAsText(file);
+      reader.onload = (event:any)=>{
+        let csv = event.target.result; // Content of CSV file
+        csv=csv.toString();
+        let allTextLines = csv.split(/\r\n|\n/);
+        let headers = allTextLines[0].split(',');
+        for(let i=0;i<allTextLines.length-1;i++){
+          allTextLines[i]=allTextLines[i].split(',')
+        }
+        this.csvRecords=allTextLines;
+        // console.log(allTextLines,headers);
+      }
+
+    // this.ngxCsvParser.parse(files[0], { header: this.header, delimiter: ',', encoding: 'utf8' })
+    //   .pipe().subscribe({
+    //     next: (result): void => {
+    //       this.csvRecords = result;
+    //       console.log(this.csvRecords);
+          
+    //     },
+    //     error: (error: NgxCSVParserError): void => {
+    //       console.log('Error', error);
+    //     }
+    //   });
+  }
+
+
+}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.module.ts (Lines 14-21, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    title:'Dashboard | ExpenseTracker'
+  },
+];
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 44-129, Symbol: onSaveImport) ---
+onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+ANSWER:
+The `routes` in Angular refers to different routing configurations. In your code, there are two sets of these lines defining app level (root) and component specific route configs for the routes defined by their paths like '', '/', 'home' etc., with respective components such as HomeComponent or HeaderComponent that can be activated via AuthGuard if present in those files respectively.
+
 ================================================================================
 

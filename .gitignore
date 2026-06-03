@@ -20,3 +20,5 @@ chroma_db/
 
 # OS
 .DS_Store
+
+qdrant_storage

@@ -37,7 +37,9 @@ class ChunkBuilder:
                 start_line=symbol["start_line"],
                 end_line=symbol["end_line"],
                 docstring=symbol["docstring"],
-                code=symbol["code"]
+                code=symbol["code"],
+                imports=symbol.get("imports", []),
+                function_calls=symbol.get("function_calls", []),
             )
             chunks.append(chunk)
 
