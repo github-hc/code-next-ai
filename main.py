@@ -1,6 +1,7 @@
 
 import sys
 import argparse
+import shutil
 import os
 os.environ["ANONYMIZED_TELEMETRY"] = "false"
 import json
@@ -15,20 +16,22 @@ def load_settings():
         except Exception:
             return {}
 SETTINGS = load_settings()
-LOG_CHUNKS = SETTINGS.get("log_chunks", False)
+LOG_CHUNKS     = SETTINGS.get("log_chunks", False)
 LOG_AST_PARSER = SETTINGS.get("log_ast_parser", False)
+LOG_PARSER     = SETTINGS.get("log_parser", False)
 
 from backend.retrieval.scanner import FileScanner
 from backend.retrieval.parser import ASTParser, TreeSitterParser
 from backend.retrieval.chunker import ChunkBuilder
 from backend.retrieval.embeddings import OllamaEmbedder
-from backend.retrieval.vector_store import WeaviateVectorStore
+from backend.retrieval.vector_store import WeaviateVectorStore, QdrantVectorStore
 
 from backend.generation.ollama_llm import OllamaLLM
 
 def build_index(repo_path: str):
     """
-    Scans the repository, extracts symbols, generates embeddings, and stores them.
+    Scans the repository, extracts symbols, generates embeddings, and stores them
+    in the local Qdrant vector store (no Docker / server required).
     """
     repo_path_obj = Path(repo_path).expanduser().resolve()
     print(f"[*] Scanning repository: {repo_path_obj} ...")
@@ -43,57 +46,142 @@ def build_index(repo_path: str):
     embedder = OllamaEmbedder()
     
     total_chunks = 0
-    with WeaviateVectorStore() as vector_store:
-        print("[*] Purging previous index...")
-        vector_store.clear()
-        
+    global_chunk_counter = 0  # running index across all files for [chunk-N] labels
+
+    # ── Wipe the entire Qdrant storage directory so no stale data survives ──
+    qdrant_storage_path = Path("./qdrant_storage")
+    if qdrant_storage_path.exists():
+        print("[*] Clearing previous Qdrant storage from disk...")
+        shutil.rmtree(qdrant_storage_path)
+    qdrant_storage_path.mkdir(parents=True, exist_ok=True)
+
+    with QdrantVectorStore() as vector_store:
+        print("[*] Initialising fresh Qdrant index...")
+
+        # ── Initialise log files ────────────────────────────────────
+        if LOG_PARSER:
+            with open("parser_log.txt", "w", encoding="utf-8") as f:
+                f.write(f"=== PARSER LOG for {repo_path_obj} ===\n")
+                f.write(f"Total files to parse: {len(files)}\n")
+                f.write("\nSections per file:\n")
+                f.write("  [PARSER]       -> which parser handled the file (ASTParser / TreeSitterParser)\n")
+                f.write("  [symbol-N]     -> each extracted symbol with full metadata\n")
+                f.write("  imports        -> file-level import statements seen by the parser\n")
+                f.write("  function_calls -> calls found inside this symbol's body\n")
+                f.write("\n" + "=" * 70 + "\n")
+
         if LOG_CHUNKS:
             with open("chunks_log.txt", "w", encoding="utf-8") as f:
                 f.write(f"=== CHUNK LOG for {repo_path_obj} ===\n\n")
+                f.write("Legend:\n")
+                f.write("  [chunk-N]            -> chunk was CREATED by the chunker\n")
+                f.write("  [chunk-N embedded ✓] -> embedding was GENERATED and chunk was stored\n")
+                f.write("  [chunk-N SKIPPED]    -> embedding was empty; chunk was NOT stored\n")
+                f.write("\n" + "=" * 60 + "\n\n")
 
         for i, file in enumerate(files):
             print(f"  [{i+1}/{len(files)}] Parsing {file.name} ...")
             if file.suffix == '.py':
+                parser_label = "ASTParser"
                 symbols = ast_parser.parse_file(file)
                 if LOG_AST_PARSER:
                     with open("log.txt", "a", encoding="utf-8") as log_f:
                         log_f.write(f"--- Symbols for {file.name} ---\n")
                         log_f.write(json.dumps(symbols, indent=4) + "\n\n")
             else:
+                parser_label = "TreeSitterParser"
                 symbols = ts_parser.parse_file(file)
-                
-            if not symbols:
-                continue
+
+            # ── Parser log: show raw symbol output before chunking ──────────
+            if LOG_PARSER:
+                with open("parser_log.txt", "a", encoding="utf-8") as f:
+                    sep = "═" * 70
+                    rel = file.relative_to(repo_path_obj) if file.is_absolute() else file
+                    f.write(f"\n{sep}\n")
+                    f.write(f"FILE    : {rel}\n")
+                    f.write(f"PARSER  : {parser_label}\n")
+                    f.write(f"SYMBOLS : {len(symbols)}\n")
+                    f.write(f"{sep}\n")
+                    if not symbols:
+                        f.write("  (no symbols extracted)\n")
+                    for s_idx, sym in enumerate(symbols, 1):
+                        f.write(f"\n  [symbol-{s_idx}]\n")
+                        f.write(f"    Name          : {sym.get('name', '?')}\n")
+                        f.write(f"    Type          : {sym.get('type', '?')}\n")
+                        f.write(f"    Lines         : {sym.get('start_line', '?')}-{sym.get('end_line', '?')}\n")
+                        docstr = (sym.get('docstring') or '').strip().replace('\n', ' ')
+                        f.write(f"    Docstring     : {docstr[:120]}\n")
+                        imports = sym.get('imports', [])
+                        f.write(f"    Imports ({len(imports):3d}) :\n")
+                        for imp in imports:
+                            f.write(f"      - {imp}\n")
+                        calls = sym.get('function_calls', [])
+                        f.write(f"    Calls   ({len(calls):3d}) :\n")
+                        for call in calls:
+                            f.write(f"      - {call}\n")
+                        f.write(f"    Code          :\n")
+                        for line in (sym.get('code') or '').splitlines():
+                            f.write(f"      {line}\n")
+
             
             chunks = chunker.build_chunks(file, symbols)
             if not chunks:
                 continue
-                
-            # Generate embeddings and assign to chunks
+
+            # ── Log every CREATED chunk before embedding ──────────────────
+            if LOG_CHUNKS:
+                with open("chunks_log.txt", "a", encoding="utf-8") as f:
+                    f.write(f"\n{'─'*60}\n")
+                    f.write(f"FILE: {file.name}  ({len(chunks)} chunks)\n")
+                    f.write(f"{'─'*60}\n")
+                    for chunk in chunks:
+                        global_chunk_counter += 1
+                        label = f"[chunk-{global_chunk_counter}]"
+                        f.write(
+                            f"{label}\n"
+                            f"  Symbol   : {chunk.symbol_name}\n"
+                            f"  Type     : {chunk.chunk_type}\n"
+                            f"  File     : {chunk.file_path}\n"
+                            f"  Lines    : {chunk.start_line}-{chunk.end_line}\n"
+                            f"  Docstring: {(chunk.docstring or '').strip()[:80]}\n"
+                            f"  Imports  ({len(chunk.imports):3d}) :\n"
+                        )
+                        for imp in chunk.imports:
+                            f.write(f"    - {imp}\n")
+                        f.write(f"  Calls    ({len(chunk.function_calls):3d}) :\n")
+                        for call in chunk.function_calls:
+                            f.write(f"    - {call}\n")
+                        f.write(f"  Code     :\n")
+                        for line in chunk.code.splitlines():
+                            f.write(f"    {line}\n")
+                        f.write("\n")
+                # Reset so second pass can write embedded markers with same numbering
+                global_chunk_counter -= len(chunks)
+
+            # ── Generate embeddings, log embedded / skipped status ────────
             for chunk in chunks:
                 chunk.embedding = embedder.embed_text(chunk.code)
-                
+                global_chunk_counter += 1
+                label = f"[chunk-{global_chunk_counter}]"
+
                 if LOG_CHUNKS:
-                    log_msg = (
-                        f"\n[DEBUG] --------------------------------------------------\n"
-                        f"[DEBUG] Storing Chunk -> Symbol: {chunk.symbol_name}\n"
-                        f"[DEBUG] File: {chunk.file_path} (Lines {chunk.start_line}-{chunk.end_line})\n"
-                        f"[DEBUG] Code:\n{chunk.code}\n"
-                        f"[DEBUG] --------------------------------------------------\n"
-                    )
-                    print(log_msg)
+                    if chunk.embedding:
+                        embed_marker = f"{label} embedded ✓  ({len(chunk.embedding)}-dim vector)  — {chunk.symbol_name}\n"
+                    else:
+                        embed_marker = f"{label} SKIPPED      (empty embedding returned)       — {chunk.symbol_name}\n"
+                    print(embed_marker.strip())
                     with open("chunks_log.txt", "a", encoding="utf-8") as f:
-                        f.write(log_msg + "\n")
+                        f.write(embed_marker)
                 
             vector_store.add_chunks(chunks)
             total_chunks += len(chunks)
 
-    print(f"[*] Indexing complete. Indexed {total_chunks} code chunks into Weaviate.")
+    print(f"[*] Indexing complete. Indexed {total_chunks} code chunks into Qdrant (local).")
     return total_chunks
 
 def query_repo(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
     """
-    Executes a hybrid search query against the indexed repository.
+    Executes a hybrid search query against the indexed repository (Qdrant, local).
     Returns (token_stream_generator, results_list).
     """
     repo_path_obj = Path(repo_path).expanduser().resolve()
@@ -102,7 +190,7 @@ def query_repo(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
     print(f"RESULTS:")
     
     embedder = OllamaEmbedder()
-    with WeaviateVectorStore() as vector_store:
+    with QdrantVectorStore() as vector_store:
         query_embedding = embedder.embed_text(query)
         results = vector_store.hybrid_search(query, query_embedding, n_results=5)
     

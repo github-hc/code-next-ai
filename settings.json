@@ -1,5 +1,6 @@
 {
   "log_chunks": true,
   "log_ast_parser": false,
+  "log_parser": true,
   "log_queries": true
 }
