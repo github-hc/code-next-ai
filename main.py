@@ -28,6 +28,25 @@ from backend.retrieval.vector_store import WeaviateVectorStore, QdrantVectorStor
 
 from backend.generation.ollama_llm import OllamaLLM
 
+def _parse_file_worker(file_path_str: str) -> tuple:
+    """
+    Worker function to parse a single file in a separate process.
+    Returns (file_path_str, parser_label, symbols).
+    """
+    from pathlib import Path
+    from backend.retrieval.parser import ASTParser, TreeSitterParser
+    file_path = Path(file_path_str)
+    
+    if file_path.suffix == '.py':
+        parser = ASTParser(log_ast_parser=False)
+        symbols = parser.parse_file(file_path)
+        return file_path_str, "ASTParser", symbols
+    else:
+        parser = TreeSitterParser()
+        symbols = parser.parse_file(file_path)
+        return file_path_str, "TreeSitterParser", symbols
+
+
 def build_index(repo_path: str):
     """
     Scans the repository, extracts symbols, generates embeddings, and stores them
@@ -40,8 +59,6 @@ def build_index(repo_path: str):
     files = scanner.scan()
     print(f"[*] Found {len(files)} valid source files.")
 
-    ast_parser = ASTParser(log_ast_parser=LOG_AST_PARSER)
-    ts_parser = TreeSitterParser()
     chunker = ChunkBuilder()
     embedder = OllamaEmbedder()
     
@@ -54,6 +71,20 @@ def build_index(repo_path: str):
         print("[*] Clearing previous Qdrant storage from disk...")
         shutil.rmtree(qdrant_storage_path)
     qdrant_storage_path.mkdir(parents=True, exist_ok=True)
+
+    # ── Parse files in parallel using multiprocessing ───────────────────────
+    print(f"[*] Parsing files concurrently using multiprocessing...")
+    from concurrent.futures import ProcessPoolExecutor
+    file_paths_str = [str(f) for f in files]
+    parsed_results = []
+    
+    with ProcessPoolExecutor() as executor:
+        futures = [executor.submit(_parse_file_worker, fp) for fp in file_paths_str]
+        for i, future in enumerate(futures):
+            file_path_str, parser_label, symbols = future.result()
+            file_path = Path(file_path_str)
+            print(f"  [{i+1}/{len(files)}] Parsed {file_path.name}")
+            parsed_results.append((file_path, parser_label, symbols))
 
     with QdrantVectorStore() as vector_store:
         print("[*] Initialising fresh Qdrant index...")
@@ -79,18 +110,11 @@ def build_index(repo_path: str):
                 f.write("  [chunk-N SKIPPED]    -> embedding was empty; chunk was NOT stored\n")
                 f.write("\n" + "=" * 60 + "\n\n")
 
-        for i, file in enumerate(files):
-            print(f"  [{i+1}/{len(files)}] Parsing {file.name} ...")
-            if file.suffix == '.py':
-                parser_label = "ASTParser"
-                symbols = ast_parser.parse_file(file)
-                if LOG_AST_PARSER:
-                    with open("log.txt", "a", encoding="utf-8") as log_f:
-                        log_f.write(f"--- Symbols for {file.name} ---\n")
-                        log_f.write(json.dumps(symbols, indent=4) + "\n\n")
-            else:
-                parser_label = "TreeSitterParser"
-                symbols = ts_parser.parse_file(file)
+        for file, parser_label, symbols in parsed_results:
+            if parser_label == "ASTParser" and LOG_AST_PARSER:
+                with open("log.txt", "a", encoding="utf-8") as log_f:
+                    log_f.write(f"--- Symbols for {file.name} ---\n")
+                    log_f.write(json.dumps(symbols, indent=4) + "\n\n")
 
             # ── Parser log: show raw symbol output before chunking ──────────
             if LOG_PARSER:
@@ -158,9 +182,12 @@ def build_index(repo_path: str):
                 # Reset so second pass can write embedded markers with same numbering
                 global_chunk_counter -= len(chunks)
 
-            # ── Generate embeddings, log embedded / skipped status ────────
-            for chunk in chunks:
-                chunk.embedding = embedder.embed_text(chunk.code)
+            # ── Generate embeddings in a single batch request ────────────
+            chunk_codes = [chunk.code for chunk in chunks]
+            embeddings = embedder.embed_batch(chunk_codes)
+
+            for chunk, embedding in zip(chunks, embeddings):
+                chunk.embedding = embedding
                 global_chunk_counter += 1
                 label = f"[chunk-{global_chunk_counter}]"
 
@@ -192,7 +219,13 @@ def query_repo(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
     embedder = OllamaEmbedder()
     with QdrantVectorStore() as vector_store:
         query_embedding = embedder.embed_text(query)
-        results = vector_store.hybrid_search(query, query_embedding, n_results=5)
+        # Retrieve 25 candidates for re-ranking
+        results = vector_store.hybrid_search(query, query_embedding, n_results=25)
+    
+    # Rerank candidates to select the top 10 most relevant
+    from backend.retrieval.reranker import CrossEncoderReranker
+    reranker = CrossEncoderReranker()
+    results = reranker.rerank(query, results, top_k=10)
     
     llm = OllamaLLM(model_name=model_name)
     token_stream = llm.generate_answer_stream(query, results)

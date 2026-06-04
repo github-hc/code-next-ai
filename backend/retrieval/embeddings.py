@@ -15,7 +15,7 @@ class OllamaEmbedder:
             host: The Ollama server URL
         """
         self.model_name = model_name
-        self.api_url = f"{host}/api/embeddings"
+        self.api_url = f"{host}/api/embed"
 
     def embed_text(self, text: str) -> List[float]:
         """
@@ -29,26 +29,35 @@ class OllamaEmbedder:
         """
         payload = {
             "model": self.model_name,
-            "prompt": text
+            "input": text
         }
         
         try:
             response = requests.post(self.api_url, json=payload, timeout=30)
             response.raise_for_status()
             data = response.json()
-            return data.get("embedding", [])
+            embeddings = data.get("embeddings", [])
+            return embeddings[0] if embeddings else []
         except requests.exceptions.RequestException as e:
             print(f"Error generating embedding for text: {e}")
             return []
 
     def embed_batch(self, texts: List[str]) -> List[List[float]]:
         """
-        Generates embeddings for a batch of texts.
-        
-        Note: The standard Ollama /api/embeddings endpoint processes one prompt at a time.
-        We process sequentially here. For massive repositories, async requests would be better.
+        Generates embeddings for a batch of texts in a single request.
         """
-        embeddings = []
-        for text in texts:
-            embeddings.append(self.embed_text(text))
-        return embeddings
+        if not texts:
+            return []
+        payload = {
+            "model": self.model_name,
+            "input": texts
+        }
+        try:
+            response = requests.post(self.api_url, json=payload, timeout=60)
+            response.raise_for_status()
+            data = response.json()
+            return data.get("embeddings", [])
+        except requests.exceptions.RequestException as e:
+            print(f"Error generating batch embeddings: {e}")
+            # Fallback to sequential to prevent failing the entire index run
+            return [self.embed_text(t) for t in texts]
