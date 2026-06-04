@@ -121,7 +121,7 @@ class WeaviateVectorStore:
             for failed_obj in failed:
                 print(f"  Failed object: {failed_obj}")
 
-    def hybrid_search(self, query: str, query_embedding: List[float], n_results: int = 5) -> List[Dict[str, Any]]:
+    def hybrid_search(self, query: str, query_embedding: List[float], n_results: int = 10) -> List[Dict[str, Any]]:
         """
         Performs Weaviate's native hybrid search.
         
@@ -318,7 +318,7 @@ class QdrantVectorStore:
         self,
         query: str,
         query_embedding: List[float],
-        n_results: int = 5,
+        n_results: int = 10,
     ) -> List[Dict[str, Any]]:
         """
         Hybrid search using Qdrant's native RRF fusion.
