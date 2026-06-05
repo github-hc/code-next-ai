@@ -1539,3 +1539,3989 @@ The `routes` in Angular refers to different routing configurations. In your code
 
 ================================================================================
 
+================================================================================
+TIMESTAMP:       2026-06-04 01:33:57
+SELECTED MODEL:  qwen2.5:7b
+QUESTION:
+how many routes we have in app-routing?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 18-25, Symbol: constructor) ---
+constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 6-30, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path:'home',
+    loadChildren:()=>import('./component/header/header.module').then((m)=>m.HeaderModule),
+  },
+
+  {
+    path:'welcome',
+    loadChildren:()=>import('./component/welcome/welcome.module').then((m)=>m.WelcomeModule),
+  },
+
+  {
+    path:'edit/:id',
+    component:AddExpenseComponent,
+    canActivate:[AuthGuard],
+    title:'Edit Expense | ExpenseTracker'
+  },
+  
+  {
+    path:'dashboard',
+    loadChildren:()=>import("./component/home/home.module").then((m)=>m.HomeModule),
+  },
+  
+  {path:'**', redirectTo:'welcome'},
+];
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 40-42, Symbol: onView) ---
+onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 37-37, Symbol: AppRoutingModule) ---
+class AppRoutingModule { }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+ANSWER:
+There are five routes defined in the `app-routing.module.ts` file.
+
+- Path: 'home'
+- Path: 'welcome'
+- Path: 'edit/:id'
+- Path: 'dashboard'
+- Path: '**' (redirects to 'welcome')
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 01:44:36
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+when i open route edit expense then which component is loaded?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 220-222, Symbol: en() {) ---
+en() {
+    this.route.navigate(['edit', this.businessData.data.data._id]);
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 13-180, Symbol: ImportComponent) ---
+class ImportComponent implements OnInit {
+  isCorrect: boolean = false;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'date',
+    'category',
+    'payment',
+    'comment',
+  ];
+  dataSource: any = [
+    {
+      name: '',
+      amount: '',
+      date: '',
+      category: '',
+      payment: '',
+      comment: '',
+    },
+  ];
+  propertyNames: string[] = [];
+  dataRows: string[] = [];
+  csvRecords: any;
+  header: boolean = false;
+  constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+  ngOnInit(): void {}
+
+  onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+  onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+  onSaveExpense(body:any) {
+    this.businessData
+      .onImportExpense(body)
+      .subscribe((res: any) => {
+        if (res.status === true) {
+          console.log("Added");
+        }
+      },error=>{
+        this.snackBar.open(error.message,' ',{duration:2000});
+      });
+  }
+
+  importDataFromCSV(event: any) {
+    if (event.target.files[0].type !== 'text/csv') {
+      this.dialog.open(AlertBoxComponent, {
+        data: { type: 'error' },
+      });
+      return;
+    }
+    let files = event.target.files; // FileList object
+    let file = files[0];
+    var reader = new FileReader();
+      reader.readAsText(file);
+      reader.onload = (event:any)=>{
+        let csv = event.target.result; // Content of CSV file
+        csv=csv.toString();
+        let allTextLines = csv.split(/\r\n|\n/);
+        let headers = allTextLines[0].split(',');
+        for(let i=0;i<allTextLines.length-1;i++){
+          allTextLines[i]=allTextLines[i].split(',')
+        }
+        this.csvRecords=allTextLines;
+        // console.log(allTextLines,headers);
+      }
+
+    // this.ngxCsvParser.parse(files[0], { header: this.header, delimiter: ',', encoding: 'utf8' })
+    //   .pipe().subscribe({
+    //     next: (result): void => {
+    //       this.csvRecords = result;
+    //       console.log(this.csvRecords);
+          
+    //     },
+    //     error: (error: NgxCSVParserError): void => {
+    //       console.log('Error', error);
+    //     }
+    //   });
+  }
+
+
+}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.prod.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:true,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 18-205, Symbol: ViewExpensesComponent) ---
+class ViewExpensesComponent implements OnInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'expense_date',
+    'expense_category',
+    'payment',
+    'comment',
+  ];
+
+  ELEMENT_DATA: ExpenseContent[] = [];
+  userId:any;
+  isLoading:boolean=true;
+  isDelete:boolean=false;
+  dataSource = new MatTableDataSource<ExpenseContent>();
+  constructor(
+    public businessData: BusinessDataService,
+    public dialog: MatDialog,
+    public http: HttpClient,
+    public route:Router,
+    public authServ:AuthService,
+    public _snackBar:MatSnackBar,
+  ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
+  
+  cards: any = [];
+  allexpense:any=0;
+  count:any=0;
+  ngOnInit(): void {
+    this.isLoading=true;
+    this.isDelete=false;
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.getAllExpense(this.userId);
+  }
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  public updateExpene(){
+    let body={
+      expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+    }
+    this.authServ.updateUserData(this.userId,body);
+  }
+
+  public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+  //logic of pie chart
+  
+  cate:any;
+  hashMap:any={};
+  public pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+  openPieChart()
+  {
+    this.businessData.chartType='pie';
+    let pieDialogRef = this.dialog.open(ShowChartComponent, {
+      width: '500px',
+      height: '400px',
+    });
+    this.businessData.pieDialogRef=pieDialogRef;
+  }
+
+  // pie chart logic ends
+
+  //bar charts logic
+
+  onBarChartEdit(data:any){
+    let hashmap:any={};
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]]=[];
+    }
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]].push([date[1],data[i].amount]);
+    }
+    this.businessData.hashmap=hashmap;
+    // console.log(hashmap);
+  }
+
+  openBarChart(){
+    this.businessData.chartType='bar';
+    let dialogRef = this.dialog.open(ShowChartComponent, {
+      width: '700px',
+      height: '450px',
+    });
+  }
+
+  //logic ends
+
+  onOpen(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  openDialog(): void {
+    let dialogRef = this.dialog.open(Confirm, {
+      width: '300px',
+      height: '190px',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if(result==="delete") {
+        // this.isDelete=true;
+        this.getAllExpense(this.userId);
+      }
+    });
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+}
+
+@C
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.development.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:false,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+ANSWER:
+The selected Component will be determined by the routing configuration in Angular. By default, when you navigate to 'edit' on your application and there isn't an existing route for that path (i.e., '/home/expenses/{id}/edit'), then it falls back into a 404 page which is probably `NotFoundComponent` or the first component defined in any of yours app modules where you have added some routing configuration at top level using 'RouterModule' and routes are configured to point this route ('/not-found') when no other matching Route was found.
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 01:46:38
+SELECTED MODEL:  qwen2.5:7b
+QUESTION:
+how many routes we have in app-routing?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 18-25, Symbol: constructor) ---
+constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 6-30, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path:'home',
+    loadChildren:()=>import('./component/header/header.module').then((m)=>m.HeaderModule),
+  },
+
+  {
+    path:'welcome',
+    loadChildren:()=>import('./component/welcome/welcome.module').then((m)=>m.WelcomeModule),
+  },
+
+  {
+    path:'edit/:id',
+    component:AddExpenseComponent,
+    canActivate:[AuthGuard],
+    title:'Edit Expense | ExpenseTracker'
+  },
+  
+  {
+    path:'dashboard',
+    loadChildren:()=>import("./component/home/home.module").then((m)=>m.HomeModule),
+  },
+  
+  {path:'**', redirectTo:'welcome'},
+];
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 40-42, Symbol: onView) ---
+onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 37-37, Symbol: AppRoutingModule) ---
+class AppRoutingModule { }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.module.ts (Lines 14-21, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    title:'Dashboard | ExpenseTracker'
+  },
+];
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.module.ts (Lines 10-16, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: WelcomeComponent,
+    title:'Welcome | ExpenseTracker'
+  },
+];
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/dashboard/dashboard.component.ts (Lines 30-32, Symbol: onView) ---
+onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 39-41, Symbol: onView) ---
+onView(){
+    this.route.navigate(['dashboard']);
+  }
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts (Lines 142-144, Symbol: onCancel) ---
+onCancel() {
+    this.route.navigate(['dashboard']);
+  }
+
+ANSWER:
+We have a total of 5 routes defined in `app-routing.module.ts`.
+
+- Path: `'home'`, loads `HeaderModule`
+- Path: `'welcome'`, loads `WelcomeModule`
+- Path: `'edit/:id'`, component is `AddExpenseComponent`, can be accessed only by authenticated users, with the title 'Edit Expense | ExpenseTracker'
+- Path: `'dashboard'`, loads `HomeModule`
+- Path: `'**'` (catch-all), redirects to `'welcome'`
+
+These routes are defined in the `routes` array within `app-routing.module.ts`.
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 01:50:32
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+if I go to /edit then which component will be loaded?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 184-187, Symbol:  = {) ---
+body = {
+      action: 'edit',
+      data: element,
+    };
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 13-180, Symbol: ImportComponent) ---
+class ImportComponent implements OnInit {
+  isCorrect: boolean = false;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'date',
+    'category',
+    'payment',
+    'comment',
+  ];
+  dataSource: any = [
+    {
+      name: '',
+      amount: '',
+      date: '',
+      category: '',
+      payment: '',
+      comment: '',
+    },
+  ];
+  propertyNames: string[] = [];
+  dataRows: string[] = [];
+  csvRecords: any;
+  header: boolean = false;
+  constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+  ngOnInit(): void {}
+
+  onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+  onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+  onSaveExpense(body:any) {
+    this.businessData
+      .onImportExpense(body)
+      .subscribe((res: any) => {
+        if (res.status === true) {
+          console.log("Added");
+        }
+      },error=>{
+        this.snackBar.open(error.message,' ',{duration:2000});
+      });
+  }
+
+  importDataFromCSV(event: any) {
+    if (event.target.files[0].type !== 'text/csv') {
+      this.dialog.open(AlertBoxComponent, {
+        data: { type: 'error' },
+      });
+      return;
+    }
+    let files = event.target.files; // FileList object
+    let file = files[0];
+    var reader = new FileReader();
+      reader.readAsText(file);
+      reader.onload = (event:any)=>{
+        let csv = event.target.result; // Content of CSV file
+        csv=csv.toString();
+        let allTextLines = csv.split(/\r\n|\n/);
+        let headers = allTextLines[0].split(',');
+        for(let i=0;i<allTextLines.length-1;i++){
+          allTextLines[i]=allTextLines[i].split(',')
+        }
+        this.csvRecords=allTextLines;
+        // console.log(allTextLines,headers);
+      }
+
+    // this.ngxCsvParser.parse(files[0], { header: this.header, delimiter: ',', encoding: 'utf8' })
+    //   .pipe().subscribe({
+    //     next: (result): void => {
+    //       this.csvRecords = result;
+    //       console.log(this.csvRecords);
+          
+    //     },
+    //     error: (error: NgxCSVParserError): void => {
+    //       console.log('Error', error);
+    //     }
+    //   });
+  }
+
+
+}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 182-189, Symbol: en(ele) ---
+en(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  o
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 44-129, Symbol: onSaveImport) ---
+onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 220-222, Symbol: en() {) ---
+en() {
+    this.route.navigate(['edit', this.businessData.data.data._id]);
+  }
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 47-62, Symbol: onSaveEditCategories) ---
+onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 18-205, Symbol: ViewExpensesComponent) ---
+class ViewExpensesComponent implements OnInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'expense_date',
+    'expense_category',
+    'payment',
+    'comment',
+  ];
+
+  ELEMENT_DATA: ExpenseContent[] = [];
+  userId:any;
+  isLoading:boolean=true;
+  isDelete:boolean=false;
+  dataSource = new MatTableDataSource<ExpenseContent>();
+  constructor(
+    public businessData: BusinessDataService,
+    public dialog: MatDialog,
+    public http: HttpClient,
+    public route:Router,
+    public authServ:AuthService,
+    public _snackBar:MatSnackBar,
+  ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
+  
+  cards: any = [];
+  allexpense:any=0;
+  count:any=0;
+  ngOnInit(): void {
+    this.isLoading=true;
+    this.isDelete=false;
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.getAllExpense(this.userId);
+  }
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  public updateExpene(){
+    let body={
+      expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+    }
+    this.authServ.updateUserData(this.userId,body);
+  }
+
+  public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+  //logic of pie chart
+  
+  cate:any;
+  hashMap:any={};
+  public pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+  openPieChart()
+  {
+    this.businessData.chartType='pie';
+    let pieDialogRef = this.dialog.open(ShowChartComponent, {
+      width: '500px',
+      height: '400px',
+    });
+    this.businessData.pieDialogRef=pieDialogRef;
+  }
+
+  // pie chart logic ends
+
+  //bar charts logic
+
+  onBarChartEdit(data:any){
+    let hashmap:any={};
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]]=[];
+    }
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]].push([date[1],data[i].amount]);
+    }
+    this.businessData.hashmap=hashmap;
+    // console.log(hashmap);
+  }
+
+  openBarChart(){
+    this.businessData.chartType='bar';
+    let dialogRef = this.dialog.open(ShowChartComponent, {
+      width: '700px',
+      height: '450px',
+    });
+  }
+
+  //logic ends
+
+  onOpen(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  openDialog(): void {
+    let dialogRef = this.dialog.open(Confirm, {
+      width: '300px',
+      height: '190px',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if(result==="delete") {
+        // this.isDelete=true;
+        this.getAllExpense(this.userId);
+      }
+    });
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+}
+
+@C
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 111-142, Symbol: eChartData(d) ---
+blic pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.spec.ts (Lines 5-23, Symbol: anonymous_arrow) ---
+() => {
+  let component: AddCategoryComponent;
+  let fixture: ComponentFixture<AddCategoryComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ AddCategoryComponent ]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(AddCategoryComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+}
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 9-92, Symbol: AddCategoryComponent) ---
+class AddCategoryComponent implements OnInit{
+  @Output() categoryAdded = new EventEmitter<string>();
+  keywords:any=[];
+  newKeywords:any= [];
+  CategoryLoad:boolean=true;
+  isSaving:boolean=false;
+  isEdit:boolean=false;
+  constructor(public businesData:BusinessDataService){}
+  ngOnInit(): void {
+    this.onGetCategory(); 
+  }
+
+  onGetCategory(){
+    this.CategoryLoad=true;
+    this.isSaving=false;
+    this.businesData.onGetAllCategory().subscribe((res:any)=>{
+      if(res){
+        this.CategoryLoad=false;
+        this.keywords=res.data;
+
+      }
+    });
+  }
+
+  removeKeyword(keyword: string) {
+    const index = this.newKeywords.indexOf(keyword);
+    if (index >= 0) {
+      this.newKeywords.splice(index, 1);
+    }
+  }
+
+  removeKeywordEdit(keyword: string) {
+    const index = this.keywords.indexOf(keyword);
+    if (index >= 4) {
+      this.keywords.splice(index, 1);
+    }
+  }
+
+  onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+  add(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+    if (value) {
+      this.newKeywords.push(value);
+    }
+    event.chipInput!.clear();
+  }
+
+  onSave() { //api call
+    this.isSaving=true;
+    this.categoryAdded.emit(this.keywords);
+    this.businesData.onCreateCategory(this.newKeywords).subscribe((res)=>{
+      if(res){
+        this.keywords.push(...this.newKeywords);
+        this.newKeywords=[];
+        this.isSaving=false;
+      }
+    });
+  }
+
+  onReset() {
+    this.newKeywords = [];
+  }
+
+  onEditCategories(){
+    this.isEdit=!this.isEdit;
+  }
+
+}
+
+ANSWER:
+The `Edit` route in Angular represents an edit action. In this scenario, the Component that is currently displayed should ideally load a version of itself with data already filled out for editing purpose (like creating or viewing components). 
+
+However, without seeing any implementation details and knowing which component actually loads when you navigate to `/edit` URL in your application, we can't say definitively. It could be anything: the AddCategoryComponent if 'add new categories' is selected on a list of existing ones; or possibly another Component that supports editing (like an ExpenseEditDialog), etc., as long as it fulfills certain functionalities related to category management and edits in this context - like adding/removing keywords, saving changes...
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 04:11:24
+SELECTED MODEL:  qwen2.5:7b
+QUESTION:
+how many routes we have in app-routing?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 6-30, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path:'home',
+    loadChildren:()=>import('./component/header/header.module').then((m)=>m.HeaderModule),
+  },
+
+  {
+    path:'welcome',
+    loadChildren:()=>import('./component/welcome/welcome.module').then((m)=>m.WelcomeModule),
+  },
+
+  {
+    path:'edit/:id',
+    component:AddExpenseComponent,
+    canActivate:[AuthGuard],
+    title:'Edit Expense | ExpenseTracker'
+  },
+  
+  {
+    path:'dashboard',
+    loadChildren:()=>import("./component/home/home.module").then((m)=>m.HomeModule),
+  },
+  
+  {path:'**', redirectTo:'welcome'},
+];
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.module.ts (Lines 14-21, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    title:'Dashboard | ExpenseTracker'
+  },
+];
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.module.ts (Lines 10-16, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: WelcomeComponent,
+    title:'Welcome | ExpenseTracker'
+  },
+];
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 37-37, Symbol: AppRoutingModule) ---
+class AppRoutingModule { }
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 14-48, Symbol: HeaderComponent) ---
+class HeaderComponent implements OnInit{
+  // isLogging:boolean=true;
+  isLoading: boolean=true;
+  app_version:any;
+  constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
+  ngOnInit(): void {
+    this.isLoading=true;
+    setTimeout(() => {
+      this.isLoading=false;
+    }, 4000);
+    const token=sessionStorage.getItem('LEAD_ID');
+    this.authService.authAfterReferesh(true,token);
+  }
+  openDialog(): void {
+    this.dialog.open(ProfileComponent, {
+      width: '600px',
+    })
+  }
+  onView(){
+    this.route.navigate(['dashboard']);
+  }
+  onLogout(){
+    // this.authService.onLogout();
+    this.dialog.open(AlertBoxComponent, {
+      data:{type:'alert'}
+    });
+  }
+}
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 18-25, Symbol: constructor) ---
+constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/alert-box/alert-box.component.ts (Lines 50-52, Symbol: onNavigateWelcome) ---
+onNavigateWelcome(){
+    this.route.navigate(['welcome']);
+  }
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 14-20, Symbol: canActivate) ---
+canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/show-chart/show-chart.component.ts (Lines 12-110, Symbol: ShowChartComponent) ---
+class ShowChartComponent implements OnInit {
+
+  constructor(
+    public dialog: MatDialog,
+    public businessData: BusinessDataService,
+    public route: Router, 
+  ) {}
+
+  chartType: any = [];
+  public pieChartLabels: any = [];
+  pieValues: any = [];
+  pieChartDatasets: any;
+  years: any = []; //hashmap keys
+  selectedYear = '';
+  allMonths:any=[];
+  barChartData: ChartConfiguration<'bar'>['data'] = {
+    labels:[],
+    datasets:[],
+  };
+
+  onHome(){
+    this.businessData.pieDialogRef.close();
+    this.businessData.onHome();
+  }
+
+  ngOnInit(): void {
+    this.chartType = this.businessData.chartType;
+    this.pieChartLabels = this.businessData.pieLabels;
+    this.pieChartDatasets = [
+      {
+        data: this.businessData.piedata,
+      },
+    ];
+    this.years=[];
+    for(let key in this.businessData.hashmap){
+      this.years.push(key)
+    }
+  }
+
+  onSelectionChange(event:any){
+    this.allMonths={
+      'Jan':0,
+      'Feb':0,
+      'Mar':0,
+      'Apr':0,
+      'May':0,
+      'Jun':0,
+      'Jul':0,
+      'Aug':0,
+      'Sep':0,
+      'Oct':0,
+      'Nov':0,
+      'Dec':0,
+    };
+    const data=this.businessData.hashmap[event.value];
+    for(let entry of data){
+      this.allMonths[entry[0]]+=entry[1];
+    }
+    let vals:any=[];
+    for(let key in this.allMonths){
+      vals.push(this.allMonths[key]);
+    }
+    this.barChartData= {
+      labels: [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ],
+      datasets: [
+        {
+          data: vals,
+          label: event.value,
+        },
+      ],
+    };
+  }
+
+  public pieChartLegend = true;
+  public pieChartPlugins = [];
+
+  public barChartLegend = true;
+  public barChartPlugins = [];
+
+  public barChartOptions: ChartConfiguration<'bar'>['options'] = {
+    responsive: true,
+  };
+  public pieChartOptions: ChartOptions<'pie'> = {
+    responsive: true,
+  };
+}
+
+ANSWER:
+We have 5 routes defined in `app-routing.module.ts`.
+
+- Path: 'home'
+- Path: 'welcome'
+- Path: 'edit/:id'
+- Path: 'dashboard'
+- Path: '**' (redirects to 'welcome')
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 04:23:32
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+if i open /edit url then which component will be loaded?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app-routing.module.ts (Lines 6-30, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path:'home',
+    loadChildren:()=>import('./component/header/header.module').then((m)=>m.HeaderModule),
+  },
+
+  {
+    path:'welcome',
+    loadChildren:()=>import('./component/welcome/welcome.module').then((m)=>m.WelcomeModule),
+  },
+
+  {
+    path:'edit/:id',
+    component:AddExpenseComponent,
+    canActivate:[AuthGuard],
+    title:'Edit Expense | ExpenseTracker'
+  },
+  
+  {
+    path:'dashboard',
+    loadChildren:()=>import("./component/home/home.module").then((m)=>m.HomeModule),
+  },
+  
+  {path:'**', redirectTo:'welcome'},
+];
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 143-177, Symbol: importDataFromCSV) ---
+importDataFromCSV(event: any) {
+    if (event.target.files[0].type !== 'text/csv') {
+      this.dialog.open(AlertBoxComponent, {
+        data: { type: 'error' },
+      });
+      return;
+    }
+    let files = event.target.files; // FileList object
+    let file = files[0];
+    var reader = new FileReader();
+      reader.readAsText(file);
+      reader.onload = (event:any)=>{
+        let csv = event.target.result; // Content of CSV file
+        csv=csv.toString();
+        let allTextLines = csv.split(/\r\n|\n/);
+        let headers = allTextLines[0].split(',');
+        for(let i=0;i<allTextLines.length-1;i++){
+          allTextLines[i]=allTextLines[i].split(',')
+        }
+        this.csvRecords=allTextLines;
+        // console.log(allTextLines,headers);
+      }
+
+    // this.ngxCsvParser.parse(files[0], { header: this.header, delimiter: ',', encoding: 'utf8' })
+    //   .pipe().subscribe({
+    //     next: (result): void => {
+    //       this.csvRecords = result;
+    //       console.log(this.csvRecords);
+          
+    //     },
+    //     error: (error: NgxCSVParserError): void => {
+    //       console.log('Error', error);
+    //     }
+    //   });
+  }
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 182-189, Symbol: en(ele) ---
+en(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  o
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts (Lines 13-108, Symbol: WelcomeComponent) ---
+class WelcomeComponent implements OnInit{
+  isLogging:boolean=true;
+  appVersion:any='';
+  private pressTimer: any = null;
+  private readonly LONG_PRESS_TIME = 1500;
+  private longPressTriggered = false;
+
+  constructor(
+    public authService:AuthService,
+    public _snackBar : MatSnackBar,
+    public businessData:BusinessDataService,
+    public activateroute:ActivatedRoute
+   )
+  {
+    this.activateroute.queryParams.subscribe((p)=>{
+      if(p['src']!=undefined && [p['src']!=null]){
+        this.businessData.setComingSrc(p['src']);
+      }
+    });
+  }
+  ngOnInit(): void {
+    this.isLogging=true;
+    const LoggedUser=sessionStorage.getItem('LEAD_ID');
+    if(LoggedUser){
+      this.authService.onLogout();
+      this.isLogging=true;
+      this._snackBar.open('You have Logout Successfully','',{duration:3000});
+    }
+    if(!sessionStorage.getItem('Version')){
+      this.authService.onGetAppVersion().subscribe((res:any)=>{
+        this.businessData.setAppVersion(res.version);
+        this.appVersion=this.businessData.getAppVersion();
+      });
+    }
+    else{
+      this.appVersion=sessionStorage.getItem('Version');
+    }
+  }
+  onSignUp(){
+    this.isLogging=false;
+  }
+  onLogin(){
+    this.isLogging=true;
+  }
+
+  onGithub(){
+    this.businessData.onGithub();
+  }
+  onLinkedin(){
+    this.businessData.onLinkedin();
+  }
+
+  /* ---------- Desktop ---------- */
+  onDoubleClick() {
+    this.goToAdmin();
+  }
+
+  /* ---------- Mobile Touch ---------- */
+  onTouchStart() {
+    this.longPressTriggered = false;
+    this.startTimer();
+  }
+
+  onTouchEnd() {
+    this.clearTimer();
+  }
+
+  onTouchCancel() {
+    this.clearTimer();
+  }
+
+  /* ---------- Timer Control ---------- */
+  private startTimer() {
+    this.clearTimer();
+    this.pressTimer = setTimeout(() => {
+      this.longPressTriggered = true;
+      this.goToAdmin();
+    }, this.LONG_PRESS_TIME);
+  }
+
+  private clearTimer() {
+    if (this.pressTimer) {
+      clearTimeout(this.pressTimer);
+      this.pressTimer = null;
+    }
+  }
+  ngOnDestroy() {
+    this.clearTimer();
+  }
+
+  private goToAdmin() {
+    if (this.longPressTriggered || true) {
+      window.location.href = environment.WEBSITE_URL;
+    }
+  }
+}
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 47-62, Symbol: onSaveEditCategories) ---
+onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts (Lines 33-50, Symbol: ngOnInit) ---
+ngOnInit(): void {
+    this.isLogging=true;
+    const LoggedUser=sessionStorage.getItem('LEAD_ID');
+    if(LoggedUser){
+      this.authService.onLogout();
+      this.isLogging=true;
+      this._snackBar.open('You have Logout Successfully','',{duration:3000});
+    }
+    if(!sessionStorage.getItem('Version')){
+      this.authService.onGetAppVersion().subscribe((res:any)=>{
+        this.businessData.setAppVersion(res.version);
+        this.appVersion=this.businessData.getAppVersion();
+      });
+    }
+    else{
+      this.appVersion=sessionStorage.getItem('Version');
+    }
+  }
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts (Lines 128-141, Symbol: onEdit) ---
+onEdit() {
+    this.businessData
+      .onUpdateExpense(this.id, this.expenseForm.value)
+      .subscribe((res) => {
+        if (res) {
+          this._snackBar.open('Expense Updated', '', { duration: 2000 });
+        } else {
+          this._snackBar.open('Error! Please try Again', '', {
+            duration: 2000,
+          });
+        }
+        this.route.navigate(['dashboard']);
+      });
+  }
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts (Lines 13-78, Symbol: ProfileComponent) ---
+class ProfileComponent implements OnInit{
+  user_name:any='';
+  editable:boolean=false;
+  isProcess:boolean=true;
+  name:any='';
+  lines:any=[];
+  isEdit:boolean=false;
+  newName:any;
+  newUsername:any;
+  userId:any;
+  constructor(
+    public businessData:BusinessDataService,
+    public snackBar:MatSnackBar,
+    public dialog: MatDialog
+  ){}
+
+  ngOnInit(): void {
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.isProcess=true;
+    this.businessData.getAllSaveData().subscribe((res:any)=>{
+      setTimeout(() => {
+        this.isProcess=false;
+        this.editable=true;
+        if(this.userId===environment.adminId){
+          this.editable=false;
+        }
+      }, 1000);
+      let firstDate=(res.data.firstLoginDate).toString().split('T')[0];
+      let lastLogin=(res.data.lastLoginDate).toString().split('T')[0];
+      this.lines=[
+        {content:'User Since',text:firstDate},
+        {content:'Expense Logged',text:res.data.expenseLogged},
+        {content:'Last Login',text:lastLogin},
+      ];
+      this.name=res.data.name;
+      this.user_name=res.data.username;
+      this.newName=res.data.name;
+      this.newUsername=res.data.username;
+    });
+  }
+  editField(){
+    this.isEdit=!this.isEdit;
+  }
+  saveData(){
+    let body={
+      username:this.newUsername,
+      name:this.newName,
+    }
+    this.businessData.updateProfile(body).subscribe((res:any)=>{
+      if(res){
+        this.businessData.updateWholeInfo(body).subscribe((result)=>{
+          // console.log(result);
+        });
+        this.snackBar.open('Profile Updated','',{duration:2000});
+      }
+    },error=>{
+      this.snackBar.open('Server Error','',{duration:2000});
+    });
+  }
+  onDeleteAccount(){
+    // console.log("delete");
+    this.dialog.open(AlertBoxComponent, {
+      data:{type:'delete'}
+    });
+  }
+}
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts (Lines 13-73, Symbol: LoginComponent) ---
+class LoginComponent implements OnInit {
+  LoginContinue:boolean=false;
+  loginForm!: FormGroup;
+  queryPass:any;
+  queryEmail:any;
+  msg:any=null;
+
+  constructor(
+    public route: Router,
+    public authService: AuthService,
+    public busServ:BusinessDataService,
+    public activateroute:ActivatedRoute
+  ) {
+    this.activateroute.queryParams.subscribe((p)=>{
+      if((p['email']!=undefined || p['email']!=null) && (p['pass']!=undefined || p['pass']!=null)){
+        this.queryEmail=p['email'];
+        this.queryPass=p['pass'];
+      }
+    })
+  }
+
+  ngOnInit(): void {
+    this.LoginContinue=false;
+    this.loginForm = new FormGroup({
+      gmail: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', Validators.required),
+    });
+    if(this.queryEmail!=undefined && this.queryPass!=undefined){
+      if(this.queryEmail=='abc@gmail.com') this.msg="Please Wait.. Login Admin Account";
+      this.onLogin('autoLogin');
+    }
+  }
+
+  onLogin(wayToLogin:string) {
+    if (wayToLogin==='default' && this.loginForm.invalid) {
+      return;
+    }
+    if(wayToLogin=='autoLogin'){
+      this.loginForm.setValue({gmail:this.queryEmail,password:this.queryPass});
+    }
+    this.LoginLogic(this.loginForm.value);
+  }
+
+  LoginLogic(body:any){
+    this.LoginContinue=true;
+    this.busServ.isChecking=true;
+    this.authService.onLogin(body).then(() => {
+      // Handle successful login
+      this.LoginContinue = false; // Enable the login button after successful login
+      this.busServ.isChecking=false;
+      this.route.navigate(['dashboard']);
+      this.authService.saveSource(this.loginForm.value.gmail,'login',this.busServ.getComingSrc());
+    })
+    .catch((error:any) => {
+      // Handle error response 
+      this.LoginContinue = false; // Enable the login button after error
+      this.busServ.isChecking=false;
+    });
+  }
+
+}
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts (Lines 12-145, Symbol: AddExpenseComponent) ---
+class AddExpenseComponent implements OnInit {
+  expenseForm!: FormGroup;
+  isEdit: boolean = false;
+  isCategoryNotFound:boolean=false;
+  filled:boolean=true;
+  date: any;
+  showLoader:boolean=false;
+  id: any;
+  maxDate :any=new Date();
+  keywords: any = [];
+  isSaving:boolean=false;
+  payments: any = ['Card', 'Cash', 'UPI', 'Net Banking', 'Paypal'];
+  @Input() tags:any=[];
+  months: any = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  constructor(
+    public businessData: BusinessDataService,
+    private _snackBar: MatSnackBar,
+    private activateRoute: ActivatedRoute,
+    public route: Router
+  ) {}
+  ngOnInit(): void {
+    this.isSaving=false;
+    this.businessData.onGetAllCategory().subscribe((res:any)=>{
+      this.keywords=res.data;
+    })
+    this.expenseForm = new FormGroup({
+      name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
+      amount: new FormControl('', Validators.required),
+      expense_category: new FormControl('', Validators.required),
+      payment: new FormControl('', Validators.required),
+      expense_date: new FormControl('', Validators.required),
+      comment: new FormControl(''),
+    });
+    this.activateRoute.paramMap.subscribe((param: ParamMap) => {
+      if (param.has('id')) {
+        this.isEdit = true;
+        this.id = param.get('id');
+        this.prePopulate();
+      }
+      else{
+        this.isEdit=false;
+      }
+    });
+  }
+  prePopulate() {
+    this.showLoader=true;
+    this.businessData.onGetSingleExpense(this.id).subscribe((res: any) => {
+      let date = res.data.expense_date.toString().split(' ');
+      let month = this.months.indexOf(date[1]);
+      let day = parseInt(date[2]);
+      let year = parseInt(date[3]);
+      this.businessData.onGetAllCategory().subscribe((response:any)=>{
+        let cate=response.data;
+        let index=response.data.indexOf(res.data.expense_category);
+        if(index==-1){
+          this.isCategoryNotFound=true;
+        }
+        this.expenseForm.setValue({
+          name: res.data.name,
+          amount: res.data.amount,
+          expense_date: new Date(year, month, day),
+          expense_category: (this.isCategoryNotFound)?'Unassigned':res.data.expense_category,
+          payment: res.data.payment,
+          comment: res.data.comment,
+        });
+        this.showLoader=false;
+      });
+    },error=>{
+      this.showLoader=false;
+    }
+    );
+  }
+
+  onReset() {
+    this.expenseForm.reset();
+    this.expenseForm.markAsUntouched();
+    // console.log(this.expenseForm);
+    // this.expenseForm.markAllAsTouched();
+  }
+
+  addEvent(event: any) {
+    let str = event.value.toString();
+    this.date = str.split(' ');
+  }
+
+  onSaveExpense() {
+    this.isSaving=true;
+    this.businessData
+      .onCreateExpense(this.expenseForm.value, this.date)
+      .subscribe((res: any) => {
+        this.isSaving=false;
+        if (res.status === true) {
+          this._snackBar.open('Expense Added', '', { duration: 2000 });
+          this.onReset();
+        } else {
+          this._snackBar.open('Error occured!! Please try again', '', {
+            duration: 2000,
+          });
+        }
+      },(error)=>{
+        this.onReset();
+      });
+  }
+  onEdit() {
+    this.businessData
+      .onUpdateExpense(this.id, this.expenseForm.value)
+      .subscribe((res) => {
+        if (res) {
+          this._snackBar.open('Expense Updated', '', { duration: 2000 });
+        } else {
+          this._snackBar.open('Error! Please try Again', '', {
+            duration: 2000,
+          });
+        }
+        this.route.navigate(['dashboard']);
+      });
+  }
+  onCancel() {
+    this.route.navigate(['dashboard']);
+  }
+}
+
+ANSWER:
+The URL `/` or '/' usually leads to the HomeComponent (Home page). Since you are providing more context, I assume that when your application navigates from a url like 'http://localhost:4200/{id}' then it should load AddExpenseComponent.  However this will depend on how routing is configured in Angular and which component handles the specific route URLs (as `{id}`).
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 04:27:04
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+which api is called on sign up
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/signup/signup.component.ts (Lines 29-39, Symbol: onProceed) ---
+onProceed() {
+    this.SignUpContinue=true;
+    this.authService.onSignUp(this.signUpForm.value).then(()=>{
+      this.SignUpContinue=false;
+      this.route.navigate(['dashboard']);
+      this.authService.saveSource(this.signUpForm.value.gmail,'signup',this.busServ.getComingSrc());
+    }).catch((error:any) => {
+      this.SignUpContinue = false;
+      console.error(error);
+    });
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 72-82, Symbol: onSave) ---
+onSave() { //api call
+    this.isSaving=true;
+    this.categoryAdded.emit(this.keywords);
+    this.businesData.onCreateCategory(this.newKeywords).subscribe((res)=>{
+      if(res){
+        this.keywords.push(...this.newKeywords);
+        this.newKeywords=[];
+        this.isSaving=false;
+      }
+    });
+  }
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 47-62, Symbol: onSaveEditCategories) ---
+onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 9-92, Symbol: AddCategoryComponent) ---
+class AddCategoryComponent implements OnInit{
+  @Output() categoryAdded = new EventEmitter<string>();
+  keywords:any=[];
+  newKeywords:any= [];
+  CategoryLoad:boolean=true;
+  isSaving:boolean=false;
+  isEdit:boolean=false;
+  constructor(public businesData:BusinessDataService){}
+  ngOnInit(): void {
+    this.onGetCategory(); 
+  }
+
+  onGetCategory(){
+    this.CategoryLoad=true;
+    this.isSaving=false;
+    this.businesData.onGetAllCategory().subscribe((res:any)=>{
+      if(res){
+        this.CategoryLoad=false;
+        this.keywords=res.data;
+
+      }
+    });
+  }
+
+  removeKeyword(keyword: string) {
+    const index = this.newKeywords.indexOf(keyword);
+    if (index >= 0) {
+      this.newKeywords.splice(index, 1);
+    }
+  }
+
+  removeKeywordEdit(keyword: string) {
+    const index = this.keywords.indexOf(keyword);
+    if (index >= 4) {
+      this.keywords.splice(index, 1);
+    }
+  }
+
+  onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+  add(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+    if (value) {
+      this.newKeywords.push(value);
+    }
+    event.chipInput!.clear();
+  }
+
+  onSave() { //api call
+    this.isSaving=true;
+    this.categoryAdded.emit(this.keywords);
+    this.businesData.onCreateCategory(this.newKeywords).subscribe((res)=>{
+      if(res){
+        this.keywords.push(...this.newKeywords);
+        this.newKeywords=[];
+        this.isSaving=false;
+      }
+    });
+  }
+
+  onReset() {
+    this.newKeywords = [];
+  }
+
+  onEditCategories(){
+    this.isEdit=!this.isEdit;
+  }
+
+}
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.development.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:false,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.prod.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:true,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:false,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts (Lines 133-136, Symbol: updateUserData) ---
+updateUserData(id:string,body:any){
+    this.http.post(this.apiUrl+'UPDATE_SAVE_DATA/'+id,body).subscribe((result)=>{
+    })
+  }
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.component.ts (Lines 13-48, Symbol: HomeComponent) ---
+class HomeComponent implements OnInit {
+  isLogging: any;
+  app_version:any;
+  constructor(
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService,
+  ) {}
+  ngOnInit(): void {
+    const token=sessionStorage.getItem('LEAD_ID');
+    this.authService.authAfterReferesh(true,token);
+    this.app_version=sessionStorage.getItem('Version');
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+  Profile() {
+    this.openDialog();
+  }
+  openDialog(): void {
+    this.dialog.open(ProfileComponent, {
+      width: '600px',
+    });
+  }
+  onLogout() {
+    this.dialog.open(AlertBoxComponent, {
+      data:{type:'alert'}
+    });
+  }
+  onGithub(){
+    this.businessData.onGithub();
+  }
+  onLinkedin(){
+    this.businessData.onLinkedin();
+  }
+}
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts (Lines 14-48, Symbol: HeaderComponent) ---
+class HeaderComponent implements OnInit{
+  // isLogging:boolean=true;
+  isLoading: boolean=true;
+  app_version:any;
+  constructor(
+    private route:Router,
+    public dialog: MatDialog,
+    public authService:AuthService,
+    public businessData:BusinessDataService
+  ){
+    this.app_version=sessionStorage.getItem('Version');
+  }
+  ngOnInit(): void {
+    this.isLoading=true;
+    setTimeout(() => {
+      this.isLoading=false;
+    }, 4000);
+    const token=sessionStorage.getItem('LEAD_ID');
+    this.authService.authAfterReferesh(true,token);
+  }
+  openDialog(): void {
+    this.dialog.open(ProfileComponent, {
+      width: '600px',
+    })
+  }
+  onView(){
+    this.route.navigate(['dashboard']);
+  }
+  onLogout(){
+    // this.authService.onLogout();
+    this.dialog.open(AlertBoxComponent, {
+      data:{type:'alert'}
+    });
+  }
+}
+
+ANSWER:
+The `onSignUp` function in the codebase calls an API for user registration. The exact details of this call can't be determined without seeing more context or specific parts where these methods are used, as it depends on how and which APIs that functions interact with a backend server to register new users. 
+
+The `authService` instance is probably calling the function:  `this.authService.onSignUp(...);` . The details of this call can't be given without additional information or context, such as where in your codebase these APIs are called and how they interact with a backend server to register new users.
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 19:03:04
+SELECTED MODEL:  deepseek-coder:1.3b
+QUESTION:
+what is the code written in onSaveEditCategories?
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 47-62, Symbol: onSaveEditCategories) ---
+onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 9-92, Symbol: AddCategoryComponent) ---
+class AddCategoryComponent implements OnInit{
+  @Output() categoryAdded = new EventEmitter<string>();
+  keywords:any=[];
+  newKeywords:any= [];
+  CategoryLoad:boolean=true;
+  isSaving:boolean=false;
+  isEdit:boolean=false;
+  constructor(public businesData:BusinessDataService){}
+  ngOnInit(): void {
+    this.onGetCategory(); 
+  }
+
+  onGetCategory(){
+    this.CategoryLoad=true;
+    this.isSaving=false;
+    this.businesData.onGetAllCategory().subscribe((res:any)=>{
+      if(res){
+        this.CategoryLoad=false;
+        this.keywords=res.data;
+
+      }
+    });
+  }
+
+  removeKeyword(keyword: string) {
+    const index = this.newKeywords.indexOf(keyword);
+    if (index >= 0) {
+      this.newKeywords.splice(index, 1);
+    }
+  }
+
+  removeKeywordEdit(keyword: string) {
+    const index = this.keywords.indexOf(keyword);
+    if (index >= 4) {
+      this.keywords.splice(index, 1);
+    }
+  }
+
+  onSaveEditCategories(){
+    //isEdit true
+    //api call to update all categories
+    //also update the emit property
+    // console.log('edit log save btn');
+    this.isSaving=true;
+    this.businesData.onEditCategory(this.keywords).subscribe((res)=>{
+      if(res){
+        this.newKeywords=[];
+        this.isSaving=false;
+        this.isEdit=false;
+        this.categoryAdded.emit(this.keywords);
+        this.onGetCategory();
+      }
+    });
+  }
+
+  add(event: MatChipInputEvent): void {
+    const value = (event.value || '').trim();
+    if (value) {
+      this.newKeywords.push(value);
+    }
+    event.chipInput!.clear();
+  }
+
+  onSave() { //api call
+    this.isSaving=true;
+    this.categoryAdded.emit(this.keywords);
+    this.businesData.onCreateCategory(this.newKeywords).subscribe((res)=>{
+      if(res){
+        this.keywords.push(...this.newKeywords);
+        this.newKeywords=[];
+        this.isSaving=false;
+      }
+    });
+  }
+
+  onReset() {
+    this.newKeywords = [];
+  }
+
+  onEditCategories(){
+    this.isEdit=!this.isEdit;
+  }
+
+}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts (Lines 17-19, Symbol: ngOnInit) ---
+ngOnInit(): void {
+    this.onGetCategory(); 
+  }
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 111-142, Symbol: eChartData(d) ---
+blic pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 18-205, Symbol: ViewExpensesComponent) ---
+class ViewExpensesComponent implements OnInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'expense_date',
+    'expense_category',
+    'payment',
+    'comment',
+  ];
+
+  ELEMENT_DATA: ExpenseContent[] = [];
+  userId:any;
+  isLoading:boolean=true;
+  isDelete:boolean=false;
+  dataSource = new MatTableDataSource<ExpenseContent>();
+  constructor(
+    public businessData: BusinessDataService,
+    public dialog: MatDialog,
+    public http: HttpClient,
+    public route:Router,
+    public authServ:AuthService,
+    public _snackBar:MatSnackBar,
+  ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
+  
+  cards: any = [];
+  allexpense:any=0;
+  count:any=0;
+  ngOnInit(): void {
+    this.isLoading=true;
+    this.isDelete=false;
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.getAllExpense(this.userId);
+  }
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  public updateExpene(){
+    let body={
+      expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+    }
+    this.authServ.updateUserData(this.userId,body);
+  }
+
+  public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+  //logic of pie chart
+  
+  cate:any;
+  hashMap:any={};
+  public pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+  openPieChart()
+  {
+    this.businessData.chartType='pie';
+    let pieDialogRef = this.dialog.open(ShowChartComponent, {
+      width: '500px',
+      height: '400px',
+    });
+    this.businessData.pieDialogRef=pieDialogRef;
+  }
+
+  // pie chart logic ends
+
+  //bar charts logic
+
+  onBarChartEdit(data:any){
+    let hashmap:any={};
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]]=[];
+    }
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]].push([date[1],data[i].amount]);
+    }
+    this.businessData.hashmap=hashmap;
+    // console.log(hashmap);
+  }
+
+  openBarChart(){
+    this.businessData.chartType='bar';
+    let dialogRef = this.dialog.open(ShowChartComponent, {
+      width: '700px',
+      height: '450px',
+    });
+  }
+
+  //logic ends
+
+  onOpen(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  openDialog(): void {
+    let dialogRef = this.dialog.open(Confirm, {
+      width: '300px',
+      height: '190px',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if(result==="delete") {
+        // this.isDelete=true;
+        this.getAllExpense(this.userId);
+      }
+    });
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+}
+
+@C
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/show-chart/show-chart.component.ts (Lines 51-96, Symbol: onSelectionChange) ---
+onSelectionChange(event:any){
+    this.allMonths={
+      'Jan':0,
+      'Feb':0,
+      'Mar':0,
+      'Apr':0,
+      'May':0,
+      'Jun':0,
+      'Jul':0,
+      'Aug':0,
+      'Sep':0,
+      'Oct':0,
+      'Nov':0,
+      'Dec':0,
+    };
+    const data=this.businessData.hashmap[event.value];
+    for(let entry of data){
+      this.allMonths[entry[0]]+=entry[1];
+    }
+    let vals:any=[];
+    for(let key in this.allMonths){
+      vals.push(this.allMonths[key]);
+    }
+    this.barChartData= {
+      labels: [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ],
+      datasets: [
+        {
+          data: vals,
+          label: event.value,
+        },
+      ],
+    };
+  }
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts (Lines 13-73, Symbol: LoginComponent) ---
+class LoginComponent implements OnInit {
+  LoginContinue:boolean=false;
+  loginForm!: FormGroup;
+  queryPass:any;
+  queryEmail:any;
+  msg:any=null;
+
+  constructor(
+    public route: Router,
+    public authService: AuthService,
+    public busServ:BusinessDataService,
+    public activateroute:ActivatedRoute
+  ) {
+    this.activateroute.queryParams.subscribe((p)=>{
+      if((p['email']!=undefined || p['email']!=null) && (p['pass']!=undefined || p['pass']!=null)){
+        this.queryEmail=p['email'];
+        this.queryPass=p['pass'];
+      }
+    })
+  }
+
+  ngOnInit(): void {
+    this.LoginContinue=false;
+    this.loginForm = new FormGroup({
+      gmail: new FormControl('', [Validators.required, Validators.email]),
+      password: new FormControl('', Validators.required),
+    });
+    if(this.queryEmail!=undefined && this.queryPass!=undefined){
+      if(this.queryEmail=='abc@gmail.com') this.msg="Please Wait.. Login Admin Account";
+      this.onLogin('autoLogin');
+    }
+  }
+
+  onLogin(wayToLogin:string) {
+    if (wayToLogin==='default' && this.loginForm.invalid) {
+      return;
+    }
+    if(wayToLogin=='autoLogin'){
+      this.loginForm.setValue({gmail:this.queryEmail,password:this.queryPass});
+    }
+    this.LoginLogic(this.loginForm.value);
+  }
+
+  LoginLogic(body:any){
+    this.LoginContinue=true;
+    this.busServ.isChecking=true;
+    this.authService.onLogin(body).then(() => {
+      // Handle successful login
+      this.LoginContinue = false; // Enable the login button after successful login
+      this.busServ.isChecking=false;
+      this.route.navigate(['dashboard']);
+      this.authService.saveSource(this.loginForm.value.gmail,'login',this.busServ.getComingSrc());
+    })
+    .catch((error:any) => {
+      // Handle error response 
+      this.LoginContinue = false; // Enable the login button after error
+      this.busServ.isChecking=false;
+    });
+  }
+
+}
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts (Lines 138-143, Symbol: onLinkedin) ---
+onLinkedin(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://www.linkedin.com/in/raghavgarg2002/";
+    link.click();
+  }
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/show-chart/show-chart.component.ts (Lines 12-110, Symbol: ShowChartComponent) ---
+class ShowChartComponent implements OnInit {
+
+  constructor(
+    public dialog: MatDialog,
+    public businessData: BusinessDataService,
+    public route: Router, 
+  ) {}
+
+  chartType: any = [];
+  public pieChartLabels: any = [];
+  pieValues: any = [];
+  pieChartDatasets: any;
+  years: any = []; //hashmap keys
+  selectedYear = '';
+  allMonths:any=[];
+  barChartData: ChartConfiguration<'bar'>['data'] = {
+    labels:[],
+    datasets:[],
+  };
+
+  onHome(){
+    this.businessData.pieDialogRef.close();
+    this.businessData.onHome();
+  }
+
+  ngOnInit(): void {
+    this.chartType = this.businessData.chartType;
+    this.pieChartLabels = this.businessData.pieLabels;
+    this.pieChartDatasets = [
+      {
+        data: this.businessData.piedata,
+      },
+    ];
+    this.years=[];
+    for(let key in this.businessData.hashmap){
+      this.years.push(key)
+    }
+  }
+
+  onSelectionChange(event:any){
+    this.allMonths={
+      'Jan':0,
+      'Feb':0,
+      'Mar':0,
+      'Apr':0,
+      'May':0,
+      'Jun':0,
+      'Jul':0,
+      'Aug':0,
+      'Sep':0,
+      'Oct':0,
+      'Nov':0,
+      'Dec':0,
+    };
+    const data=this.businessData.hashmap[event.value];
+    for(let entry of data){
+      this.allMonths[entry[0]]+=entry[1];
+    }
+    let vals:any=[];
+    for(let key in this.allMonths){
+      vals.push(this.allMonths[key]);
+    }
+    this.barChartData= {
+      labels: [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
+      ],
+      datasets: [
+        {
+          data: vals,
+          label: event.value,
+        },
+      ],
+    };
+  }
+
+  public pieChartLegend = true;
+  public pieChartPlugins = [];
+
+  public barChartLegend = true;
+  public barChartPlugins = [];
+
+  public barChartOptions: ChartConfiguration<'bar'>['options'] = {
+    responsive: true,
+  };
+  public pieChartOptions: ChartOptions<'pie'> = {
+    responsive: true,
+  };
+}
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts (Lines 9-157, Symbol: BusinessDataService) ---
+class BusinessDataService {
+  
+  isLogging: boolean = false;
+  isChecking:boolean=false;
+  hashmap:any={};
+  public pieDialogRef:any;
+  pieLabels:any=[];
+  piedata:any=[];
+  chartType:any;
+  expensesLogged :any=0;
+  latestLoginDate:any='';
+  firstLoginDate:any=''
+  keywords:any;
+  data:any;
+  apiUrl = environment.apiUrl;
+  userId:any;
+  private appVersion:any='';
+  private comingSrc:any='Direct';
+  constructor(private route: Router, public http: HttpClient) {
+  }
+
+  getAppVersion(){
+    return this.appVersion;
+  }
+
+  setAppVersion(version:any){
+    this.appVersion = version;
+    sessionStorage.setItem('Version',this.appVersion);
+  }
+
+  setComingSrc(val:any){
+    this.comingSrc=val;
+  }
+
+  getComingSrc(){
+    return this.comingSrc;
+  }
+
+  getUserIdFromSS(){
+    return sessionStorage.getItem('Id')?.split(' ')[1];
+  }
+
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  onNavigate(url:any){
+    this.route.navigate([url]);
+  }
+
+  onGetAllExpense(id:any) {
+    this.userId=id;
+    return this.http.get(this.apiUrl + 'GET_ALL_EXPENSE/'+id);
+  }
+
+  onCreateExpense(values: any,date:any) {
+    let id=sessionStorage.getItem('Id')?.split(' ')[1];
+    let body={
+      name: values.name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment,
+      comment: values.comment,
+      creater:id,
+    }
+    return this.http.post(this.apiUrl + 'CREATE_EXPENSE', body);
+  }
+
+
+  onImportExpense(values:any){
+    let id=this.getUserIdFromSS();
+    let date=values.expense_date.split('/');
+    date=(new Date(date[2],date[1]-1,date[0])).toString();
+    date=date.split(' ');
+    let body={
+      name: values.expense_name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment_type,
+      comment: values.comment,
+      creater:id,
+    }
+    return this.http.post(this.apiUrl+'CREATE_EXPENSE',body);
+  }
+
+
+  onCreateCategory(body:any){
+    return this.http.post(this.apiUrl+'SAVE_CATEGORY/'+this.userId,body);
+  }
+
+  onEditCategory(body:any){
+    return this.http.post(this.apiUrl+'EDIT_CATEGORY/'+this.userId,body);
+  }
+  
+  onDeleteExpense(id:string){
+    return this.http.delete(this.apiUrl+'DELETE_EXPENSE/'+this.userId+'/'+id);
+  }
+
+  onGetSingleExpense(id:string){
+    return this.http.get(this.apiUrl+'GET_SINGLE_EXPENSE/'+this.userId+'/'+id);
+  }
+
+  onUpdateExpense(id:string,values:any){
+    let str=values.expense_date.toString();
+    let date=str.split(' ');
+    let body={
+      name: values.name,
+      amount: values.amount,
+      expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+      expense_category: values.expense_category,
+      payment: values.payment,
+      comment: values.comment,
+      creater:this.userId,
+    }
+    return this.http.patch(this.apiUrl+'UPDATE_EXPENSE/'+this.userId+'/'+id,body);
+  }
+
+  onGetAllCategory(){
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    return this.http.get(this.apiUrl+'GET_CATEGORY/'+this.userId);
+  }
+  
+  onGithub(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://github.com/grraghav120";
+    link.click();
+  }
+  onLinkedin(){
+    const link=document.createElement('a');
+    link.target="_blank";
+    link.href="https://www.linkedin.com/in/raghavgarg2002/";
+    link.click();
+  }
+  
+  updateProfile(body:any){
+    return this.http.post(this.apiUrl+'UPDATE_PROFILE/'+this.getUserIdFromSS(),body);
+  }
+
+  updateWholeInfo(body:any){
+    return this.http.post(this.apiUrl+'UPDATE_NAME/'+this.getUserIdFromSS(),body);
+  }
+
+  getAllSaveData(){
+    return this.http.get(this.apiUrl+'GET_SAVE_DATA/'+this.getUserIdFromSS());
+  }
+
+}
+
+ANSWER:
+The function `onSaveEditCategories` appears to be used for saving changes made through a form. This could include updates of category names, descriptions etc., after the user has finished editing them in an admin interface or another part of your application's settings/edit feature such as profile edition. 
+
+In this case:
+- `values.name` is getting new name from edit field (e.g a text input for changing username).
+- It saves these changes to the database using BusinessDataService which implements methods like onEditCategory(body) and then returns response back to UI in handle promise or callbacks provided by HttpClient module of Angular framework if request is successful, otherwise it throws an error (e.g HTTP 409 Conflict when record with same name already exists).
+- `this.userId` gets the id from session storage and sends this user's ID to server for processing in onEditCategory method before making a POST Request using HttpClient module which handles form data, headers & body as JSON format by default if you don’t set contentType yourself (e.g browser or request library automatically sets it).
+  
+Please note that the implementation details of `onSaveEditCategories` may vary based on your specific use-case and how you're handling HTTP responses in Angular, so make sure to check this function for more information about its purpose if needed (e.g when API call is fulfilled with a response). 
+  
+Also note that the code snippet isn’t provided as it would be too long or complex without additional context like how and where you're using `values`, which are not included in this question for brevity purposes only here (e.g Angular FormData object with fields name & category).
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 19:39:24
+SELECTED MODEL:  codegemma:2b
+QUESTION:
+what is the code written in auth guard
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 11-21, Symbol: AuthGuard) ---
+class AuthGuard implements CanActivate {
+  constructor(public authService:AuthService,public router:Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+}
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 12-12, Symbol: constructor) ---
+constructor(public authService:AuthService,public router:Router) {}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 15-15, Symbol: isAuth) ---
+let isAuth=this.authService.getIsAuth();
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 14-20, Symbol: canActivate) ---
+canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 5-15, Symbol: AuthInterceptor) ---
+class AuthInterceptor implements HttpInterceptor {
+    constructor(){}
+    intercept(req: HttpRequest<any>, next: HttpHandler){
+        let token=sessionStorage.getItem('LEAD_ID');
+        const authToken=token;
+        const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        }); 
+        return next.handle(authReq);
+    }
+}
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 10-12, Symbol: authReq) ---
+const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        });
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 7-14, Symbol: intercept) ---
+intercept(req: HttpRequest<any>, next: HttpHandler){
+        let token=sessionStorage.getItem('LEAD_ID');
+        const authToken=token;
+        const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        }); 
+        return next.handle(authReq);
+    }
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 9-9, Symbol: authToken) ---
+const authToken=token;
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.module.ts (Lines 14-21, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    title:'Dashboard | ExpenseTracker'
+  },
+];
+
+ANSWER:
+
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 19:40:41
+SELECTED MODEL:  codegemma:2b
+QUESTION:
+what is the code written in auth guard
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 11-21, Symbol: AuthGuard) ---
+class AuthGuard implements CanActivate {
+  constructor(public authService:AuthService,public router:Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+}
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 12-12, Symbol: constructor) ---
+constructor(public authService:AuthService,public router:Router) {}
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 15-15, Symbol: isAuth) ---
+let isAuth=this.authService.getIsAuth();
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 14-20, Symbol: canActivate) ---
+canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 5-15, Symbol: AuthInterceptor) ---
+class AuthInterceptor implements HttpInterceptor {
+    constructor(){}
+    intercept(req: HttpRequest<any>, next: HttpHandler){
+        let token=sessionStorage.getItem('LEAD_ID');
+        const authToken=token;
+        const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        }); 
+        return next.handle(authReq);
+    }
+}
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 10-12, Symbol: authReq) ---
+const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        });
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 7-14, Symbol: intercept) ---
+intercept(req: HttpRequest<any>, next: HttpHandler){
+        let token=sessionStorage.getItem('LEAD_ID');
+        const authToken=token;
+        const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        }); 
+        return next.handle(authReq);
+    }
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 9-9, Symbol: authToken) ---
+const authToken=token;
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.module.ts (Lines 14-21, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    title:'Dashboard | ExpenseTracker'
+  },
+];
+
+ANSWER:
+no, this question is
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 19:59:13
+SELECTED MODEL:  qwen2.5-coder:3b
+QUESTION:
+what code we wrote here for auth guard
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 11-21, Symbol: AuthGuard) ---
+class AuthGuard implements CanActivate {
+  constructor(public authService:AuthService,public router:Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+}
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 15-15, Symbol: isAuth) ---
+let isAuth=this.authService.getIsAuth();
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 12-12, Symbol: constructor) ---
+constructor(public authService:AuthService,public router:Router) {}
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts (Lines 14-20, Symbol: canActivate) ---
+canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 5-15, Symbol: AuthInterceptor) ---
+class AuthInterceptor implements HttpInterceptor {
+    constructor(){}
+    intercept(req: HttpRequest<any>, next: HttpHandler){
+        let token=sessionStorage.getItem('LEAD_ID');
+        const authToken=token;
+        const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        }); 
+        return next.handle(authReq);
+    }
+}
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 10-12, Symbol: authReq) ---
+const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        });
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 7-14, Symbol: intercept) ---
+intercept(req: HttpRequest<any>, next: HttpHandler){
+        let token=sessionStorage.getItem('LEAD_ID');
+        const authToken=token;
+        const authReq=req.clone({
+            headers:req.headers.set('authentication',"BreakerHeaders "+ authToken),
+        }); 
+        return next.handle(authReq);
+    }
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth-interceptor.ts (Lines 9-9, Symbol: authToken) ---
+const authToken=token;
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.module.ts (Lines 13-20, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HeaderComponent,
+    canActivate: [AuthGuard],
+    title:'Home | ExpenseTracker'
+  },
+];
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.module.ts (Lines 14-21, Symbol: routes) ---
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    title:'Dashboard | ExpenseTracker'
+  },
+];
+
+ANSWER:
+The code written for the Auth Guard is located in `/Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.guard.ts` on lines 11-21. Here is the relevant code snippet:
+
+```typescript
+class AuthGuard implements CanActivate {
+  constructor(public authService:AuthService,public router:Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    let isAuth=this.authService.getIsAuth();
+    if(!isAuth){
+        this.router.navigate(['welcome']);
+    }
+    return isAuth;
+  }
+}
+```
+================================================================================
+
+================================================================================
+TIMESTAMP:       2026-06-05 20:01:39
+SELECTED MODEL:  qwen2.5-coder:3b
+QUESTION:
+what are the properties we have in expense content model
+
+CONTEXT:
+--- Chunk 1: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts (Lines 13-180, Symbol: ImportComponent) ---
+class ImportComponent implements OnInit {
+  isCorrect: boolean = false;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'date',
+    'category',
+    'payment',
+    'comment',
+  ];
+  dataSource: any = [
+    {
+      name: '',
+      amount: '',
+      date: '',
+      category: '',
+      payment: '',
+      comment: '',
+    },
+  ];
+  propertyNames: string[] = [];
+  dataRows: string[] = [];
+  csvRecords: any;
+  header: boolean = false;
+  constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
+  ngOnInit(): void {}
+
+  onView() {
+    this.route.navigate(['dashboard']);
+  }
+
+  onSaveImport() {
+    this.propertyNames=this.csvRecords[0];
+    // console.log(this.csvRecords);
+    
+    let hashamp:any={};
+    let name:boolean=false;
+    let amount:boolean=false;
+    let expense_date:boolean=false;
+    let expense_category:boolean=false;
+    let payment_type:boolean=false;
+    let comment :boolean=false;
+
+    for(let j=1;j<this.csvRecords.length-1;j++)
+    {
+      hashamp={};
+      name=false;
+      amount=false;
+      expense_category=false;
+      expense_date=false;
+      payment_type=false;
+      comment=false;
+      for(let i=0;i<this.propertyNames.length;i++)
+      {
+        this.propertyNames[i].toLowerCase();
+        if(this.propertyNames[i]==='name' || this.propertyNames[i]==='expense_name' || this.propertyNames[i]==='expense name'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_name']=this.csvRecords[j][i];
+          name=true;
+          }
+        }
+        else if(this.propertyNames[i]==='amount' || this.propertyNames[i]==='amounts'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+            hashamp['amount']=parseInt(this.csvRecords[j][i]);
+            amount=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense date' || this.propertyNames[i]==='date' || this.propertyNames[i]==='expense_date'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_date']=this.csvRecords[j][i];
+          expense_date=true;
+          }
+        }
+        else if(this.propertyNames[i]==='payment' || this.propertyNames[i]==='payment_type' || this.propertyNames[i]==='payment type'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['payment_type']=this.csvRecords[j][i];
+          payment_type=true;
+          }
+        }
+        else if(this.propertyNames[i]==='expense_category' || this.propertyNames[i]==='expense category' || this.propertyNames[i]==='category'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['expense_category']=this.csvRecords[j][i];
+          expense_category=true;
+          }
+        }
+        else if(this.propertyNames[i]==='comments' || this.propertyNames[i]==='comment'){
+          if(this.csvRecords[j][i] &&(this.csvRecords[j][i]!='' || this.csvRecords[j][i]!=' ')){
+          hashamp['comment']=this.csvRecords[j][i];
+          comment=true;
+          }
+        }
+      }
+        if(!name || !amount || !expense_date){
+          this.snackBar.open('Please Mention required Fields Properly','',{duration:2000});
+          return;
+        }
+        if(hashamp['expense_date'].split('/')[2].length!=4){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(parseInt(hashamp['expense_date'].split('/')[1])>12){
+          this.snackBar.open('Date Format DD/MM/YYYY','',{duration:2000});
+          return;
+        }
+        if(!expense_category){
+          hashamp['expense_category']='Unassigned';
+        }
+        if(!payment_type){
+          hashamp['payment_type']='Card';
+        }
+        if(!comment){
+          hashamp['comment']='Unassigned Expense';
+        }
+        this.onSaveExpense(hashamp);
+      // }
+    }
+  }
+
+  onSaveExpense(body:any) {
+    this.businessData
+      .onImportExpense(body)
+      .subscribe((res: any) => {
+        if (res.status === true) {
+          console.log("Added");
+        }
+      },error=>{
+        this.snackBar.open(error.message,' ',{duration:2000});
+      });
+  }
+
+  importDataFromCSV(event: any) {
+    if (event.target.files[0].type !== 'text/csv') {
+      this.dialog.open(AlertBoxComponent, {
+        data: { type: 'error' },
+      });
+      return;
+    }
+    let files = event.target.files; // FileList object
+    let file = files[0];
+    var reader = new FileReader();
+      reader.readAsText(file);
+      reader.onload = (event:any)=>{
+        let csv = event.target.result; // Content of CSV file
+        csv=csv.toString();
+        let allTextLines = csv.split(/\r\n|\n/);
+        let headers = allTextLines[0].split(',');
+        for(let i=0;i<allTextLines.length-1;i++){
+          allTextLines[i]=allTextLines[i].split(',')
+        }
+        this.csvRecords=allTextLines;
+        // console.log(allTextLines,headers);
+      }
+
+    // this.ngxCsvParser.parse(files[0], { header: this.header, delimiter: ',', encoding: 'utf8' })
+    //   .pipe().subscribe({
+    //     next: (result): void => {
+    //       this.csvRecords = result;
+    //       console.log(this.csvRecords);
+          
+    //     },
+    //     error: (error: NgxCSVParserError): void => {
+    //       console.log('Error', error);
+    //     }
+    //   });
+  }
+
+
+}
+
+--- Chunk 2: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 62-105, Symbol: getAllExpense) ---
+public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+--- Chunk 3: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 111-142, Symbol: eChartData(d) ---
+blic pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+--- Chunk 4: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts (Lines 13-78, Symbol: ProfileComponent) ---
+class ProfileComponent implements OnInit{
+  user_name:any='';
+  editable:boolean=false;
+  isProcess:boolean=true;
+  name:any='';
+  lines:any=[];
+  isEdit:boolean=false;
+  newName:any;
+  newUsername:any;
+  userId:any;
+  constructor(
+    public businessData:BusinessDataService,
+    public snackBar:MatSnackBar,
+    public dialog: MatDialog
+  ){}
+
+  ngOnInit(): void {
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.isProcess=true;
+    this.businessData.getAllSaveData().subscribe((res:any)=>{
+      setTimeout(() => {
+        this.isProcess=false;
+        this.editable=true;
+        if(this.userId===environment.adminId){
+          this.editable=false;
+        }
+      }, 1000);
+      let firstDate=(res.data.firstLoginDate).toString().split('T')[0];
+      let lastLogin=(res.data.lastLoginDate).toString().split('T')[0];
+      this.lines=[
+        {content:'User Since',text:firstDate},
+        {content:'Expense Logged',text:res.data.expenseLogged},
+        {content:'Last Login',text:lastLogin},
+      ];
+      this.name=res.data.name;
+      this.user_name=res.data.username;
+      this.newName=res.data.name;
+      this.newUsername=res.data.username;
+    });
+  }
+  editField(){
+    this.isEdit=!this.isEdit;
+  }
+  saveData(){
+    let body={
+      username:this.newUsername,
+      name:this.newName,
+    }
+    this.businessData.updateProfile(body).subscribe((res:any)=>{
+      if(res){
+        this.businessData.updateWholeInfo(body).subscribe((result)=>{
+          // console.log(result);
+        });
+        this.snackBar.open('Profile Updated','',{duration:2000});
+      }
+    },error=>{
+      this.snackBar.open('Server Error','',{duration:2000});
+    });
+  }
+  onDeleteAccount(){
+    // console.log("delete");
+    this.dialog.open(AlertBoxComponent, {
+      data:{type:'delete'}
+    });
+  }
+}
+
+--- Chunk 5: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts (Lines 18-205, Symbol: ViewExpensesComponent) ---
+class ViewExpensesComponent implements OnInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  displayedColumns: string[] = [
+    'name',
+    'amount',
+    'expense_date',
+    'expense_category',
+    'payment',
+    'comment',
+  ];
+
+  ELEMENT_DATA: ExpenseContent[] = [];
+  userId:any;
+  isLoading:boolean=true;
+  isDelete:boolean=false;
+  dataSource = new MatTableDataSource<ExpenseContent>();
+  constructor(
+    public businessData: BusinessDataService,
+    public dialog: MatDialog,
+    public http: HttpClient,
+    public route:Router,
+    public authServ:AuthService,
+    public _snackBar:MatSnackBar,
+  ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
+  
+  cards: any = [];
+  allexpense:any=0;
+  count:any=0;
+  ngOnInit(): void {
+    this.isLoading=true;
+    this.isDelete=false;
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.getAllExpense(this.userId);
+  }
+  onHome(){
+    this.route.navigate(['home']);
+  }
+  public updateExpene(){
+    let body={
+      expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+    }
+    this.authServ.updateUserData(this.userId,body);
+  }
+
+  public getAllExpense(id:any) {
+    this.businessData.onGetAllExpense(id).subscribe((res: any) => {
+      this.ELEMENT_DATA = res.data;
+      this.dataSource = new MatTableDataSource<ExpenseContent>(
+        this.ELEMENT_DATA
+      );
+      this.count=0;
+      let len=res.data.length;
+      setTimeout(() => {
+        this.dataSource.paginator = this.paginator;
+      },5000);
+      this.cards = [
+        {
+          icon: 'today',
+          title: 'First Expense Date',
+          content: (len>0)?(res.data[0].expense_date):'-',
+        },
+        {
+          icon: 'today',
+          title: 'Latest Expense Date',
+          content: (len>0)?(res.data[res.data.length - 1].expense_date):'-',
+        },
+        {
+          icon: 'numbers',
+          title: 'Number of Expenses',
+          content: len,
+        },
+        { icon: 'monetization_on', title: 'Total Amount', content: '₹'+this.count },
+      ];
+      // console.log(this.cards,this.count,res.data);
+      
+      this.allexpense=len;
+      this.businessData.expensesLogged=this.allexpense;
+      this.updateExpene();
+      this.pieChartData(res.data);
+      this.onBarChartEdit(res.data);
+      setTimeout(() => {
+        this.isLoading=false;
+      }, 4000);
+    },(error)=>{
+      this._snackBar.open('Session Expired!!','',{duration:2000});
+      this.authServ.onLogout();
+    });
+  }
+
+  //logic of pie chart
+  
+  cate:any;
+  hashMap:any={};
+  public pieChartData(data:any){
+    this.businessData.pieLabels=[];
+    this.businessData.piedata=[];
+    this.hashMap={};
+    this.count=0;
+    if(data){
+    // this.businessData.onGetAllCategory().subscribe((res:any)=>{
+    //   this.cate=res.data;
+      for(let i=0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]=0;
+      }
+      // for(let i=0;i<this.cate.length;i++){
+      //   this.hashMap[this.cate[i]]=0;
+      // }
+      // console.log(this.hashMap);
+      
+      for(let i =0;i<data.length;i++){
+        this.hashMap[data[i].expense_category]+=data[i].amount;
+      }
+
+      for(let key in this.hashMap){
+        if(this.hashMap[key]!=0){
+          this.businessData.pieLabels.push(key);
+          this.businessData.piedata.push(this.hashMap[key]);
+          this.count+=this.hashMap[key];
+        }
+      }
+      this.cards[3].content='₹'+this.count;
+      
+    // })
+  }
+  }
+
+  openPieChart()
+  {
+    this.businessData.chartType='pie';
+    let pieDialogRef = this.dialog.open(ShowChartComponent, {
+      width: '500px',
+      height: '400px',
+    });
+    this.businessData.pieDialogRef=pieDialogRef;
+  }
+
+  // pie chart logic ends
+
+  //bar charts logic
+
+  onBarChartEdit(data:any){
+    let hashmap:any={};
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]]=[];
+    }
+    for(let i=0;i<data.length;i++){
+      let date=data[i].expense_date.toString().split(' ');
+      hashmap[date[3]].push([date[1],data[i].amount]);
+    }
+    this.businessData.hashmap=hashmap;
+    // console.log(hashmap);
+  }
+
+  openBarChart(){
+    this.businessData.chartType='bar';
+    let dialogRef = this.dialog.open(ShowChartComponent, {
+      width: '700px',
+      height: '450px',
+    });
+  }
+
+  //logic ends
+
+  onOpen(element: any) {
+    this.openDialog();
+    let body = {
+      action: 'edit',
+      data: element,
+    };
+    this.businessData.data = body;
+  }
+  openDialog(): void {
+    let dialogRef = this.dialog.open(Confirm, {
+      width: '300px',
+      height: '190px',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if(result==="delete") {
+        // this.isDelete=true;
+        this.getAllExpense(this.userId);
+      }
+    });
+  }
+  onAdd() {
+    this.businessData.onNavigate('home');
+  }
+}
+
+@C
+
+--- Chunk 6: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app.component.spec.ts (Lines 5-35, Symbol: anonymous_arrow) ---
+() => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        RouterTestingModule
+      ],
+      declarations: [
+        AppComponent
+      ],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it(`should have as title 'expense-tracker'`, () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    expect(app.title).toEqual('expense-tracker');
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.content span')?.textContent).toContain('expense-tracker app is running!');
+  });
+}
+
+--- Chunk 7: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts (Lines 12-145, Symbol: AddExpenseComponent) ---
+class AddExpenseComponent implements OnInit {
+  expenseForm!: FormGroup;
+  isEdit: boolean = false;
+  isCategoryNotFound:boolean=false;
+  filled:boolean=true;
+  date: any;
+  showLoader:boolean=false;
+  id: any;
+  maxDate :any=new Date();
+  keywords: any = [];
+  isSaving:boolean=false;
+  payments: any = ['Card', 'Cash', 'UPI', 'Net Banking', 'Paypal'];
+  @Input() tags:any=[];
+  months: any = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+  constructor(
+    public businessData: BusinessDataService,
+    private _snackBar: MatSnackBar,
+    private activateRoute: ActivatedRoute,
+    public route: Router
+  ) {}
+  ngOnInit(): void {
+    this.isSaving=false;
+    this.businessData.onGetAllCategory().subscribe((res:any)=>{
+      this.keywords=res.data;
+    })
+    this.expenseForm = new FormGroup({
+      name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
+      amount: new FormControl('', Validators.required),
+      expense_category: new FormControl('', Validators.required),
+      payment: new FormControl('', Validators.required),
+      expense_date: new FormControl('', Validators.required),
+      comment: new FormControl(''),
+    });
+    this.activateRoute.paramMap.subscribe((param: ParamMap) => {
+      if (param.has('id')) {
+        this.isEdit = true;
+        this.id = param.get('id');
+        this.prePopulate();
+      }
+      else{
+        this.isEdit=false;
+      }
+    });
+  }
+  prePopulate() {
+    this.showLoader=true;
+    this.businessData.onGetSingleExpense(this.id).subscribe((res: any) => {
+      let date = res.data.expense_date.toString().split(' ');
+      let month = this.months.indexOf(date[1]);
+      let day = parseInt(date[2]);
+      let year = parseInt(date[3]);
+      this.businessData.onGetAllCategory().subscribe((response:any)=>{
+        let cate=response.data;
+        let index=response.data.indexOf(res.data.expense_category);
+        if(index==-1){
+          this.isCategoryNotFound=true;
+        }
+        this.expenseForm.setValue({
+          name: res.data.name,
+          amount: res.data.amount,
+          expense_date: new Date(year, month, day),
+          expense_category: (this.isCategoryNotFound)?'Unassigned':res.data.expense_category,
+          payment: res.data.payment,
+          comment: res.data.comment,
+        });
+        this.showLoader=false;
+      });
+    },error=>{
+      this.showLoader=false;
+    }
+    );
+  }
+
+  onReset() {
+    this.expenseForm.reset();
+    this.expenseForm.markAsUntouched();
+    // console.log(this.expenseForm);
+    // this.expenseForm.markAllAsTouched();
+  }
+
+  addEvent(event: any) {
+    let str = event.value.toString();
+    this.date = str.split(' ');
+  }
+
+  onSaveExpense() {
+    this.isSaving=true;
+    this.businessData
+      .onCreateExpense(this.expenseForm.value, this.date)
+      .subscribe((res: any) => {
+        this.isSaving=false;
+        if (res.status === true) {
+          this._snackBar.open('Expense Added', '', { duration: 2000 });
+          this.onReset();
+        } else {
+          this._snackBar.open('Error occured!! Please try again', '', {
+            duration: 2000,
+          });
+        }
+      },(error)=>{
+        this.onReset();
+      });
+  }
+  onEdit() {
+    this.businessData
+      .onUpdateExpense(this.id, this.expenseForm.value)
+      .subscribe((res) => {
+        if (res) {
+          this._snackBar.open('Expense Updated', '', { duration: 2000 });
+        } else {
+          this._snackBar.open('Error! Please try Again', '', {
+            duration: 2000,
+          });
+        }
+        this.route.navigate(['dashboard']);
+      });
+  }
+  onCancel() {
+    this.route.navigate(['dashboard']);
+  }
+}
+
+--- Chunk 8: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts (Lines 29-52, Symbol: ngOnInit) ---
+ngOnInit(): void {
+    this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+    this.isProcess=true;
+    this.businessData.getAllSaveData().subscribe((res:any)=>{
+      setTimeout(() => {
+        this.isProcess=false;
+        this.editable=true;
+        if(this.userId===environment.adminId){
+          this.editable=false;
+        }
+      }, 1000);
+      let firstDate=(res.data.firstLoginDate).toString().split('T')[0];
+      let lastLogin=(res.data.lastLoginDate).toString().split('T')[0];
+      this.lines=[
+        {content:'User Since',text:firstDate},
+        {content:'Expense Logged',text:res.data.expenseLogged},
+        {content:'Last Login',text:lastLogin},
+      ];
+      this.name=res.data.name;
+      this.user_name=res.data.username;
+      this.newName=res.data.name;
+      this.newUsername=res.data.username;
+    });
+  }
+
+--- Chunk 9: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.development.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:false,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+--- Chunk 10: /Users/harshitchoudhary/Downloads/expense-tracker-main/src/environments/environment.prod.ts (Lines 1-6, Symbol: environment) ---
+const environment = {
+    production:true,
+    apiUrl:'https://expense-tracker-t3cs.onrender.com/v1/api/',
+    adminId: '6558727029c0dacee0900c6a',
+    WEBSITE_URL: 'https://expense-tracker-admin120.netlify.app/'
+};
+
+ANSWER:
+The `ExpenseContent` model appears to be a simple TypeScript class that represents an expense. Here's a breakdown of its properties:
+
+- `name`: The name of the expense (e.g., "Groceries").
+- `amount`: The monetary amount of the expense.
+- `expense_category`: The category to which the expense belongs, such as "Food" or "Utilities".
+- `payment`: How the expense was paid, for example, "Card" or "Cash".
+- `expense_date`: The date when the expense occurred in the format "YYYY-MM-DD HH:mm:ss".
+- `comment`: An optional comment or notes about the expense.
+
+Here's a simple TypeScript code snippet that defines this model:
+
+```typescript
+export interface ExpenseContent {
+  name: string;
+  amount: number;
+  expense_category: string;
+  payment: string;
+  expense_date: string;
+  comment?: string; // Optional property for comments
+}
+```
+
+In this code:
+- `name` is a string that stores the name of the expense.
+- `amount` is a number representing the monetary value of the expense.
+- `expense_category` is a string indicating the category to which the expense belongs.
+- `payment` is a string specifying how the expense was paid.
+- `expense_date` is a string in the "YYYY-MM-DD HH:mm:ss" format that records when the expense occurred.
+- `comment` is an optional property that can store additional notes or comments about the expense.
+
+This model is likely used throughout your application to represent and handle expense data, allowing for easy management and retrieval of information related to expenses.
+================================================================================
+

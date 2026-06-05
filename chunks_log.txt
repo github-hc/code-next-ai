@@ -108,19 +108,18 @@ FILE: app.component.spec.ts  (7 chunks)
     const fixture = TestBed.createComponent(AppComponent);
 
 [chunk-5]
-  Symbol   : fixture
+  Symbol   : app
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app.component.spec.ts
-  Lines    : 24-24
+  Lines    : 25-25
   Docstring: 
   Imports  (  3) :
     - import { TestBed } from '@angular/core/testing';
     - import { RouterTestingModule } from '@angular/router/testing';
     - import { AppComponent } from './app.component';
-  Calls    (  1) :
-    - TestBed.createComponent
+  Calls    (  0) :
   Code     :
-    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
 
 [chunk-6]
   Symbol   : app
@@ -137,18 +136,19 @@ FILE: app.component.spec.ts  (7 chunks)
     const app = fixture.componentInstance;
 
 [chunk-7]
-  Symbol   : app
+  Symbol   : fixture
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/app.component.spec.ts
-  Lines    : 25-25
+  Lines    : 24-24
   Docstring: 
   Imports  (  3) :
     - import { TestBed } from '@angular/core/testing';
     - import { RouterTestingModule } from '@angular/router/testing';
     - import { AppComponent } from './app.component';
-  Calls    (  0) :
+  Calls    (  1) :
+    - TestBed.createComponent
   Code     :
-    const app = fixture.componentInstance;
+    const fixture = TestBed.createComponent(AppComponent);
 
 [chunk-8]
   Symbol   : fixture
@@ -236,9 +236,9 @@ FILE: app.component.spec.ts  (7 chunks)
     }
 
 [chunk-4] embedded ✓  (768-dim vector)  — fixture
-[chunk-5] embedded ✓  (768-dim vector)  — fixture
+[chunk-5] embedded ✓  (768-dim vector)  — app
 [chunk-6] embedded ✓  (768-dim vector)  — app
-[chunk-7] embedded ✓  (768-dim vector)  — app
+[chunk-7] embedded ✓  (768-dim vector)  — fixture
 [chunk-8] embedded ✓  (768-dim vector)  — fixture
 [chunk-9] embedded ✓  (768-dim vector)  — compiled
 [chunk-10] embedded ✓  (768-dim vector)  — anonymous_arrow
@@ -406,6 +406,24 @@ FILE: auth.service.ts  (25 chunks)
         };
 
 [chunk-17]
+  Symbol   : id
+  Type     : variable
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 144-144
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - sessionStorage.getItem
+    - split
+  Code     :
+    let id=sessionStorage.getItem('Id')?.split(' ')[1];
+
+[chunk-18]
   Symbol   : body
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
@@ -428,43 +446,7 @@ FILE: auth.service.ts  (25 chunks)
                 expenseLogged:0,
               };
 
-[chunk-18]
-  Symbol   : id
-  Type     : variable
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 144-144
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - sessionStorage.getItem
-    - split
-  Code     :
-    let id=sessionStorage.getItem('Id')?.split(' ')[1];
-
 [chunk-19]
-  Symbol   : updateData
-  Type     : variable
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 108-110
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  0) :
-  Code     :
-    let updateData={
-              lastLoginDate:res.data.latestLoginDate,
-            }
-
-[chunk-20]
   Symbol   : body
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
@@ -486,11 +468,11 @@ FILE: auth.service.ts  (25 chunks)
           createdAt:new Date(),
         };
 
-[chunk-21]
-  Symbol   : getUSerId
-  Type     : function
+[chunk-20]
+  Symbol   : updateData
+  Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 33-35
+  Lines    : 108-110
   Docstring: 
   Imports  (  5) :
     - import { HttpClient } from '@angular/common/http';
@@ -498,128 +480,13 @@ FILE: auth.service.ts  (25 chunks)
     - import { MatSnackBar } from '@angular/material/snack-bar';
     - import { Router } from '@angular/router';
     - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - getUSerId
+  Calls    (  0) :
   Code     :
-    getUSerId(){
-        return this.userId;
-      }
-
-[chunk-22]
-  Symbol   : setEmail
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 41-44
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - setEmail
-    - localStorage.setItem
-  Code     :
-    setEmail(email:any){
-        localStorage.setItem('user_email',email);
-        this.emailAddress=email;
-      }
-
-[chunk-23]
-  Symbol   : onLogin
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 96-120
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    ( 11) :
-    - onLogin
-    - this.http.post
-    - subscribe
-    - this._snackBar.open
-    - this.setEmail
-    - setTimeout
-    - this.onLogout
-    - this.saveAuthDataonLocalStorage
-    - this.updateUserData
-    - resolve
-    - reject
-  Code     :
-    onLogin(body: any): Promise<boolean>  {
-        return new Promise<boolean>((resolve, reject) => {
-        this.http.post(this.apiUrl + 'USER/LOGIN', body).subscribe(
-          (res: any) => {
-            this._snackBar.open(res.message, '', { duration: 3000 });
-            this.token = res.data.token;
-            this.isAuth = true;
-            this.setEmail(res.data.email);
-            this.expireTokenTime = setTimeout(() => {
-              this.onLogout();
-            }, res.data.expiredToken * 1000);
-            this.saveAuthDataonLocalStorage(res.data.expiredToken,res.data.userId);
-            let updateData={
+    let updateData={
               lastLoginDate:res.data.latestLoginDate,
             }
-            this.updateUserData(res.data.userId,updateData);
-            resolve(true);
-          },
-          (error) => {
-            this._snackBar.open(error.error.message, '', { duration: 3000 });
-            this.isAuth = false;
-            reject(error);
-          });
-        });
-      }
 
-[chunk-24]
-  Symbol   : saveAllData
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 138-141
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - saveAllData
-    - this.http.post
-    - subscribe
-  Code     :
-    saveAllData(body:any){
-        this.http.post(this.apiUrl+'USER/SAVE_DATA',body).subscribe((res:any)=>{
-        })
-      }
-
-[chunk-25]
-  Symbol   : onGetAppVersion
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 148-150
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onGetAppVersion
-    - this.http.get
-  Code     :
-    onGetAppVersion(){
-        return this.http.get(this.apiUrl+'USER/APP_VERSION/');
-      }
-
-[chunk-26]
+[chunk-21]
   Symbol   : constructor
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
@@ -640,11 +507,11 @@ FILE: auth.service.ts  (25 chunks)
         public route: Router
       ) {}
 
-[chunk-27]
-  Symbol   : getIsAuth
+[chunk-22]
+  Symbol   : authAfterReferesh
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 30-32
+  Lines    : 22-25
   Docstring: 
   Imports  (  5) :
     - import { HttpClient } from '@angular/common/http';
@@ -653,13 +520,155 @@ FILE: auth.service.ts  (25 chunks)
     - import { Router } from '@angular/router';
     - import { environment } from 'src/environments/environment';
   Calls    (  1) :
-    - getIsAuth
+    - authAfterReferesh
   Code     :
-    getIsAuth() {
-        return this.isAuth;
+    authAfterReferesh(isAuth:boolean,token:any){
+        this.isAuth=isAuth;
+        this.token=token;
+      }
+
+[chunk-23]
+  Symbol   : getEmail
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 37-39
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - getEmail
+  Code     :
+    getEmail(){
+        return this.emailAddress;
+      }
+
+[chunk-24]
+  Symbol   : onLogout
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 122-131
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  5) :
+    - onLogout
+    - this.route.navigate
+    - clearTimeout
+    - sessionStorage.removeItem
+    - localStorage.removeItem
+  Code     :
+    onLogout() {
+        this.token = null;
+        this.isAuth = false;
+        this.route.navigate(['welcome']);
+        clearTimeout(this.expireTokenTime);
+        sessionStorage.removeItem('LEAD_ID');
+        sessionStorage.removeItem('Id');
+        localStorage.removeItem('LEAD_ID');
+        localStorage.removeItem('Id');
+      }
+
+[chunk-25]
+  Symbol   : deleteUserAccount
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 143-146
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  4) :
+    - deleteUserAccount
+    - sessionStorage.getItem
+    - split
+    - this.http.delete
+  Code     :
+    deleteUserAccount(){
+        let id=sessionStorage.getItem('Id')?.split(' ')[1];
+        return this.http.delete(this.apiUrl+'USER/DELETE_ACCOUNT/'+id);
+      }
+
+[chunk-26]
+  Symbol   : saveAuthDataonLocalStorage
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 178-187
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  5) :
+    - saveAuthDataonLocalStorage
+    - sessionStorage.setItem
+    - localStorage.setItem
+    - setTimeout
+    - this.onLogout
+  Code     :
+    private saveAuthDataonLocalStorage(time:any,userId:any) {
+        userId="954854384ubbbfhf9489r34r34fnnn "+userId+" id";
+        sessionStorage.setItem('LEAD_ID', this.token);
+        sessionStorage.setItem('Id',userId);
+        localStorage.setItem('LEAD_ID', this.token);
+        localStorage.setItem('Id',userId);
+        setTimeout(() => {
+          this.onLogout();
+        }, time*1000);
+      }
+
+[chunk-27]
+  Symbol   : onConfirmAccess
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 174-176
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onConfirmAccess
+    - this.http.post
+  Code     :
+    onConfirmAccess(body:any){
+        return this.http.post(this.apiUrl+'USER/CONFIRM_ACCESS/',body);
       }
 
 [chunk-28]
+  Symbol   : getUSerId
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 33-35
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - getUSerId
+  Code     :
+    getUSerId(){
+        return this.userId;
+      }
+
+[chunk-29]
   Symbol   : onSignUp
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
@@ -736,11 +745,11 @@ FILE: auth.service.ts  (25 chunks)
         });
       }
 
-[chunk-29]
-  Symbol   : onLogout
+[chunk-30]
+  Symbol   : onLogin
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 122-131
+  Lines    : 96-120
   Docstring: 
   Imports  (  5) :
     - import { HttpClient } from '@angular/common/http';
@@ -748,25 +757,109 @@ FILE: auth.service.ts  (25 chunks)
     - import { MatSnackBar } from '@angular/material/snack-bar';
     - import { Router } from '@angular/router';
     - import { environment } from 'src/environments/environment';
-  Calls    (  5) :
-    - onLogout
-    - this.route.navigate
-    - clearTimeout
-    - sessionStorage.removeItem
-    - localStorage.removeItem
+  Calls    ( 11) :
+    - onLogin
+    - this.http.post
+    - subscribe
+    - this._snackBar.open
+    - this.setEmail
+    - setTimeout
+    - this.onLogout
+    - this.saveAuthDataonLocalStorage
+    - this.updateUserData
+    - resolve
+    - reject
   Code     :
-    onLogout() {
-        this.token = null;
-        this.isAuth = false;
-        this.route.navigate(['welcome']);
-        clearTimeout(this.expireTokenTime);
-        sessionStorage.removeItem('LEAD_ID');
-        sessionStorage.removeItem('Id');
-        localStorage.removeItem('LEAD_ID');
-        localStorage.removeItem('Id');
+    onLogin(body: any): Promise<boolean>  {
+        return new Promise<boolean>((resolve, reject) => {
+        this.http.post(this.apiUrl + 'USER/LOGIN', body).subscribe(
+          (res: any) => {
+            this._snackBar.open(res.message, '', { duration: 3000 });
+            this.token = res.data.token;
+            this.isAuth = true;
+            this.setEmail(res.data.email);
+            this.expireTokenTime = setTimeout(() => {
+              this.onLogout();
+            }, res.data.expiredToken * 1000);
+            this.saveAuthDataonLocalStorage(res.data.expiredToken,res.data.userId);
+            let updateData={
+              lastLoginDate:res.data.latestLoginDate,
+            }
+            this.updateUserData(res.data.userId,updateData);
+            resolve(true);
+          },
+          (error) => {
+            this._snackBar.open(error.error.message, '', { duration: 3000 });
+            this.isAuth = false;
+            reject(error);
+          });
+        });
       }
 
-[chunk-30]
+[chunk-31]
+  Symbol   : updateUserData
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 133-136
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - updateUserData
+    - this.http.post
+    - subscribe
+  Code     :
+    updateUserData(id:string,body:any){
+        this.http.post(this.apiUrl+'UPDATE_SAVE_DATA/'+id,body).subscribe((result)=>{
+        })
+      }
+
+[chunk-32]
+  Symbol   : saveAllData
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 138-141
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - saveAllData
+    - this.http.post
+    - subscribe
+  Code     :
+    saveAllData(body:any){
+        this.http.post(this.apiUrl+'USER/SAVE_DATA',body).subscribe((res:any)=>{
+        })
+      }
+
+[chunk-33]
+  Symbol   : getIsAuth
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 30-32
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - getIsAuth
+  Code     :
+    getIsAuth() {
+        return this.isAuth;
+      }
+
+[chunk-34]
   Symbol   : saveSource
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
@@ -800,127 +893,7 @@ FILE: auth.service.ts  (25 chunks)
         };
       }
 
-[chunk-31]
-  Symbol   : onProvideFeedback
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 170-172
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onProvideFeedback
-    - this.http.post
-  Code     :
-    onProvideFeedback(body:any){
-        return this.http.post(this.apiUrl+'USER/USER_FEEDBACK/',body)
-      }
-
-[chunk-32]
-  Symbol   : onConfirmAccess
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 174-176
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onConfirmAccess
-    - this.http.post
-  Code     :
-    onConfirmAccess(body:any){
-        return this.http.post(this.apiUrl+'USER/CONFIRM_ACCESS/',body);
-      }
-
-[chunk-33]
-  Symbol   : getToken
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 26-28
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - getToken
-  Code     :
-    getToken() {
-        return this.token;
-      }
-
-[chunk-34]
-  Symbol   : updateUserData
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 133-136
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - updateUserData
-    - this.http.post
-    - subscribe
-  Code     :
-    updateUserData(id:string,body:any){
-        this.http.post(this.apiUrl+'UPDATE_SAVE_DATA/'+id,body).subscribe((result)=>{
-        })
-      }
-
 [chunk-35]
-  Symbol   : authAfterReferesh
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 22-25
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - authAfterReferesh
-  Code     :
-    authAfterReferesh(isAuth:boolean,token:any){
-        this.isAuth=isAuth;
-        this.token=token;
-      }
-
-[chunk-36]
-  Symbol   : getEmail
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 37-39
-  Docstring: 
-  Imports  (  5) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - getEmail
-  Code     :
-    getEmail(){
-        return this.emailAddress;
-      }
-
-[chunk-37]
   Symbol   : onCollectSource
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
@@ -940,11 +913,11 @@ FILE: auth.service.ts  (25 chunks)
         return this.http.post(this.apiUrl+'USER/USER_SOURCE/',body);
       }
 
-[chunk-38]
-  Symbol   : saveAuthDataonLocalStorage
+[chunk-36]
+  Symbol   : onProvideFeedback
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 178-187
+  Lines    : 170-172
   Docstring: 
   Imports  (  5) :
     - import { HttpClient } from '@angular/common/http';
@@ -952,29 +925,59 @@ FILE: auth.service.ts  (25 chunks)
     - import { MatSnackBar } from '@angular/material/snack-bar';
     - import { Router } from '@angular/router';
     - import { environment } from 'src/environments/environment';
-  Calls    (  5) :
-    - saveAuthDataonLocalStorage
-    - sessionStorage.setItem
-    - localStorage.setItem
-    - setTimeout
-    - this.onLogout
+  Calls    (  2) :
+    - onProvideFeedback
+    - this.http.post
   Code     :
-    private saveAuthDataonLocalStorage(time:any,userId:any) {
-        userId="954854384ubbbfhf9489r34r34fnnn "+userId+" id";
-        sessionStorage.setItem('LEAD_ID', this.token);
-        sessionStorage.setItem('Id',userId);
-        localStorage.setItem('LEAD_ID', this.token);
-        localStorage.setItem('Id',userId);
-        setTimeout(() => {
-          this.onLogout();
-        }, time*1000);
+    onProvideFeedback(body:any){
+        return this.http.post(this.apiUrl+'USER/USER_FEEDBACK/',body)
+      }
+
+[chunk-37]
+  Symbol   : getToken
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 26-28
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - getToken
+  Code     :
+    getToken() {
+        return this.token;
+      }
+
+[chunk-38]
+  Symbol   : setEmail
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
+  Lines    : 41-44
+  Docstring: 
+  Imports  (  5) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - setEmail
+    - localStorage.setItem
+  Code     :
+    setEmail(email:any){
+        localStorage.setItem('user_email',email);
+        this.emailAddress=email;
       }
 
 [chunk-39]
-  Symbol   : deleteUserAccount
+  Symbol   : onGetAppVersion
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/auth/auth.service.ts
-  Lines    : 143-146
+  Lines    : 148-150
   Docstring: 
   Imports  (  5) :
     - import { HttpClient } from '@angular/common/http';
@@ -982,15 +985,12 @@ FILE: auth.service.ts  (25 chunks)
     - import { MatSnackBar } from '@angular/material/snack-bar';
     - import { Router } from '@angular/router';
     - import { environment } from 'src/environments/environment';
-  Calls    (  4) :
-    - deleteUserAccount
-    - sessionStorage.getItem
-    - split
-    - this.http.delete
+  Calls    (  2) :
+    - onGetAppVersion
+    - this.http.get
   Code     :
-    deleteUserAccount(){
-        let id=sessionStorage.getItem('Id')?.split(' ')[1];
-        return this.http.delete(this.apiUrl+'USER/DELETE_ACCOUNT/'+id);
+    onGetAppVersion(){
+        return this.http.get(this.apiUrl+'USER/APP_VERSION/');
       }
 
 [chunk-40]
@@ -1234,29 +1234,29 @@ FILE: auth.service.ts  (25 chunks)
     }
 
 [chunk-16] embedded ✓  (768-dim vector)  — body
-[chunk-17] embedded ✓  (768-dim vector)  — body
-[chunk-18] embedded ✓  (768-dim vector)  — id
-[chunk-19] embedded ✓  (768-dim vector)  — updateData
-[chunk-20] embedded ✓  (768-dim vector)  — body
-[chunk-21] embedded ✓  (768-dim vector)  — getUSerId
-[chunk-22] embedded ✓  (768-dim vector)  — setEmail
-[chunk-23] embedded ✓  (768-dim vector)  — onLogin
-[chunk-24] embedded ✓  (768-dim vector)  — saveAllData
-[chunk-25] embedded ✓  (768-dim vector)  — onGetAppVersion
-[chunk-26] embedded ✓  (768-dim vector)  — constructor
-[chunk-27] embedded ✓  (768-dim vector)  — getIsAuth
-[chunk-28] embedded ✓  (768-dim vector)  — onSignUp
-[chunk-29] embedded ✓  (768-dim vector)  — onLogout
-[chunk-30] embedded ✓  (768-dim vector)  — saveSource
-[chunk-31] embedded ✓  (768-dim vector)  — onProvideFeedback
-[chunk-32] embedded ✓  (768-dim vector)  — onConfirmAccess
-[chunk-33] embedded ✓  (768-dim vector)  — getToken
-[chunk-34] embedded ✓  (768-dim vector)  — updateUserData
-[chunk-35] embedded ✓  (768-dim vector)  — authAfterReferesh
-[chunk-36] embedded ✓  (768-dim vector)  — getEmail
-[chunk-37] embedded ✓  (768-dim vector)  — onCollectSource
-[chunk-38] embedded ✓  (768-dim vector)  — saveAuthDataonLocalStorage
-[chunk-39] embedded ✓  (768-dim vector)  — deleteUserAccount
+[chunk-17] embedded ✓  (768-dim vector)  — id
+[chunk-18] embedded ✓  (768-dim vector)  — body
+[chunk-19] embedded ✓  (768-dim vector)  — body
+[chunk-20] embedded ✓  (768-dim vector)  — updateData
+[chunk-21] embedded ✓  (768-dim vector)  — constructor
+[chunk-22] embedded ✓  (768-dim vector)  — authAfterReferesh
+[chunk-23] embedded ✓  (768-dim vector)  — getEmail
+[chunk-24] embedded ✓  (768-dim vector)  — onLogout
+[chunk-25] embedded ✓  (768-dim vector)  — deleteUserAccount
+[chunk-26] embedded ✓  (768-dim vector)  — saveAuthDataonLocalStorage
+[chunk-27] embedded ✓  (768-dim vector)  — onConfirmAccess
+[chunk-28] embedded ✓  (768-dim vector)  — getUSerId
+[chunk-29] embedded ✓  (768-dim vector)  — onSignUp
+[chunk-30] embedded ✓  (768-dim vector)  — onLogin
+[chunk-31] embedded ✓  (768-dim vector)  — updateUserData
+[chunk-32] embedded ✓  (768-dim vector)  — saveAllData
+[chunk-33] embedded ✓  (768-dim vector)  — getIsAuth
+[chunk-34] embedded ✓  (768-dim vector)  — saveSource
+[chunk-35] embedded ✓  (768-dim vector)  — onCollectSource
+[chunk-36] embedded ✓  (768-dim vector)  — onProvideFeedback
+[chunk-37] embedded ✓  (768-dim vector)  — getToken
+[chunk-38] embedded ✓  (768-dim vector)  — setEmail
+[chunk-39] embedded ✓  (768-dim vector)  — onGetAppVersion
 [chunk-40] embedded ✓  (768-dim vector)  — AuthService
 
 ────────────────────────────────────────────────────────────
@@ -1510,6 +1510,29 @@ FILE: home.component.ts  (10 chunks)
       ) {}
 
 [chunk-53]
+  Symbol   : openDialog
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.component.ts
+  Lines    : 32-36
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
+    - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
+  Calls    (  2) :
+    - openDialog
+    - this.dialog.open
+  Code     :
+    openDialog(): void {
+        this.dialog.open(ProfileComponent, {
+          width: '600px',
+        });
+      }
+
+[chunk-54]
   Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.component.ts
@@ -1533,7 +1556,7 @@ FILE: home.component.ts  (10 chunks)
         this.app_version=sessionStorage.getItem('Version');
       }
 
-[chunk-54]
+[chunk-55]
   Symbol   : onAdd
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.component.ts
@@ -1552,29 +1575,6 @@ FILE: home.component.ts  (10 chunks)
   Code     :
     onAdd() {
         this.businessData.onNavigate('home');
-      }
-
-[chunk-55]
-  Symbol   : openDialog
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/home.component.ts
-  Lines    : 32-36
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
-    - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
-  Calls    (  2) :
-    - openDialog
-    - this.dialog.open
-  Code     :
-    openDialog(): void {
-        this.dialog.open(ProfileComponent, {
-          width: '600px',
-        });
       }
 
 [chunk-56]
@@ -1732,9 +1732,9 @@ FILE: home.component.ts  (10 chunks)
 
 [chunk-51] embedded ✓  (768-dim vector)  — token
 [chunk-52] embedded ✓  (768-dim vector)  — constructor
-[chunk-53] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-54] embedded ✓  (768-dim vector)  — onAdd
-[chunk-55] embedded ✓  (768-dim vector)  — openDialog
+[chunk-53] embedded ✓  (768-dim vector)  — openDialog
+[chunk-54] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-55] embedded ✓  (768-dim vector)  — onAdd
 [chunk-56] embedded ✓  (768-dim vector)  — Profile
 [chunk-57] embedded ✓  (768-dim vector)  — onLogout
 [chunk-58] embedded ✓  (768-dim vector)  — onGithub
@@ -2006,34 +2006,6 @@ FILE: view-expenses.component.ts  (28 chunks)
   Symbol   : ogRef = t
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 233-236
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  1) :
-    - this.dialog.open
-  Code     :
-    dialogRef = this.dialog.open(ViewSingleComponent, {
-          width: '300px',
-          height: '250px',
-        });
-      }
-
-[chunk-72]
-  Symbol   : ogRef = t
-  Type     : variable
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
   Lines    : 191-194
   Docstring: 
   Imports  ( 12) :
@@ -2057,6 +2029,34 @@ FILE: view-expenses.component.ts  (28 chunks)
           height: '190px',
         });
        
+
+[chunk-72]
+  Symbol   : ogRef = t
+  Type     : variable
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 233-236
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  1) :
+    - this.dialog.open
+  Code     :
+    dialogRef = this.dialog.open(ViewSingleComponent, {
+          width: '300px',
+          height: '250px',
+        });
+      }
 
 [chunk-73]
   Symbol   : constructor
@@ -2092,6 +2092,95 @@ FILE: view-expenses.component.ts  (28 chunks)
       ) {this.userId=sessionStorage.getItem('Id')?.split(' ')[1];}
 
 [chunk-74]
+  Symbol   : ngOnInit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 46-51
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  4) :
+    - ngOnInit
+    - sessionStorage.getItem
+    - split
+    - this.getAllExpense
+  Code     :
+    ngOnInit(): void {
+        this.isLoading=true;
+        this.isDelete=false;
+        this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+        this.getAllExpense(this.userId);
+      }
+
+[chunk-75]
+  Symbol   : updateExpene
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 55-60
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  2) :
+    - updateExpene
+    - this.authServ.updateUserData
+  Code     :
+    public updateExpene(){
+        let body={
+          expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
+        }
+        this.authServ.updateUserData(this.userId,body);
+      }
+
+[chunk-76]
+  Symbol   : onHome
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 52-54
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  2) :
+    - onHome
+    - this.route.navigate
+  Code     :
+    onHome(){
+        this.route.navigate(['home']);
+      }
+
+[chunk-77]
   Symbol   : getAllExpense
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
@@ -2167,95 +2256,6 @@ FILE: view-expenses.component.ts  (28 chunks)
         });
       }
     
-
-[chunk-75]
-  Symbol   : updateExpene
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 55-60
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  2) :
-    - updateExpene
-    - this.authServ.updateUserData
-  Code     :
-    public updateExpene(){
-        let body={
-          expenseLogged:(this.businessData.expensesLogged)?this.businessData.expensesLogged:0,
-        }
-        this.authServ.updateUserData(this.userId,body);
-      }
-
-[chunk-76]
-  Symbol   : ngOnInit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 46-51
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  4) :
-    - ngOnInit
-    - sessionStorage.getItem
-    - split
-    - this.getAllExpense
-  Code     :
-    ngOnInit(): void {
-        this.isLoading=true;
-        this.isDelete=false;
-        this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
-        this.getAllExpense(this.userId);
-      }
-
-[chunk-77]
-  Symbol   : onHome
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 52-54
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  2) :
-    - onHome
-    - this.route.navigate
-  Code     :
-    onHome(){
-        this.route.navigate(['home']);
-      }
 
 [chunk-78]
   Symbol   : eChartData(d
@@ -2465,6 +2465,100 @@ FILE: view-expenses.component.ts  (28 chunks)
       o
 
 [chunk-83]
+  Symbol   : tructor(
+  
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 212-218
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  1) :
+    - tructor
+  Code     :
+    tructor(
+        public dialogRef: MatDialogRef<Confirm>,
+        public dialog: MatDialog,
+        public businessData: BusinessDataService,
+        public route: Router,
+        public _snackBar:MatSnackBar
+      ) {}
+    
+      
+
+[chunk-84]
+  Symbol   : en() {
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 220-222
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  2) :
+    - en
+    - this.route.navigate
+  Code     :
+    en() {
+        this.route.navigate(['edit', this.businessData.data.data._id]);
+      }
+    
+      
+
+[chunk-85]
+  Symbol   : ew(){
+
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
+  Lines    : 232-237
+  Docstring: 
+  Imports  ( 12) :
+    - import { Component, OnInit, ViewChild } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatPaginator } from '@angular/material/paginator';
+    - import { ExpenseContent } from './view-expense.model';
+    - import { MatTableDataSource } from '@angular/material/table';
+    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+    - import { HttpClient } from '@angular/common/http';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { ViewSingleComponent } from '../view-single/view-single.component';
+    - import { ShowChartComponent } from '../show-chart/show-chart.component';
+  Calls    (  2) :
+    - ew
+    - this.dialog.open
+  Code     :
+    ew(){
+        let dialogRef = this.dialog.open(ViewSingleComponent, {
+          width: '300px',
+          height: '250px',
+        });
+      }
+    }
+
+[chunk-86]
   Symbol   : Dialog(): 
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
@@ -2504,97 +2598,6 @@ FILE: view-expenses.component.ts  (28 chunks)
       }
       o
 
-[chunk-84]
-  Symbol   : tructor(
-  
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 212-218
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  1) :
-    - tructor
-  Code     :
-    tructor(
-        public dialogRef: MatDialogRef<Confirm>,
-        public dialog: MatDialog,
-        public businessData: BusinessDataService,
-        public route: Router,
-        public _snackBar:MatSnackBar
-      ) {}
-    
-      
-
-[chunk-85]
-  Symbol   : en() {
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 220-222
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  2) :
-    - en
-    - this.route.navigate
-  Code     :
-    en() {
-        this.route.navigate(['edit', this.businessData.data.data._id]);
-      }
-    
-      
-
-[chunk-86]
-  Symbol   : d() {
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 202-204
-  Docstring: 
-  Imports  ( 12) :
-    - import { Component, OnInit, ViewChild } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatPaginator } from '@angular/material/paginator';
-    - import { ExpenseContent } from './view-expense.model';
-    - import { MatTableDataSource } from '@angular/material/table';
-    - import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-    - import { HttpClient } from '@angular/common/http';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { ViewSingleComponent } from '../view-single/view-single.component';
-    - import { ShowChartComponent } from '../show-chart/show-chart.component';
-  Calls    (  2) :
-    - d
-    - this.businessData.onNavigate
-  Code     :
-    d() {
-        this.businessData.onNavigate('home');
-      }
-    }
-    
-
 [chunk-87]
   Symbol   : lete() {
   Type     : function
@@ -2631,11 +2634,10 @@ FILE: view-expenses.component.ts  (28 chunks)
       
 
 [chunk-88]
-  Symbol   : ew(){
-
+  Symbol   : d() {
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-expenses/view-expenses.component.ts
-  Lines    : 232-237
+  Lines    : 202-204
   Docstring: 
   Imports  ( 12) :
     - import { Component, OnInit, ViewChild } from '@angular/core';
@@ -2651,16 +2653,14 @@ FILE: view-expenses.component.ts  (28 chunks)
     - import { ViewSingleComponent } from '../view-single/view-single.component';
     - import { ShowChartComponent } from '../show-chart/show-chart.component';
   Calls    (  2) :
-    - ew
-    - this.dialog.open
+    - d
+    - this.businessData.onNavigate
   Code     :
-    ew(){
-        let dialogRef = this.dialog.open(ViewSingleComponent, {
-          width: '300px',
-          height: '250px',
-        });
+    d() {
+        this.businessData.onNavigate('home');
       }
     }
+    
 
 [chunk-89]
   Symbol   : ViewExpensesComponent
@@ -2981,10 +2981,10 @@ FILE: view-expenses.component.ts  (28 chunks)
 [chunk-71] embedded ✓  (768-dim vector)  — ogRef = t
 [chunk-72] embedded ✓  (768-dim vector)  — ogRef = t
 [chunk-73] embedded ✓  (768-dim vector)  — constructor
-[chunk-74] embedded ✓  (768-dim vector)  — getAllExpense
+[chunk-74] embedded ✓  (768-dim vector)  — ngOnInit
 [chunk-75] embedded ✓  (768-dim vector)  — updateExpene
-[chunk-76] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-77] embedded ✓  (768-dim vector)  — onHome
+[chunk-76] embedded ✓  (768-dim vector)  — onHome
+[chunk-77] embedded ✓  (768-dim vector)  — getAllExpense
 [chunk-78] embedded ✓  (768-dim vector)  — eChartData(d
 [chunk-79] embedded ✓  (768-dim vector)  — PieChart()
  
@@ -2992,14 +2992,14 @@ FILE: view-expenses.component.ts  (28 chunks)
 [chunk-81] embedded ✓  (768-dim vector)  — BarChart(){
 
 [chunk-82] embedded ✓  (768-dim vector)  — en(ele
-[chunk-83] embedded ✓  (768-dim vector)  — Dialog(): 
-[chunk-84] embedded ✓  (768-dim vector)  — tructor(
+[chunk-83] embedded ✓  (768-dim vector)  — tructor(
   
-[chunk-85] embedded ✓  (768-dim vector)  — en() {
-[chunk-86] embedded ✓  (768-dim vector)  — d() {
-[chunk-87] embedded ✓  (768-dim vector)  — lete() {
-[chunk-88] embedded ✓  (768-dim vector)  — ew(){
+[chunk-84] embedded ✓  (768-dim vector)  — en() {
+[chunk-85] embedded ✓  (768-dim vector)  — ew(){
 
+[chunk-86] embedded ✓  (768-dim vector)  — Dialog(): 
+[chunk-87] embedded ✓  (768-dim vector)  — lete() {
+[chunk-88] embedded ✓  (768-dim vector)  — d() {
 [chunk-89] embedded ✓  (768-dim vector)  — ViewExpensesComponent
 [chunk-90] embedded ✓  (768-dim vector)  — irm{
   
@@ -3025,6 +3025,26 @@ FILE: view-single.component.ts  (4 chunks)
       }
 
 [chunk-92]
+  Symbol   : ngOnInit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-single/view-single.component.ts
+  Lines    : 17-20
+  Docstring: 
+  Imports  (  3) :
+    - import { Component, OnInit,Inject } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import {MatDialog, MAT_DIALOG_DATA, MatDialogModule} from '@angular/material/dialog';
+  Calls    (  3) :
+    - ngOnInit
+    - console.log
+    - this.onGetSingleExpense
+  Code     :
+    ngOnInit(): void {
+        // console.log(this.tableData);
+        this.onGetSingleExpense();
+      }
+
+[chunk-93]
   Symbol   : onGetSingleExpense
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-single/view-single.component.ts
@@ -3045,26 +3065,6 @@ FILE: view-single.component.ts  (4 chunks)
           this.tableData=res.data;
           this.isLoading=false;
         });
-      }
-
-[chunk-93]
-  Symbol   : ngOnInit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/home/view-single/view-single.component.ts
-  Lines    : 17-20
-  Docstring: 
-  Imports  (  3) :
-    - import { Component, OnInit,Inject } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import {MatDialog, MAT_DIALOG_DATA, MatDialogModule} from '@angular/material/dialog';
-  Calls    (  3) :
-    - ngOnInit
-    - console.log
-    - this.onGetSingleExpense
-  Code     :
-    ngOnInit(): void {
-        // console.log(this.tableData);
-        this.onGetSingleExpense();
       }
 
 [chunk-94]
@@ -3108,8 +3108,8 @@ FILE: view-single.component.ts  (4 chunks)
     }
 
 [chunk-91] embedded ✓  (768-dim vector)  — constructor
-[chunk-92] embedded ✓  (768-dim vector)  — onGetSingleExpense
-[chunk-93] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-92] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-93] embedded ✓  (768-dim vector)  — onGetSingleExpense
 [chunk-94] embedded ✓  (768-dim vector)  — ViewSingleComponent
 
 ────────────────────────────────────────────────────────────
@@ -3524,67 +3524,6 @@ FILE: welcome.component.ts  (16 chunks)
       }
 
 [chunk-106]
-  Symbol   : onSignUp
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
-  Lines    : 51-53
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - onSignUp
-  Code     :
-    onSignUp(){
-        this.isLogging=false;
-      }
-
-[chunk-107]
-  Symbol   : onLogin
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
-  Lines    : 54-56
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - onLogin
-  Code     :
-    onLogin(){
-        this.isLogging=true;
-      }
-
-[chunk-108]
-  Symbol   : onGithub
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
-  Lines    : 58-60
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onGithub
-    - this.businessData.onGithub
-  Code     :
-    onGithub(){
-        this.businessData.onGithub();
-      }
-
-[chunk-109]
   Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
@@ -3624,6 +3563,67 @@ FILE: welcome.component.ts  (16 chunks)
         else{
           this.appVersion=sessionStorage.getItem('Version');
         }
+      }
+
+[chunk-107]
+  Symbol   : onGithub
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
+  Lines    : 58-60
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onGithub
+    - this.businessData.onGithub
+  Code     :
+    onGithub(){
+        this.businessData.onGithub();
+      }
+
+[chunk-108]
+  Symbol   : onLogin
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
+  Lines    : 54-56
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - onLogin
+  Code     :
+    onLogin(){
+        this.isLogging=true;
+      }
+
+[chunk-109]
+  Symbol   : onSignUp
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
+  Lines    : 51-53
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - onSignUp
+  Code     :
+    onSignUp(){
+        this.isLogging=false;
       }
 
 [chunk-110]
@@ -3733,6 +3733,30 @@ FILE: welcome.component.ts  (16 chunks)
       }
 
 [chunk-115]
+  Symbol   : clearTimer
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
+  Lines    : 93-98
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - clearTimer
+    - clearTimeout
+  Code     :
+    private clearTimer() {
+        if (this.pressTimer) {
+          clearTimeout(this.pressTimer);
+          this.pressTimer = null;
+        }
+      }
+
+[chunk-116]
   Symbol   : startTimer
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
@@ -3759,11 +3783,11 @@ FILE: welcome.component.ts  (16 chunks)
         }, this.LONG_PRESS_TIME);
       }
 
-[chunk-116]
-  Symbol   : clearTimer
+[chunk-117]
+  Symbol   : ngOnDestroy
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
-  Lines    : 93-98
+  Lines    : 99-101
   Docstring: 
   Imports  (  6) :
     - import { Component, OnInit } from '@angular/core';
@@ -3773,17 +3797,14 @@ FILE: welcome.component.ts  (16 chunks)
     - import { BusinessDataService } from 'src/app/services/business-data.service';
     - import { environment } from 'src/environments/environment';
   Calls    (  2) :
-    - clearTimer
-    - clearTimeout
+    - ngOnDestroy
+    - this.clearTimer
   Code     :
-    private clearTimer() {
-        if (this.pressTimer) {
-          clearTimeout(this.pressTimer);
-          this.pressTimer = null;
-        }
+    ngOnDestroy() {
+        this.clearTimer();
       }
 
-[chunk-117]
+[chunk-118]
   Symbol   : goToAdmin
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
@@ -3803,27 +3824,6 @@ FILE: welcome.component.ts  (16 chunks)
         if (this.longPressTriggered || true) {
           window.location.href = environment.WEBSITE_URL;
         }
-      }
-
-[chunk-118]
-  Symbol   : ngOnDestroy
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/welcome.component.ts
-  Lines    : 99-101
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - ngOnDestroy
-    - this.clearTimer
-  Code     :
-    ngOnDestroy() {
-        this.clearTimer();
       }
 
 [chunk-119]
@@ -3970,19 +3970,19 @@ FILE: welcome.component.ts  (16 chunks)
 
 [chunk-104] embedded ✓  (768-dim vector)  — LoggedUser
 [chunk-105] embedded ✓  (768-dim vector)  — constructor
-[chunk-106] embedded ✓  (768-dim vector)  — onSignUp
-[chunk-107] embedded ✓  (768-dim vector)  — onLogin
-[chunk-108] embedded ✓  (768-dim vector)  — onGithub
-[chunk-109] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-106] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-107] embedded ✓  (768-dim vector)  — onGithub
+[chunk-108] embedded ✓  (768-dim vector)  — onLogin
+[chunk-109] embedded ✓  (768-dim vector)  — onSignUp
 [chunk-110] embedded ✓  (768-dim vector)  — onLinkedin
 [chunk-111] embedded ✓  (768-dim vector)  — onDoubleClick
 [chunk-112] embedded ✓  (768-dim vector)  — onTouchStart
 [chunk-113] embedded ✓  (768-dim vector)  — onTouchEnd
 [chunk-114] embedded ✓  (768-dim vector)  — onTouchCancel
-[chunk-115] embedded ✓  (768-dim vector)  — startTimer
-[chunk-116] embedded ✓  (768-dim vector)  — clearTimer
-[chunk-117] embedded ✓  (768-dim vector)  — goToAdmin
-[chunk-118] embedded ✓  (768-dim vector)  — ngOnDestroy
+[chunk-115] embedded ✓  (768-dim vector)  — clearTimer
+[chunk-116] embedded ✓  (768-dim vector)  — startTimer
+[chunk-117] embedded ✓  (768-dim vector)  — ngOnDestroy
+[chunk-118] embedded ✓  (768-dim vector)  — goToAdmin
 [chunk-119] embedded ✓  (768-dim vector)  — WelcomeComponent
 
 ────────────────────────────────────────────────────────────
@@ -4010,6 +4010,36 @@ FILE: signup.component.ts  (4 chunks)
       ) {}
 
 [chunk-121]
+  Symbol   : ngOnInit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/signup/signup.component.ts
+  Lines    : 20-28
+  Docstring: 
+  Imports  (  5) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { Router } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  6) :
+    - ngOnInit
+    - FormGroup
+    - FormControl
+    - Validators.maxLength
+    - Validators.pattern
+    - Validators.minLength
+  Code     :
+    ngOnInit(): void {
+        this.SignUpContinue=false;
+        this.signUpForm = new FormGroup({
+          name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
+          username: new FormControl('', Validators.required),
+          password: new FormControl('', [Validators.required,Validators.minLength(8)]),
+          gmail: new FormControl('', [Validators.email, Validators.required]),
+        });
+      }
+
+[chunk-122]
   Symbol   : onProceed
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/signup/signup.component.ts
@@ -4039,36 +4069,6 @@ FILE: signup.component.ts  (4 chunks)
         }).catch((error:any) => {
           this.SignUpContinue = false;
           console.error(error);
-        });
-      }
-
-[chunk-122]
-  Symbol   : ngOnInit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/signup/signup.component.ts
-  Lines    : 20-28
-  Docstring: 
-  Imports  (  5) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { Router } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  6) :
-    - ngOnInit
-    - FormGroup
-    - FormControl
-    - Validators.maxLength
-    - Validators.pattern
-    - Validators.minLength
-  Code     :
-    ngOnInit(): void {
-        this.SignUpContinue=false;
-        this.signUpForm = new FormGroup({
-          name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
-          username: new FormControl('', Validators.required),
-          password: new FormControl('', [Validators.required,Validators.minLength(8)]),
-          gmail: new FormControl('', [Validators.email, Validators.required]),
         });
       }
 
@@ -4131,8 +4131,8 @@ FILE: signup.component.ts  (4 chunks)
     }
 
 [chunk-120] embedded ✓  (768-dim vector)  — constructor
-[chunk-121] embedded ✓  (768-dim vector)  — onProceed
-[chunk-122] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-121] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-122] embedded ✓  (768-dim vector)  — onProceed
 [chunk-123] embedded ✓  (768-dim vector)  — SignupComponent
 
 ────────────────────────────────────────────────────────────
@@ -4169,63 +4169,6 @@ FILE: login.component.ts  (5 chunks)
       }
 
 [chunk-125]
-  Symbol   : onLogin
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts
-  Lines    : 46-54
-  Docstring: 
-  Imports  (  5) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { ActivatedRoute, Router } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  3) :
-    - onLogin
-    - this.loginForm.setValue
-    - this.LoginLogic
-  Code     :
-    onLogin(wayToLogin:string) {
-        if (wayToLogin==='default' && this.loginForm.invalid) {
-          return;
-        }
-        if(wayToLogin=='autoLogin'){
-          this.loginForm.setValue({gmail:this.queryEmail,password:this.queryPass});
-        }
-        this.LoginLogic(this.loginForm.value);
-      }
-
-[chunk-126]
-  Symbol   : ngOnInit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts
-  Lines    : 34-44
-  Docstring: 
-  Imports  (  5) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { ActivatedRoute, Router } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  4) :
-    - ngOnInit
-    - FormGroup
-    - FormControl
-    - this.onLogin
-  Code     :
-    ngOnInit(): void {
-        this.LoginContinue=false;
-        this.loginForm = new FormGroup({
-          gmail: new FormControl('', [Validators.required, Validators.email]),
-          password: new FormControl('', Validators.required),
-        });
-        if(this.queryEmail!=undefined && this.queryPass!=undefined){
-          if(this.queryEmail=='abc@gmail.com') this.msg="Please Wait.. Login Admin Account";
-          this.onLogin('autoLogin');
-        }
-      }
-
-[chunk-127]
   Symbol   : LoginLogic
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts
@@ -4260,6 +4203,63 @@ FILE: login.component.ts  (5 chunks)
           this.LoginContinue = false; // Enable the login button after error
           this.busServ.isChecking=false;
         });
+      }
+
+[chunk-126]
+  Symbol   : ngOnInit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts
+  Lines    : 34-44
+  Docstring: 
+  Imports  (  5) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { ActivatedRoute, Router } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  4) :
+    - ngOnInit
+    - FormGroup
+    - FormControl
+    - this.onLogin
+  Code     :
+    ngOnInit(): void {
+        this.LoginContinue=false;
+        this.loginForm = new FormGroup({
+          gmail: new FormControl('', [Validators.required, Validators.email]),
+          password: new FormControl('', Validators.required),
+        });
+        if(this.queryEmail!=undefined && this.queryPass!=undefined){
+          if(this.queryEmail=='abc@gmail.com') this.msg="Please Wait.. Login Admin Account";
+          this.onLogin('autoLogin');
+        }
+      }
+
+[chunk-127]
+  Symbol   : onLogin
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/welcome/login/login.component.ts
+  Lines    : 46-54
+  Docstring: 
+  Imports  (  5) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { ActivatedRoute, Router } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  3) :
+    - onLogin
+    - this.loginForm.setValue
+    - this.LoginLogic
+  Code     :
+    onLogin(wayToLogin:string) {
+        if (wayToLogin==='default' && this.loginForm.invalid) {
+          return;
+        }
+        if(wayToLogin=='autoLogin'){
+          this.loginForm.setValue({gmail:this.queryEmail,password:this.queryPass});
+        }
+        this.LoginLogic(this.loginForm.value);
       }
 
 [chunk-128]
@@ -4354,9 +4354,9 @@ FILE: login.component.ts  (5 chunks)
     }
 
 [chunk-124] embedded ✓  (768-dim vector)  — constructor
-[chunk-125] embedded ✓  (768-dim vector)  — onLogin
+[chunk-125] embedded ✓  (768-dim vector)  — LoginLogic
 [chunk-126] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-127] embedded ✓  (768-dim vector)  — LoginLogic
+[chunk-127] embedded ✓  (768-dim vector)  — onLogin
 [chunk-128] embedded ✓  (768-dim vector)  — LoginComponent
 
 ────────────────────────────────────────────────────────────
@@ -4409,10 +4409,10 @@ FILE: header.component.ts  (7 chunks)
       }
 
 [chunk-131]
-  Symbol   : onLogout
+  Symbol   : onView
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts
-  Lines    : 42-47
+  Lines    : 39-41
   Docstring: 
   Imports  (  7) :
     - import { Component, OnInit } from '@angular/core';
@@ -4422,16 +4422,12 @@ FILE: header.component.ts  (7 chunks)
     - import { BusinessDataService } from 'src/app/services/business-data.service';
     - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
     - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
-  Calls    (  3) :
-    - onLogout
-    - this.authService.onLogout
-    - this.dialog.open
+  Calls    (  2) :
+    - onView
+    - this.route.navigate
   Code     :
-    onLogout(){
-        // this.authService.onLogout();
-        this.dialog.open(AlertBoxComponent, {
-          data:{type:'alert'}
-        });
+    onView(){
+        this.route.navigate(['dashboard']);
       }
 
 [chunk-132]
@@ -4459,6 +4455,32 @@ FILE: header.component.ts  (7 chunks)
       }
 
 [chunk-133]
+  Symbol   : onLogout
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts
+  Lines    : 42-47
+  Docstring: 
+  Imports  (  7) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { Router } from '@angular/router';
+    - import { AuthService } from 'src/app/auth/auth.service';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
+    - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
+  Calls    (  3) :
+    - onLogout
+    - this.authService.onLogout
+    - this.dialog.open
+  Code     :
+    onLogout(){
+        // this.authService.onLogout();
+        this.dialog.open(AlertBoxComponent, {
+          data:{type:'alert'}
+        });
+      }
+
+[chunk-134]
   Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts
@@ -4485,28 +4507,6 @@ FILE: header.component.ts  (7 chunks)
         }, 4000);
         const token=sessionStorage.getItem('LEAD_ID');
         this.authService.authAfterReferesh(true,token);
-      }
-
-[chunk-134]
-  Symbol   : onView
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/header.component.ts
-  Lines    : 39-41
-  Docstring: 
-  Imports  (  7) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { Router } from '@angular/router';
-    - import { AuthService } from 'src/app/auth/auth.service';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
-    - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
-  Calls    (  2) :
-    - onView
-    - this.route.navigate
-  Code     :
-    onView(){
-        this.route.navigate(['dashboard']);
       }
 
 [chunk-135]
@@ -4574,10 +4574,10 @@ FILE: header.component.ts  (7 chunks)
 
 [chunk-129] embedded ✓  (768-dim vector)  — token
 [chunk-130] embedded ✓  (768-dim vector)  — constructor
-[chunk-131] embedded ✓  (768-dim vector)  — onLogout
+[chunk-131] embedded ✓  (768-dim vector)  — onView
 [chunk-132] embedded ✓  (768-dim vector)  — openDialog
-[chunk-133] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-134] embedded ✓  (768-dim vector)  — onView
+[chunk-133] embedded ✓  (768-dim vector)  — onLogout
+[chunk-134] embedded ✓  (768-dim vector)  — ngOnInit
 [chunk-135] embedded ✓  (768-dim vector)  — HeaderComponent
 
 ────────────────────────────────────────────────────────────
@@ -4660,24 +4660,6 @@ FILE: add-expense.component.ts  (16 chunks)
     let date = res.data.expense_date.toString().split(' ');
 
 [chunk-139]
-  Symbol   : month
-  Type     : variable
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
-  Lines    : 73-73
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, Input, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
-    - import { ThemeService } from 'ng2-charts';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  1) :
-    - this.months.indexOf
-  Code     :
-    let month = this.months.indexOf(date[1]);
-
-[chunk-140]
   Symbol   : cate
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
@@ -4694,7 +4676,7 @@ FILE: add-expense.component.ts  (16 chunks)
   Code     :
     let cate=response.data;
 
-[chunk-141]
+[chunk-140]
   Symbol   : day
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
@@ -4712,7 +4694,7 @@ FILE: add-expense.component.ts  (16 chunks)
   Code     :
     let day = parseInt(date[2]);
 
-[chunk-142]
+[chunk-141]
   Symbol   : year
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
@@ -4729,6 +4711,24 @@ FILE: add-expense.component.ts  (16 chunks)
     - parseInt
   Code     :
     let year = parseInt(date[3]);
+
+[chunk-142]
+  Symbol   : month
+  Type     : variable
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
+  Lines    : 73-73
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, Input, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
+    - import { ThemeService } from 'ng2-charts';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  1) :
+    - this.months.indexOf
+  Code     :
+    let month = this.months.indexOf(date[1]);
 
 [chunk-143]
   Symbol   : index
@@ -4790,6 +4790,107 @@ FILE: add-expense.component.ts  (16 chunks)
       ) {}
 
 [chunk-146]
+  Symbol   : onReset
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
+  Lines    : 98-103
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, Input, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
+    - import { ThemeService } from 'ng2-charts';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  5) :
+    - onReset
+    - this.expenseForm.reset
+    - this.expenseForm.markAsUntouched
+    - console.log
+    - this.expenseForm.markAllAsTouched
+  Code     :
+    onReset() {
+        this.expenseForm.reset();
+        this.expenseForm.markAsUntouched();
+        // console.log(this.expenseForm);
+        // this.expenseForm.markAllAsTouched();
+      }
+
+[chunk-147]
+  Symbol   : ngOnInit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
+  Lines    : 45-68
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, Input, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
+    - import { ThemeService } from 'ng2-charts';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    ( 11) :
+    - ngOnInit
+    - this.businessData.onGetAllCategory
+    - subscribe
+    - FormGroup
+    - FormControl
+    - Validators.maxLength
+    - Validators.pattern
+    - this.activateRoute.paramMap.subscribe
+    - param.has
+    - param.get
+    - this.prePopulate
+  Code     :
+    ngOnInit(): void {
+        this.isSaving=false;
+        this.businessData.onGetAllCategory().subscribe((res:any)=>{
+          this.keywords=res.data;
+        })
+        this.expenseForm = new FormGroup({
+          name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
+          amount: new FormControl('', Validators.required),
+          expense_category: new FormControl('', Validators.required),
+          payment: new FormControl('', Validators.required),
+          expense_date: new FormControl('', Validators.required),
+          comment: new FormControl(''),
+        });
+        this.activateRoute.paramMap.subscribe((param: ParamMap) => {
+          if (param.has('id')) {
+            this.isEdit = true;
+            this.id = param.get('id');
+            this.prePopulate();
+          }
+          else{
+            this.isEdit=false;
+          }
+        });
+      }
+
+[chunk-148]
+  Symbol   : addEvent
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
+  Lines    : 105-108
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, Input, OnInit } from '@angular/core';
+    - import { FormControl, FormGroup, Validators } from '@angular/forms';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
+    - import { ThemeService } from 'ng2-charts';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  3) :
+    - addEvent
+    - event.value.toString
+    - str.split
+  Code     :
+    addEvent(event: any) {
+        let str = event.value.toString();
+        this.date = str.split(' ');
+      }
+
+[chunk-149]
   Symbol   : prePopulate
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
@@ -4842,107 +4943,6 @@ FILE: add-expense.component.ts  (16 chunks)
           this.showLoader=false;
         }
         );
-      }
-
-[chunk-147]
-  Symbol   : onReset
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
-  Lines    : 98-103
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, Input, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
-    - import { ThemeService } from 'ng2-charts';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  5) :
-    - onReset
-    - this.expenseForm.reset
-    - this.expenseForm.markAsUntouched
-    - console.log
-    - this.expenseForm.markAllAsTouched
-  Code     :
-    onReset() {
-        this.expenseForm.reset();
-        this.expenseForm.markAsUntouched();
-        // console.log(this.expenseForm);
-        // this.expenseForm.markAllAsTouched();
-      }
-
-[chunk-148]
-  Symbol   : ngOnInit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
-  Lines    : 45-68
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, Input, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
-    - import { ThemeService } from 'ng2-charts';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    ( 11) :
-    - ngOnInit
-    - this.businessData.onGetAllCategory
-    - subscribe
-    - FormGroup
-    - FormControl
-    - Validators.maxLength
-    - Validators.pattern
-    - this.activateRoute.paramMap.subscribe
-    - param.has
-    - param.get
-    - this.prePopulate
-  Code     :
-    ngOnInit(): void {
-        this.isSaving=false;
-        this.businessData.onGetAllCategory().subscribe((res:any)=>{
-          this.keywords=res.data;
-        })
-        this.expenseForm = new FormGroup({
-          name: new FormControl('', [Validators.required,Validators.maxLength(50),Validators.pattern('^[a-zA-Z ]*$')]),
-          amount: new FormControl('', Validators.required),
-          expense_category: new FormControl('', Validators.required),
-          payment: new FormControl('', Validators.required),
-          expense_date: new FormControl('', Validators.required),
-          comment: new FormControl(''),
-        });
-        this.activateRoute.paramMap.subscribe((param: ParamMap) => {
-          if (param.has('id')) {
-            this.isEdit = true;
-            this.id = param.get('id');
-            this.prePopulate();
-          }
-          else{
-            this.isEdit=false;
-          }
-        });
-      }
-
-[chunk-149]
-  Symbol   : addEvent
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-expense/add-expense.component.ts
-  Lines    : 105-108
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, Input, OnInit } from '@angular/core';
-    - import { FormControl, FormGroup, Validators } from '@angular/forms';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { ActivatedRoute, ParamMap, Params, Router } from '@angular/router';
-    - import { ThemeService } from 'ng2-charts';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  3) :
-    - addEvent
-    - event.value.toString
-    - str.split
-  Code     :
-    addEvent(event: any) {
-        let str = event.value.toString();
-        this.date = str.split(' ');
       }
 
 [chunk-150]
@@ -5229,17 +5229,17 @@ FILE: add-expense.component.ts  (16 chunks)
     }
 
 [chunk-138] embedded ✓  (768-dim vector)  — date
-[chunk-139] embedded ✓  (768-dim vector)  — month
-[chunk-140] embedded ✓  (768-dim vector)  — cate
-[chunk-141] embedded ✓  (768-dim vector)  — day
-[chunk-142] embedded ✓  (768-dim vector)  — year
+[chunk-139] embedded ✓  (768-dim vector)  — cate
+[chunk-140] embedded ✓  (768-dim vector)  — day
+[chunk-141] embedded ✓  (768-dim vector)  — year
+[chunk-142] embedded ✓  (768-dim vector)  — month
 [chunk-143] embedded ✓  (768-dim vector)  — index
 [chunk-144] embedded ✓  (768-dim vector)  — str
 [chunk-145] embedded ✓  (768-dim vector)  — constructor
-[chunk-146] embedded ✓  (768-dim vector)  — prePopulate
-[chunk-147] embedded ✓  (768-dim vector)  — onReset
-[chunk-148] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-149] embedded ✓  (768-dim vector)  — addEvent
+[chunk-146] embedded ✓  (768-dim vector)  — onReset
+[chunk-147] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-148] embedded ✓  (768-dim vector)  — addEvent
+[chunk-149] embedded ✓  (768-dim vector)  — prePopulate
 [chunk-150] embedded ✓  (768-dim vector)  — onSaveExpense
 [chunk-151] embedded ✓  (768-dim vector)  — onEdit
 [chunk-152] embedded ✓  (768-dim vector)  — onCancel
@@ -5289,6 +5289,24 @@ FILE: dashboard.component.ts  (6 chunks)
       }
 
 [chunk-156]
+  Symbol   : handleCategory
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/dashboard/dashboard.component.ts
+  Lines    : 20-22
+  Docstring: 
+  Imports  (  4) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { Router } from '@angular/router';
+    - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
+  Calls    (  1) :
+    - handleCategory
+  Code     :
+    handleCategory(event:any){
+        this.keywords=event;
+      }
+
+[chunk-157]
   Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/dashboard/dashboard.component.ts
@@ -5306,7 +5324,7 @@ FILE: dashboard.component.ts  (6 chunks)
         
       }
 
-[chunk-157]
+[chunk-158]
   Symbol   : onView
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/dashboard/dashboard.component.ts
@@ -5323,24 +5341,6 @@ FILE: dashboard.component.ts  (6 chunks)
   Code     :
     onView() {
         this.route.navigate(['dashboard']);
-      }
-
-[chunk-158]
-  Symbol   : handleCategory
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/dashboard/dashboard.component.ts
-  Lines    : 20-22
-  Docstring: 
-  Imports  (  4) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { Router } from '@angular/router';
-    - import { ProfileComponent } from 'src/app/shared/profile/profile.component';
-  Calls    (  1) :
-    - handleCategory
-  Code     :
-    handleCategory(event:any){
-        this.keywords=event;
       }
 
 [chunk-159]
@@ -5389,9 +5389,9 @@ FILE: dashboard.component.ts  (6 chunks)
 
 [chunk-154] embedded ✓  (768-dim vector)  — constructor
 [chunk-155] embedded ✓  (768-dim vector)  — openDialog
-[chunk-156] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-157] embedded ✓  (768-dim vector)  — onView
-[chunk-158] embedded ✓  (768-dim vector)  — handleCategory
+[chunk-156] embedded ✓  (768-dim vector)  — handleCategory
+[chunk-157] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-158] embedded ✓  (768-dim vector)  — onView
 [chunk-159] embedded ✓  (768-dim vector)  — DashboardComponent
 
 ────────────────────────────────────────────────────────────
@@ -5449,10 +5449,10 @@ FILE: import.component.ts  (13 chunks)
     let file = files[0];
 
 [chunk-163]
-  Symbol   : allTextLines
+  Symbol   : headers
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
-  Lines    : 157-157
+  Lines    : 158-158
   Docstring: 
   Imports  (  6) :
     - import { Component, OnInit } from '@angular/core';
@@ -5462,9 +5462,9 @@ FILE: import.component.ts  (13 chunks)
     - import { BusinessDataService } from 'src/app/services/business-data.service';
     - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
   Calls    (  1) :
-    - csv.split
+    - split
   Code     :
-    let allTextLines = csv.split(/\r\n|\n/);
+    let headers = allTextLines[0].split(',');
 
 [chunk-164]
   Symbol   : csv
@@ -5484,10 +5484,10 @@ FILE: import.component.ts  (13 chunks)
     let csv = event.target.result;
 
 [chunk-165]
-  Symbol   : headers
+  Symbol   : allTextLines
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
-  Lines    : 158-158
+  Lines    : 157-157
   Docstring: 
   Imports  (  6) :
     - import { Component, OnInit } from '@angular/core';
@@ -5497,9 +5497,9 @@ FILE: import.component.ts  (13 chunks)
     - import { BusinessDataService } from 'src/app/services/business-data.service';
     - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
   Calls    (  1) :
-    - split
+    - csv.split
   Code     :
-    let headers = allTextLines[0].split(',');
+    let allTextLines = csv.split(/\r\n|\n/);
 
 [chunk-166]
   Symbol   : constructor
@@ -5520,6 +5520,77 @@ FILE: import.component.ts  (13 chunks)
     constructor(public route: Router, public dialog: MatDialog,public snackBar:MatSnackBar,public businessData:BusinessDataService) {}
 
 [chunk-167]
+  Symbol   : onView
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
+  Lines    : 40-42
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
+  Calls    (  2) :
+    - onView
+    - this.route.navigate
+  Code     :
+    onView() {
+        this.route.navigate(['dashboard']);
+      }
+
+[chunk-168]
+  Symbol   : ngOnInit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
+  Lines    : 38-38
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
+  Calls    (  1) :
+    - ngOnInit
+  Code     :
+    ngOnInit(): void {}
+
+[chunk-169]
+  Symbol   : onSaveExpense
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
+  Lines    : 131-141
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { Router } from '@angular/router';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
+  Calls    (  5) :
+    - onSaveExpense
+    - onImportExpense
+    - subscribe
+    - console.log
+    - this.snackBar.open
+  Code     :
+    onSaveExpense(body:any) {
+        this.businessData
+          .onImportExpense(body)
+          .subscribe((res: any) => {
+            if (res.status === true) {
+              console.log("Added");
+            }
+          },error=>{
+            this.snackBar.open(error.message,' ',{duration:2000});
+          });
+      }
+
+[chunk-170]
   Symbol   : onSaveImport
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
@@ -5627,77 +5698,6 @@ FILE: import.component.ts  (13 chunks)
           // }
         }
       }
-
-[chunk-168]
-  Symbol   : onSaveExpense
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
-  Lines    : 131-141
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
-  Calls    (  5) :
-    - onSaveExpense
-    - onImportExpense
-    - subscribe
-    - console.log
-    - this.snackBar.open
-  Code     :
-    onSaveExpense(body:any) {
-        this.businessData
-          .onImportExpense(body)
-          .subscribe((res: any) => {
-            if (res.status === true) {
-              console.log("Added");
-            }
-          },error=>{
-            this.snackBar.open(error.message,' ',{duration:2000});
-          });
-      }
-
-[chunk-169]
-  Symbol   : onView
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
-  Lines    : 40-42
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
-  Calls    (  2) :
-    - onView
-    - this.route.navigate
-  Code     :
-    onView() {
-        this.route.navigate(['dashboard']);
-      }
-
-[chunk-170]
-  Symbol   : ngOnInit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/import/import.component.ts
-  Lines    : 38-38
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { Router } from '@angular/router';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from 'src/app/shared/alert-box/alert-box.component';
-  Calls    (  1) :
-    - ngOnInit
-  Code     :
-    ngOnInit(): void {}
 
 [chunk-171]
   Symbol   : importDataFromCSV
@@ -5970,14 +5970,14 @@ FILE: import.component.ts  (13 chunks)
 [chunk-160] embedded ✓  (768-dim vector)  — hashamp
 [chunk-161] embedded ✓  (768-dim vector)  — files
 [chunk-162] embedded ✓  (768-dim vector)  — file
-[chunk-163] embedded ✓  (768-dim vector)  — allTextLines
+[chunk-163] embedded ✓  (768-dim vector)  — headers
 [chunk-164] embedded ✓  (768-dim vector)  — csv
-[chunk-165] embedded ✓  (768-dim vector)  — headers
+[chunk-165] embedded ✓  (768-dim vector)  — allTextLines
 [chunk-166] embedded ✓  (768-dim vector)  — constructor
-[chunk-167] embedded ✓  (768-dim vector)  — onSaveImport
-[chunk-168] embedded ✓  (768-dim vector)  — onSaveExpense
-[chunk-169] embedded ✓  (768-dim vector)  — onView
-[chunk-170] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-167] embedded ✓  (768-dim vector)  — onView
+[chunk-168] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-169] embedded ✓  (768-dim vector)  — onSaveExpense
+[chunk-170] embedded ✓  (768-dim vector)  — onSaveImport
 [chunk-171] embedded ✓  (768-dim vector)  — importDataFromCSV
 [chunk-172] embedded ✓  (768-dim vector)  — ImportComponent
 
@@ -6045,21 +6045,6 @@ FILE: add-category.component.ts  (14 chunks)
     const index = this.newKeywords.indexOf(keyword);
 
 [chunk-175]
-  Symbol   : index
-  Type     : variable
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
-  Lines    : 41-41
-  Docstring: 
-  Imports  (  3) :
-    - import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatChipInputEvent } from '@angular/material/chips';
-  Calls    (  1) :
-    - this.keywords.indexOf
-  Code     :
-    const index = this.keywords.indexOf(keyword);
-
-[chunk-176]
   Symbol   : value
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
@@ -6073,6 +6058,21 @@ FILE: add-category.component.ts  (14 chunks)
     - trim
   Code     :
     const value = (event.value || '').trim();
+
+[chunk-176]
+  Symbol   : index
+  Type     : variable
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
+  Lines    : 41-41
+  Docstring: 
+  Imports  (  3) :
+    - import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatChipInputEvent } from '@angular/material/chips';
+  Calls    (  1) :
+    - this.keywords.indexOf
+  Code     :
+    const index = this.keywords.indexOf(keyword);
 
 [chunk-177]
   Symbol   : constructor
@@ -6090,28 +6090,6 @@ FILE: add-category.component.ts  (14 chunks)
     constructor(public businesData:BusinessDataService){}
 
 [chunk-178]
-  Symbol   : removeKeywordEdit
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
-  Lines    : 40-45
-  Docstring: 
-  Imports  (  3) :
-    - import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { MatChipInputEvent } from '@angular/material/chips';
-  Calls    (  3) :
-    - removeKeywordEdit
-    - this.keywords.indexOf
-    - this.keywords.splice
-  Code     :
-    removeKeywordEdit(keyword: string) {
-        const index = this.keywords.indexOf(keyword);
-        if (index >= 4) {
-          this.keywords.splice(index, 1);
-        }
-      }
-
-[chunk-179]
   Symbol   : onGetCategory
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
@@ -6138,7 +6116,7 @@ FILE: add-category.component.ts  (14 chunks)
         });
       }
 
-[chunk-180]
+[chunk-179]
   Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
@@ -6154,6 +6132,28 @@ FILE: add-category.component.ts  (14 chunks)
   Code     :
     ngOnInit(): void {
         this.onGetCategory(); 
+      }
+
+[chunk-180]
+  Symbol   : removeKeywordEdit
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/component/header/add-category/add-category.component.ts
+  Lines    : 40-45
+  Docstring: 
+  Imports  (  3) :
+    - import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { MatChipInputEvent } from '@angular/material/chips';
+  Calls    (  3) :
+    - removeKeywordEdit
+    - this.keywords.indexOf
+    - this.keywords.splice
+  Code     :
+    removeKeywordEdit(keyword: string) {
+        const index = this.keywords.indexOf(keyword);
+        if (index >= 4) {
+          this.keywords.splice(index, 1);
+        }
       }
 
 [chunk-181]
@@ -6424,12 +6424,12 @@ FILE: add-category.component.ts  (14 chunks)
     }
 
 [chunk-174] embedded ✓  (768-dim vector)  — index
-[chunk-175] embedded ✓  (768-dim vector)  — index
-[chunk-176] embedded ✓  (768-dim vector)  — value
+[chunk-175] embedded ✓  (768-dim vector)  — value
+[chunk-176] embedded ✓  (768-dim vector)  — index
 [chunk-177] embedded ✓  (768-dim vector)  — constructor
-[chunk-178] embedded ✓  (768-dim vector)  — removeKeywordEdit
-[chunk-179] embedded ✓  (768-dim vector)  — onGetCategory
-[chunk-180] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-178] embedded ✓  (768-dim vector)  — onGetCategory
+[chunk-179] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-180] embedded ✓  (768-dim vector)  — removeKeywordEdit
 [chunk-181] embedded ✓  (768-dim vector)  — removeKeyword
 [chunk-182] embedded ✓  (768-dim vector)  — onSaveEditCategories
 [chunk-183] embedded ✓  (768-dim vector)  — add
@@ -6504,23 +6504,6 @@ FILE: footer.component.ts  (4 chunks)
     constructor(public businessData:BusinessDataService){this.app_version=sessionStorage.getItem('Version');}
 
 [chunk-190]
-  Symbol   : onGithub
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/footer/footer.component.ts
-  Lines    : 12-14
-  Docstring: 
-  Imports  (  2) :
-    - import { Component } from '@angular/core';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-  Calls    (  2) :
-    - onGithub
-    - this.businessData.onGithub
-  Code     :
-    onGithub(){
-        this.businessData.onGithub();
-      }
-
-[chunk-191]
   Symbol   : onLinkedin
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/footer/footer.component.ts
@@ -6535,6 +6518,23 @@ FILE: footer.component.ts  (4 chunks)
   Code     :
     onLinkedin(){
         this.businessData.onLinkedin();
+      }
+
+[chunk-191]
+  Symbol   : onGithub
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/footer/footer.component.ts
+  Lines    : 12-14
+  Docstring: 
+  Imports  (  2) :
+    - import { Component } from '@angular/core';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+  Calls    (  2) :
+    - onGithub
+    - this.businessData.onGithub
+  Code     :
+    onGithub(){
+        this.businessData.onGithub();
       }
 
 [chunk-192]
@@ -6566,8 +6566,8 @@ FILE: footer.component.ts  (4 chunks)
     }
 
 [chunk-189] embedded ✓  (768-dim vector)  — constructor
-[chunk-190] embedded ✓  (768-dim vector)  — onGithub
-[chunk-191] embedded ✓  (768-dim vector)  — onLinkedin
+[chunk-190] embedded ✓  (768-dim vector)  — onLinkedin
+[chunk-191] embedded ✓  (768-dim vector)  — onGithub
 [chunk-192] embedded ✓  (768-dim vector)  — FooterComponent
 
 ────────────────────────────────────────────────────────────
@@ -6804,6 +6804,25 @@ FILE: profile.component.ts  (9 chunks)
     let firstDate=(res.data.firstLoginDate).toString().split('T')[0];
 
 [chunk-200]
+  Symbol   : lastLogin
+  Type     : variable
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
+  Lines    : 41-41
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from '../alert-box/alert-box.component';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - toString
+    - split
+  Code     :
+    let lastLogin=(res.data.lastLoginDate).toString().split('T')[0];
+
+[chunk-201]
   Symbol   : body
   Type     : variable
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
@@ -6822,25 +6841,6 @@ FILE: profile.component.ts  (9 chunks)
           username:this.newUsername,
           name:this.newName,
         }
-
-[chunk-201]
-  Symbol   : lastLogin
-  Type     : variable
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
-  Lines    : 41-41
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from '../alert-box/alert-box.component';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - toString
-    - split
-  Code     :
-    let lastLogin=(res.data.lastLoginDate).toString().split('T')[0];
 
 [chunk-202]
   Symbol   : constructor
@@ -6865,51 +6865,6 @@ FILE: profile.component.ts  (9 chunks)
       ){}
 
 [chunk-203]
-  Symbol   : onDeleteAccount
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
-  Lines    : 72-77
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from '../alert-box/alert-box.component';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - onDeleteAccount
-    - console.log
-    - this.dialog.open
-  Code     :
-    onDeleteAccount(){
-        // console.log("delete");
-        this.dialog.open(AlertBoxComponent, {
-          data:{type:'delete'}
-        });
-      }
-
-[chunk-204]
-  Symbol   : editField
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
-  Lines    : 53-55
-  Docstring: 
-  Imports  (  6) :
-    - import { Component, OnInit } from '@angular/core';
-    - import { MatDialog } from '@angular/material/dialog';
-    - import { MatSnackBar } from '@angular/material/snack-bar';
-    - import { BusinessDataService } from 'src/app/services/business-data.service';
-    - import { AlertBoxComponent } from '../alert-box/alert-box.component';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - editField
-  Code     :
-    editField(){
-        this.isEdit=!this.isEdit;
-      }
-
-[chunk-205]
   Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
@@ -6956,7 +6911,32 @@ FILE: profile.component.ts  (9 chunks)
         });
       }
 
-[chunk-206]
+[chunk-204]
+  Symbol   : onDeleteAccount
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
+  Lines    : 72-77
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from '../alert-box/alert-box.component';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - onDeleteAccount
+    - console.log
+    - this.dialog.open
+  Code     :
+    onDeleteAccount(){
+        // console.log("delete");
+        this.dialog.open(AlertBoxComponent, {
+          data:{type:'delete'}
+        });
+      }
+
+[chunk-205]
   Symbol   : saveData
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
@@ -6992,6 +6972,26 @@ FILE: profile.component.ts  (9 chunks)
         },error=>{
           this.snackBar.open('Server Error','',{duration:2000});
         });
+      }
+
+[chunk-206]
+  Symbol   : editField
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/profile/profile.component.ts
+  Lines    : 53-55
+  Docstring: 
+  Imports  (  6) :
+    - import { Component, OnInit } from '@angular/core';
+    - import { MatDialog } from '@angular/material/dialog';
+    - import { MatSnackBar } from '@angular/material/snack-bar';
+    - import { BusinessDataService } from 'src/app/services/business-data.service';
+    - import { AlertBoxComponent } from '../alert-box/alert-box.component';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - editField
+  Code     :
+    editField(){
+        this.isEdit=!this.isEdit;
       }
 
 [chunk-207]
@@ -7093,13 +7093,13 @@ FILE: profile.component.ts  (9 chunks)
     }
 
 [chunk-199] embedded ✓  (768-dim vector)  — firstDate
-[chunk-200] embedded ✓  (768-dim vector)  — body
-[chunk-201] embedded ✓  (768-dim vector)  — lastLogin
+[chunk-200] embedded ✓  (768-dim vector)  — lastLogin
+[chunk-201] embedded ✓  (768-dim vector)  — body
 [chunk-202] embedded ✓  (768-dim vector)  — constructor
-[chunk-203] embedded ✓  (768-dim vector)  — onDeleteAccount
-[chunk-204] embedded ✓  (768-dim vector)  — editField
-[chunk-205] embedded ✓  (768-dim vector)  — ngOnInit
-[chunk-206] embedded ✓  (768-dim vector)  — saveData
+[chunk-203] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-204] embedded ✓  (768-dim vector)  — onDeleteAccount
+[chunk-205] embedded ✓  (768-dim vector)  — saveData
+[chunk-206] embedded ✓  (768-dim vector)  — editField
 [chunk-207] embedded ✓  (768-dim vector)  — ProfileComponent
 
 ────────────────────────────────────────────────────────────
@@ -7332,10 +7332,10 @@ FILE: alert-box.component.ts  (10 chunks)
       ){}
 
 [chunk-217]
-  Symbol   : ngOnInit
+  Symbol   : onNavigateWelcome
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/alert-box/alert-box.component.ts
-  Lines    : 29-33
+  Lines    : 50-52
   Docstring: 
   Imports  (  6) :
     - import { Component, Inject, OnInit } from '@angular/core';
@@ -7344,17 +7344,12 @@ FILE: alert-box.component.ts  (10 chunks)
     - import { Router } from '@angular/router';
     - import { AuthService } from 'src/app/auth/auth.service';
     - import { environment } from 'src/environments/environment';
-  Calls    (  5) :
-    - ngOnInit
-    - sessionStorage.getItem
-    - split
-    - this.authService.getEmail
-    - localStorage.getItem
+  Calls    (  2) :
+    - onNavigateWelcome
+    - this.route.navigate
   Code     :
-    ngOnInit(): void {
-          this.type=this.data.type;
-          this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
-          this.userEmailAddress=(this.authService.getEmail()==null)?localStorage.getItem('user_email'):this.authService.getEmail();
+    onNavigateWelcome(){
+        this.route.navigate(['welcome']);
       }
 
 [chunk-218]
@@ -7407,10 +7402,10 @@ FILE: alert-box.component.ts  (10 chunks)
       }
 
 [chunk-220]
-  Symbol   : onNavigateWelcome
+  Symbol   : ngOnInit
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/shared/alert-box/alert-box.component.ts
-  Lines    : 50-52
+  Lines    : 29-33
   Docstring: 
   Imports  (  6) :
     - import { Component, Inject, OnInit } from '@angular/core';
@@ -7419,12 +7414,17 @@ FILE: alert-box.component.ts  (10 chunks)
     - import { Router } from '@angular/router';
     - import { AuthService } from 'src/app/auth/auth.service';
     - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onNavigateWelcome
-    - this.route.navigate
+  Calls    (  5) :
+    - ngOnInit
+    - sessionStorage.getItem
+    - split
+    - this.authService.getEmail
+    - localStorage.getItem
   Code     :
-    onNavigateWelcome(){
-        this.route.navigate(['welcome']);
+    ngOnInit(): void {
+          this.type=this.data.type;
+          this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+          this.userEmailAddress=(this.authService.getEmail()==null)?localStorage.getItem('user_email'):this.authService.getEmail();
       }
 
 [chunk-221]
@@ -7632,10 +7632,10 @@ FILE: alert-box.component.ts  (10 chunks)
 
 [chunk-215] embedded ✓  (768-dim vector)  — body
 [chunk-216] embedded ✓  (768-dim vector)  — constructor
-[chunk-217] embedded ✓  (768-dim vector)  — ngOnInit
+[chunk-217] embedded ✓  (768-dim vector)  — onNavigateWelcome
 [chunk-218] embedded ✓  (768-dim vector)  — onDeleteAccount
 [chunk-219] embedded ✓  (768-dim vector)  — onLogout
-[chunk-220] embedded ✓  (768-dim vector)  — onNavigateWelcome
+[chunk-220] embedded ✓  (768-dim vector)  — ngOnInit
 [chunk-221] embedded ✓  (768-dim vector)  — onConfirmPassword
 [chunk-222] embedded ✓  (768-dim vector)  — onConfirmPasswordAndDeleteAccount
 [chunk-223] embedded ✓  (768-dim vector)  — handleSkip
@@ -7827,249 +7827,6 @@ FILE: business-data.service.ts  (33 chunks)
     const link=document.createElement('a');
 
 [chunk-235]
-  Symbol   : constructor
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 27-28
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - constructor
-  Code     :
-    constructor(private route: Router, public http: HttpClient) {
-      }
-
-[chunk-236]
-  Symbol   : onUpdateExpense
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 112-125
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  4) :
-    - onUpdateExpense
-    - values.expense_date.toString
-    - str.split
-    - this.http.patch
-  Code     :
-    onUpdateExpense(id:string,values:any){
-        let str=values.expense_date.toString();
-        let date=str.split(' ');
-        let body={
-          name: values.name,
-          amount: values.amount,
-          expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
-          expense_category: values.expense_category,
-          payment: values.payment,
-          comment: values.comment,
-          creater:this.userId,
-        }
-        return this.http.patch(this.apiUrl+'UPDATE_EXPENSE/'+this.userId+'/'+id,body);
-      }
-
-[chunk-237]
-  Symbol   : onDeleteExpense
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 104-106
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onDeleteExpense
-    - this.http.delete
-  Code     :
-    onDeleteExpense(id:string){
-        return this.http.delete(this.apiUrl+'DELETE_EXPENSE/'+this.userId+'/'+id);
-      }
-
-[chunk-238]
-  Symbol   : getAppVersion
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 30-32
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - getAppVersion
-  Code     :
-    getAppVersion(){
-        return this.appVersion;
-      }
-
-[chunk-239]
-  Symbol   : setAppVersion
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 34-37
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - setAppVersion
-    - sessionStorage.setItem
-  Code     :
-    setAppVersion(version:any){
-        this.appVersion = version;
-        sessionStorage.setItem('Version',this.appVersion);
-      }
-
-[chunk-240]
-  Symbol   : onHome
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 51-53
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onHome
-    - this.route.navigate
-  Code     :
-    onHome(){
-        this.route.navigate(['home']);
-      }
-
-[chunk-241]
-  Symbol   : onNavigate
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 54-56
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onNavigate
-    - this.route.navigate
-  Code     :
-    onNavigate(url:any){
-        this.route.navigate([url]);
-      }
-
-[chunk-242]
-  Symbol   : onCreateCategory
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 96-98
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onCreateCategory
-    - this.http.post
-  Code     :
-    onCreateCategory(body:any){
-        return this.http.post(this.apiUrl+'SAVE_CATEGORY/'+this.userId,body);
-      }
-
-[chunk-243]
-  Symbol   : onEditCategory
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 100-102
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  2) :
-    - onEditCategory
-    - this.http.post
-  Code     :
-    onEditCategory(body:any){
-        return this.http.post(this.apiUrl+'EDIT_CATEGORY/'+this.userId,body);
-      }
-
-[chunk-244]
-  Symbol   : onGithub
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 132-137
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - onGithub
-    - document.createElement
-    - link.click
-  Code     :
-    onGithub(){
-        const link=document.createElement('a');
-        link.target="_blank";
-        link.href="https://github.com/grraghav120";
-        link.click();
-      }
-
-[chunk-245]
-  Symbol   : getAllSaveData
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 153-155
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - getAllSaveData
-    - this.http.get
-    - this.getUserIdFromSS
-  Code     :
-    getAllSaveData(){
-        return this.http.get(this.apiUrl+'GET_SAVE_DATA/'+this.getUserIdFromSS());
-      }
-
-[chunk-246]
-  Symbol   : setComingSrc
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 39-41
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - setComingSrc
-  Code     :
-    setComingSrc(val:any){
-        this.comingSrc=val;
-      }
-
-[chunk-247]
   Symbol   : onGetAllExpense
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
@@ -8089,130 +7846,7 @@ FILE: business-data.service.ts  (33 chunks)
         return this.http.get(this.apiUrl + 'GET_ALL_EXPENSE/'+id);
       }
 
-[chunk-248]
-  Symbol   : onGetAllCategory
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 127-130
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  4) :
-    - onGetAllCategory
-    - sessionStorage.getItem
-    - split
-    - this.http.get
-  Code     :
-    onGetAllCategory(){
-        this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
-        return this.http.get(this.apiUrl+'GET_CATEGORY/'+this.userId);
-      }
-
-[chunk-249]
-  Symbol   : onLinkedin
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 138-143
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - onLinkedin
-    - document.createElement
-    - link.click
-  Code     :
-    onLinkedin(){
-        const link=document.createElement('a');
-        link.target="_blank";
-        link.href="https://www.linkedin.com/in/raghavgarg2002/";
-        link.click();
-      }
-
-[chunk-250]
-  Symbol   : updateProfile
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 145-147
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - updateProfile
-    - this.http.post
-    - this.getUserIdFromSS
-  Code     :
-    updateProfile(body:any){
-        return this.http.post(this.apiUrl+'UPDATE_PROFILE/'+this.getUserIdFromSS(),body);
-      }
-
-[chunk-251]
-  Symbol   : updateWholeInfo
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 149-151
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - updateWholeInfo
-    - this.http.post
-    - this.getUserIdFromSS
-  Code     :
-    updateWholeInfo(body:any){
-        return this.http.post(this.apiUrl+'UPDATE_NAME/'+this.getUserIdFromSS(),body);
-      }
-
-[chunk-252]
-  Symbol   : getComingSrc
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 43-45
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  1) :
-    - getComingSrc
-  Code     :
-    getComingSrc(){
-        return this.comingSrc;
-      }
-
-[chunk-253]
-  Symbol   : getUserIdFromSS
-  Type     : function
-  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
-  Lines    : 47-49
-  Docstring: 
-  Imports  (  4) :
-    - import { HttpClient } from '@angular/common/http';
-    - import { Injectable } from '@angular/core';
-    - import { Router } from '@angular/router';
-    - import { environment } from 'src/environments/environment';
-  Calls    (  3) :
-    - getUserIdFromSS
-    - sessionStorage.getItem
-    - split
-  Code     :
-    getUserIdFromSS(){
-        return sessionStorage.getItem('Id')?.split(' ')[1];
-      }
-
-[chunk-254]
+[chunk-236]
   Symbol   : onCreateExpense
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
@@ -8243,7 +7877,106 @@ FILE: business-data.service.ts  (33 chunks)
         return this.http.post(this.apiUrl + 'CREATE_EXPENSE', body);
       }
 
-[chunk-255]
+[chunk-237]
+  Symbol   : onDeleteExpense
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 104-106
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onDeleteExpense
+    - this.http.delete
+  Code     :
+    onDeleteExpense(id:string){
+        return this.http.delete(this.apiUrl+'DELETE_EXPENSE/'+this.userId+'/'+id);
+      }
+
+[chunk-238]
+  Symbol   : getAllSaveData
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 153-155
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - getAllSaveData
+    - this.http.get
+    - this.getUserIdFromSS
+  Code     :
+    getAllSaveData(){
+        return this.http.get(this.apiUrl+'GET_SAVE_DATA/'+this.getUserIdFromSS());
+      }
+
+[chunk-239]
+  Symbol   : getComingSrc
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 43-45
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - getComingSrc
+  Code     :
+    getComingSrc(){
+        return this.comingSrc;
+      }
+
+[chunk-240]
+  Symbol   : getUserIdFromSS
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 47-49
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - getUserIdFromSS
+    - sessionStorage.getItem
+    - split
+  Code     :
+    getUserIdFromSS(){
+        return sessionStorage.getItem('Id')?.split(' ')[1];
+      }
+
+[chunk-241]
+  Symbol   : onGetAllCategory
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 127-130
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  4) :
+    - onGetAllCategory
+    - sessionStorage.getItem
+    - split
+    - this.http.get
+  Code     :
+    onGetAllCategory(){
+        this.userId=sessionStorage.getItem('Id')?.split(' ')[1];
+        return this.http.get(this.apiUrl+'GET_CATEGORY/'+this.userId);
+      }
+
+[chunk-242]
   Symbol   : onImportExpense
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
@@ -8280,7 +8013,7 @@ FILE: business-data.service.ts  (33 chunks)
         return this.http.post(this.apiUrl+'CREATE_EXPENSE',body);
       }
 
-[chunk-256]
+[chunk-243]
   Symbol   : onGetSingleExpense
   Type     : function
   File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
@@ -8297,6 +8030,273 @@ FILE: business-data.service.ts  (33 chunks)
   Code     :
     onGetSingleExpense(id:string){
         return this.http.get(this.apiUrl+'GET_SINGLE_EXPENSE/'+this.userId+'/'+id);
+      }
+
+[chunk-244]
+  Symbol   : updateProfile
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 145-147
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - updateProfile
+    - this.http.post
+    - this.getUserIdFromSS
+  Code     :
+    updateProfile(body:any){
+        return this.http.post(this.apiUrl+'UPDATE_PROFILE/'+this.getUserIdFromSS(),body);
+      }
+
+[chunk-245]
+  Symbol   : constructor
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 27-28
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - constructor
+  Code     :
+    constructor(private route: Router, public http: HttpClient) {
+      }
+
+[chunk-246]
+  Symbol   : setComingSrc
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 39-41
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - setComingSrc
+  Code     :
+    setComingSrc(val:any){
+        this.comingSrc=val;
+      }
+
+[chunk-247]
+  Symbol   : onLinkedin
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 138-143
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - onLinkedin
+    - document.createElement
+    - link.click
+  Code     :
+    onLinkedin(){
+        const link=document.createElement('a');
+        link.target="_blank";
+        link.href="https://www.linkedin.com/in/raghavgarg2002/";
+        link.click();
+      }
+
+[chunk-248]
+  Symbol   : getAppVersion
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 30-32
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  1) :
+    - getAppVersion
+  Code     :
+    getAppVersion(){
+        return this.appVersion;
+      }
+
+[chunk-249]
+  Symbol   : setAppVersion
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 34-37
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - setAppVersion
+    - sessionStorage.setItem
+  Code     :
+    setAppVersion(version:any){
+        this.appVersion = version;
+        sessionStorage.setItem('Version',this.appVersion);
+      }
+
+[chunk-250]
+  Symbol   : onHome
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 51-53
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onHome
+    - this.route.navigate
+  Code     :
+    onHome(){
+        this.route.navigate(['home']);
+      }
+
+[chunk-251]
+  Symbol   : onNavigate
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 54-56
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onNavigate
+    - this.route.navigate
+  Code     :
+    onNavigate(url:any){
+        this.route.navigate([url]);
+      }
+
+[chunk-252]
+  Symbol   : onUpdateExpense
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 112-125
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  4) :
+    - onUpdateExpense
+    - values.expense_date.toString
+    - str.split
+    - this.http.patch
+  Code     :
+    onUpdateExpense(id:string,values:any){
+        let str=values.expense_date.toString();
+        let date=str.split(' ');
+        let body={
+          name: values.name,
+          amount: values.amount,
+          expense_date: (date[0]+' '+date[1]+' '+date[2]+' '+date[3]),
+          expense_category: values.expense_category,
+          payment: values.payment,
+          comment: values.comment,
+          creater:this.userId,
+        }
+        return this.http.patch(this.apiUrl+'UPDATE_EXPENSE/'+this.userId+'/'+id,body);
+      }
+
+[chunk-253]
+  Symbol   : onCreateCategory
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 96-98
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onCreateCategory
+    - this.http.post
+  Code     :
+    onCreateCategory(body:any){
+        return this.http.post(this.apiUrl+'SAVE_CATEGORY/'+this.userId,body);
+      }
+
+[chunk-254]
+  Symbol   : onEditCategory
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 100-102
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  2) :
+    - onEditCategory
+    - this.http.post
+  Code     :
+    onEditCategory(body:any){
+        return this.http.post(this.apiUrl+'EDIT_CATEGORY/'+this.userId,body);
+      }
+
+[chunk-255]
+  Symbol   : onGithub
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 132-137
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - onGithub
+    - document.createElement
+    - link.click
+  Code     :
+    onGithub(){
+        const link=document.createElement('a');
+        link.target="_blank";
+        link.href="https://github.com/grraghav120";
+        link.click();
+      }
+
+[chunk-256]
+  Symbol   : updateWholeInfo
+  Type     : function
+  File     : /Users/harshitchoudhary/Downloads/expense-tracker-main/src/app/services/business-data.service.ts
+  Lines    : 149-151
+  Docstring: 
+  Imports  (  4) :
+    - import { HttpClient } from '@angular/common/http';
+    - import { Injectable } from '@angular/core';
+    - import { Router } from '@angular/router';
+    - import { environment } from 'src/environments/environment';
+  Calls    (  3) :
+    - updateWholeInfo
+    - this.http.post
+    - this.getUserIdFromSS
+  Code     :
+    updateWholeInfo(body:any){
+        return this.http.post(this.apiUrl+'UPDATE_NAME/'+this.getUserIdFromSS(),body);
       }
 
 [chunk-257]
@@ -8511,28 +8511,28 @@ FILE: business-data.service.ts  (33 chunks)
 [chunk-232] embedded ✓  (768-dim vector)  — body
 [chunk-233] embedded ✓  (768-dim vector)  — link
 [chunk-234] embedded ✓  (768-dim vector)  — link
-[chunk-235] embedded ✓  (768-dim vector)  — constructor
-[chunk-236] embedded ✓  (768-dim vector)  — onUpdateExpense
+[chunk-235] embedded ✓  (768-dim vector)  — onGetAllExpense
+[chunk-236] embedded ✓  (768-dim vector)  — onCreateExpense
 [chunk-237] embedded ✓  (768-dim vector)  — onDeleteExpense
-[chunk-238] embedded ✓  (768-dim vector)  — getAppVersion
-[chunk-239] embedded ✓  (768-dim vector)  — setAppVersion
-[chunk-240] embedded ✓  (768-dim vector)  — onHome
-[chunk-241] embedded ✓  (768-dim vector)  — onNavigate
-[chunk-242] embedded ✓  (768-dim vector)  — onCreateCategory
-[chunk-243] embedded ✓  (768-dim vector)  — onEditCategory
-[chunk-244] embedded ✓  (768-dim vector)  — onGithub
-[chunk-245] embedded ✓  (768-dim vector)  — getAllSaveData
+[chunk-238] embedded ✓  (768-dim vector)  — getAllSaveData
+[chunk-239] embedded ✓  (768-dim vector)  — getComingSrc
+[chunk-240] embedded ✓  (768-dim vector)  — getUserIdFromSS
+[chunk-241] embedded ✓  (768-dim vector)  — onGetAllCategory
+[chunk-242] embedded ✓  (768-dim vector)  — onImportExpense
+[chunk-243] embedded ✓  (768-dim vector)  — onGetSingleExpense
+[chunk-244] embedded ✓  (768-dim vector)  — updateProfile
+[chunk-245] embedded ✓  (768-dim vector)  — constructor
 [chunk-246] embedded ✓  (768-dim vector)  — setComingSrc
-[chunk-247] embedded ✓  (768-dim vector)  — onGetAllExpense
-[chunk-248] embedded ✓  (768-dim vector)  — onGetAllCategory
-[chunk-249] embedded ✓  (768-dim vector)  — onLinkedin
-[chunk-250] embedded ✓  (768-dim vector)  — updateProfile
-[chunk-251] embedded ✓  (768-dim vector)  — updateWholeInfo
-[chunk-252] embedded ✓  (768-dim vector)  — getComingSrc
-[chunk-253] embedded ✓  (768-dim vector)  — getUserIdFromSS
-[chunk-254] embedded ✓  (768-dim vector)  — onCreateExpense
-[chunk-255] embedded ✓  (768-dim vector)  — onImportExpense
-[chunk-256] embedded ✓  (768-dim vector)  — onGetSingleExpense
+[chunk-247] embedded ✓  (768-dim vector)  — onLinkedin
+[chunk-248] embedded ✓  (768-dim vector)  — getAppVersion
+[chunk-249] embedded ✓  (768-dim vector)  — setAppVersion
+[chunk-250] embedded ✓  (768-dim vector)  — onHome
+[chunk-251] embedded ✓  (768-dim vector)  — onNavigate
+[chunk-252] embedded ✓  (768-dim vector)  — onUpdateExpense
+[chunk-253] embedded ✓  (768-dim vector)  — onCreateCategory
+[chunk-254] embedded ✓  (768-dim vector)  — onEditCategory
+[chunk-255] embedded ✓  (768-dim vector)  — onGithub
+[chunk-256] embedded ✓  (768-dim vector)  — updateWholeInfo
 [chunk-257] embedded ✓  (768-dim vector)  — BusinessDataService
 
 ────────────────────────────────────────────────────────────

@@ -418,6 +418,7 @@ def main(page: ft.Page):
         tooltip="Select LLM model",
         options=[
             ft.dropdown.Option("deepseek-coder:1.3b"),
+            ft.dropdown.Option("qwen2.5-coder:3b")
         ],
         value="deepseek-coder:1.3b",
         width=148,
