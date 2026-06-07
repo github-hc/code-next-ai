@@ -6,3 +6,4 @@ tree-sitter-javascript==0.25.0
 tree-sitter-typescript==0.23.2
 flet
 sentence-transformers
+neo4j>=5.0.0
