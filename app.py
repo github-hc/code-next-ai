@@ -1,7 +1,7 @@
 import flet as ft
 import threading
 from pathlib import Path
-from main import build_index, query_repo
+from main import build_index, query_repo, query_repo_graph
 
 # ═══════════════════════════════════════════════════════════
 #  DESIGN TOKENS  — change here, applies everywhere
@@ -48,6 +48,7 @@ def main(page: ft.Page):
     page.window_height = 860
 
     current_open_file = {"path": None}
+    search_mode = {"type": "vector"}  # 'vector' or 'graph'
 
     # ─────────────────────────────────────────────
     # MIDDLE PANE: Code Editor
@@ -345,11 +346,19 @@ def main(page: ft.Page):
         selected_model = model_dropdown.value
 
         try:
-            # query_repo is a synchronous function — run it in a thread so the UI stays responsive
+            # Choose search backend based on selected mode
             loop = asyncio.get_event_loop()
-            token_stream, results = await loop.run_in_executor(
-                None, lambda: query_repo(current_repo_path, query, model_name=selected_model)
-            )
+            
+            if search_mode["type"] == "vector":
+                # Vector search using current implementation
+                token_stream, results = await loop.run_in_executor(
+                    None, lambda: query_repo(current_repo_path, query, model_name=selected_model)
+                )
+            else:
+                # Graph search using new graph RAG implementation
+                token_stream, results = await loop.run_in_executor(
+                    None, lambda: query_repo_graph(current_repo_path, query, model_name=selected_model)
+                )
 
             if thinking_bubble in chat_list.controls:
                 chat_list.controls.remove(thinking_bubble)
@@ -386,6 +395,11 @@ def main(page: ft.Page):
                     page.update()
                     last_update = now
 
+            # Always do a final render — catches cases where the model
+            # responds so quickly that the throttle above never fires
+            # (e.g. "No context" short answers)
+            if full_text:
+                md_control.value = full_text
             page.update()
             add_references(results, current_repo_path)
         except Exception as ex:
@@ -426,6 +440,40 @@ def main(page: ft.Page):
         text_size=FS_CODE,
     )
 
+    # Search mode buttons
+    def set_search_mode(mode):
+        def on_click(e):
+            search_mode["type"] = mode
+            # Update button colors to reflect selection
+            if mode == "vector":
+                vector_search_btn.bgcolor = ft.Colors.PRIMARY
+                vector_search_btn.color = ft.Colors.ON_PRIMARY
+                graph_search_btn.bgcolor = ft.Colors.SURFACE_CONTAINER
+                graph_search_btn.color = ft.Colors.ON_SURFACE
+            else:
+                graph_search_btn.bgcolor = ft.Colors.PRIMARY
+                graph_search_btn.color = ft.Colors.ON_PRIMARY
+                vector_search_btn.bgcolor = ft.Colors.SURFACE_CONTAINER
+                vector_search_btn.color = ft.Colors.ON_SURFACE
+            page.update()
+        return on_click
+
+    vector_search_btn = ft.ElevatedButton(
+        "Vector Search",
+        icon=ft.Icons.SEARCH,
+        on_click=set_search_mode("vector"),
+        bgcolor=ft.Colors.PRIMARY,
+        color=ft.Colors.ON_PRIMARY,
+    )
+
+    graph_search_btn = ft.ElevatedButton(
+        "Graph Search",
+        icon=ft.Icons.SHARE,
+        on_click=set_search_mode("graph"),
+        bgcolor=ft.Colors.SURFACE_CONTAINER,
+        color=ft.Colors.ON_SURFACE,
+    )
+
     chat_pane = ft.Container(
         width=CHAT_WIDTH,
         bgcolor=ft.Colors.SURFACE,
@@ -447,6 +495,15 @@ def main(page: ft.Page):
                                     model_dropdown,
                                 ],
                                 spacing=6,
+                            ),
+                            ft.Row(
+                                [
+                                    ft.Icon(ft.Icons.TUNE, size=ICON_SM, color=ft.Colors.ON_SURFACE_VARIANT),
+                                    ft.Text("Search:", size=FS_CAPTION, color=ft.Colors.ON_SURFACE_VARIANT),
+                                    vector_search_btn,
+                                    graph_search_btn,
+                                ],
+                                spacing=4,
                             ),
                             ft.Row([query_input, send_btn], spacing=4),
                         ],
@@ -505,8 +562,12 @@ def main(page: ft.Page):
             add_simple_message("Please enter a repository path first.")
             return
 
+        # Lock both the index button AND the chat input to prevent
+        # queries against a partially-built (empty) index.
         index_btn.disabled = True
         index_btn.text = "Indexing..."
+        query_input.disabled = True
+        send_btn.disabled = True
         index_status_text.value = "⏳ Scanning files…"
         file_explorer_container.visible = False
         page.update()
@@ -554,8 +615,11 @@ def main(page: ft.Page):
             index_status_text.value = "❌ Indexing failed"
             add_simple_message(f"Error during indexing: {ex}")
 
+        # Re-enable everything once indexing is fully complete
         index_btn.disabled = False
         index_btn.text = "Index Repository"
+        query_input.disabled = False
+        send_btn.disabled = False
         page.update()
 
     def _section_label(text: str):

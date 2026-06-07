@@ -204,6 +204,42 @@ def build_index(repo_path: str):
             total_chunks += len(chunks)
 
     print(f"[*] Indexing complete. Indexed {total_chunks} code chunks into Qdrant (local).")
+    
+    # Optionally build graph index
+    try:
+        from backend.retrieval.graph_store import Neo4jGraphStore
+        from backend.retrieval.graph_retrieval import GraphIndexBuilder
+        
+        print("[*] Attempting to build graph index in Neo4j...")
+        with Neo4jGraphStore() as graph_store:
+            # Collect all chunks directly from already-parsed data
+            # (avoids re-reading Qdrant; we have parsed_results in scope)
+            all_chunks = []
+            chunk_counter = 0
+            for file, parser_label, symbols in parsed_results:
+                file_chunks = chunker.build_chunks(file, symbols)
+                for chunk in file_chunks:
+                    all_chunks.append({
+                        'id': f"chunk-{chunk_counter}",
+                        'symbol_name': chunk.symbol_name,
+                        'file_path': chunk.file_path,
+                        'code': chunk.code,
+                        'start_line': chunk.start_line,
+                        'end_line': chunk.end_line,
+                        'symbol_type': chunk.chunk_type,
+                    })
+                    chunk_counter += 1
+            
+            if all_chunks:
+                builder = GraphIndexBuilder(graph_store)
+                builder.build_index(all_chunks)
+                print(f"[✓] Graph index built with {len(all_chunks)} chunks")
+            else:
+                print("[!] No chunks found for graph indexing")
+    except Exception as e:
+        print(f"[*] Graph indexing skipped: {e}")
+        print("[*] Graph search will not be available. Vector search only.")
+    
     return total_chunks
 
 def query_repo(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
@@ -231,6 +267,63 @@ def query_repo(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
     token_stream = llm.generate_answer_stream(query, results)
     
     return token_stream, results
+
+
+def query_repo_graph(repo_path: str, query: str, model_name: str = "qwen2.5:7b"):
+    """
+    Executes a graph-based search query against the indexed repository (Neo4j).
+    Searches the code relationship graph to find related chunks.
+    Returns (token_stream_generator, results_list).
+    """
+    repo_path_obj = Path(repo_path).expanduser().resolve()
+    print(f"\n==================================================")
+    print(f"GRAPH QUERY:\n\"{query}\"\n")
+    print(f"RESULTS:")
+    
+    try:
+        from backend.retrieval.graph_store import Neo4jGraphStore
+        from backend.retrieval.graph_retrieval import GraphRetriever
+    except ImportError as e:
+        print(f"[!] Graph modules not available: {e}")
+        # Fallback to vector search
+        return query_repo(repo_path, query, model_name)
+    
+    # Extract query keywords
+    query_keywords = query.lower().split()
+    
+    try:
+        with Neo4jGraphStore() as graph_store:
+            retriever = GraphRetriever(graph_store)
+            
+            # Search with context in the graph
+            results = retriever.search_with_context(
+                query_keywords, hop_depth=2, limit=10
+            )
+            
+            # Convert graph results to the same format as vector search results
+            formatted_results = []
+            for i, result in enumerate(results):
+                formatted_results.append({
+                    'id': result.get('id', f'graph-{i}'),
+                    'symbol_name': result.get('symbol_name', 'Unknown'),
+                    'file_path': result.get('file_path', ''),
+                    'code': result.get('code', ''),
+                    'start_line': result.get('start_line', 0),
+                    'end_line': result.get('end_line', 0),
+                    'symbol_type': result.get('symbol_type', 'unknown'),
+                    'score': 0.5,  # Graph search doesn't have scores like vector search
+                })
+    except Exception as e:
+        print(f"[!] Error accessing graph database: {e}")
+        print("[*] Make sure Neo4j is running at neo4j://localhost:7687")
+        # Fallback to vector search
+        return query_repo(repo_path, query, model_name)
+    
+    # Generate answer using LLM
+    llm = OllamaLLM(model_name=model_name)
+    token_stream = llm.generate_answer_stream(query, formatted_results)
+    
+    return token_stream, formatted_results
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Local AI Coding Agent MVP")
